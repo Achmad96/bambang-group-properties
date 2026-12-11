@@ -12,7 +12,7 @@ export default async function AdminPage() {
   ]);
 
   return (
-    <div className="min-h-screen bg-[#f8f6f2] text-[#181a1f]">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#191714]">
       <Navbar activePath="/admin" />
       <AdminDashboardClient
         initialAuthenticated={authenticated}

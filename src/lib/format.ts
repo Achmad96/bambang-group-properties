@@ -1,31 +1,37 @@
 import type { KostGender, Property, RoomSpec, RoomStatus } from "@/types/property";
+import type { Locale } from "@/lib/i18n/config";
+import { TRANSLATIONS } from "@/lib/i18n/translations";
 
-export function getGenderMeta(gender?: KostGender): {
+export function getGenderMeta(
+  gender?: KostGender,
+  locale: Locale = "id"
+): {
   label: string;
   badgeClass: string;
 } {
+  const t = TRANSLATIONS[locale].gender;
   switch (gender) {
     case "putri":
       return {
-        label: "Kost Putri Eksklusif",
-        badgeClass: "bg-pink-50 text-pink-800 border-pink-200",
+        label: t.putri,
+        badgeClass: "border-[#D8C7BF] bg-[#F7F1ED] text-[#7D3A24]",
       };
     case "putra":
       return {
-        label: "Kost Putra",
-        badgeClass: "bg-sky-50 text-sky-800 border-sky-200",
+        label: t.putra,
+        badgeClass: "border-[#C5D1CC] bg-[#EEF3F0] text-[#234E3C]",
       };
     case "campur":
     default:
       return {
-        label: "Kost Campur Eksklusif",
-        badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+        label: t.campur,
+        badgeClass: "border-[#D5CEC2] bg-[#F3EFE7] text-[#3E3A34]",
       };
   }
 }
 
-export function formatIDR(amount: number): string {
-  if (!amount || amount <= 0) return "Included";
+export function formatIDR(amount: number, locale: Locale = "id"): string {
+  if (!amount || amount <= 0) return TRANSLATIONS[locale].status.included;
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -33,33 +39,37 @@ export function formatIDR(amount: number): string {
   }).format(amount);
 }
 
-export function getStatusMeta(status: RoomStatus): {
+export function getStatusMeta(
+  status: RoomStatus,
+  locale: Locale = "id"
+): {
   label: string;
   badgeClass: string;
   dotClass: string;
   hex: string;
 } {
+  const t = TRANSLATIONS[locale].status;
   switch (status) {
     case "available":
       return {
-        label: "Available",
-        badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
-        dotClass: "bg-emerald-500",
-        hex: "#22a06b",
+        label: t.available,
+        badgeClass: "border-[#BBD2C6] bg-[#EDF5F0] text-[#1E4B39]",
+        dotClass: "bg-[#236B4E]",
+        hex: "#236B4E",
       };
     case "occupied":
       return {
-        label: "Occupied",
-        badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
-        dotClass: "bg-rose-500",
-        hex: "#d9534f",
+        label: t.occupied,
+        badgeClass: "border-[#E3C7C3] bg-[#F9EFED] text-[#8E2F26]",
+        dotClass: "bg-[#B64137]",
+        hex: "#B64137",
       };
     case "maintenance":
       return {
-        label: "Maintenance",
-        badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-        dotClass: "bg-amber-500",
-        hex: "#d9822b",
+        label: t.maintenance,
+        badgeClass: "border-[#E3D1B0] bg-[#FAF4E8] text-[#7F5215]",
+        dotClass: "bg-[#B87A24]",
+        hex: "#B87A24",
       };
   }
 }
@@ -97,20 +107,26 @@ export function getPropertyAvailabilitySummary(property: Property): {
 
 export function buildWhatsAppUrl(
   property: Property,
-  room?: RoomSpec | null
+  room?: RoomSpec | null,
+  locale: Locale = "id"
 ): string {
   const cleanNumber = property.whatsappNumber.replace(/[^\d]/g, "");
+  const wa = TRANSLATIONS[locale].whatsapp;
   let text: string;
 
   if (property.type === "boarding_house" && room && room.rentable) {
-    text = `Hello Bambang Group Properties! I just explored ${property.name} in 3D and I'm interested in ${room.name} (${formatIDR(room.monthlyRent)}/month). Is it still available for a visit?`;
+    text = wa.boardingRoom(
+      property.name,
+      room.name,
+      formatIDR(room.monthlyRent, locale)
+    );
   } else if (property.type === "rented_house") {
     const pricePart = property.wholePropertyRent
-      ? ` (${formatIDR(property.wholePropertyRent)}/month)`
+      ? ` (${formatIDR(property.wholePropertyRent, locale)}${locale === "id" ? "/bulan" : "/month"})`
       : "";
-    text = `Hello Bambang Group Properties! I just toured ${property.name}${pricePart} in 3D. Could we schedule a viewing?`;
+    text = wa.rentedHouse(property.name, pricePart);
   } else {
-    text = `Hello Bambang Group Properties! I'd like to inquire about available units at ${property.name}.`;
+    text = wa.general(property.name);
   }
 
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;

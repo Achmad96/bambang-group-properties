@@ -2,16 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Box,
-  CheckCircle2,
-  ExternalLink,
-  MapPin,
-  MessageCircle,
-  Users,
-} from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import type { KostGender, Property } from "@/types/property";
+import { useLocale } from "@/components/LocaleProvider";
+import { localizeProperty } from "@/lib/i18n/property-copy";
 import {
   buildWhatsAppUrl,
   formatIDR,
@@ -26,186 +20,219 @@ interface PropertyCatalogClientProps {
 export function PropertyCatalogClient({
   properties,
 }: PropertyCatalogClientProps) {
+  const { locale, t } = useLocale();
   const [filter, setFilter] = useState<"all" | KostGender>("all");
 
+  const localizedProperties = useMemo(
+    () => properties.map((p) => localizeProperty(p, locale)),
+    [properties, locale]
+  );
+
   const filtered = useMemo(() => {
-    if (filter === "all") return properties;
-    return properties.filter((p) => p.genderTag === filter);
-  }, [properties, filter]);
+    if (filter === "all") return localizedProperties;
+    return localizedProperties.filter((p) => p.genderTag === filter);
+  }, [localizedProperties, filter]);
+
+  const filterTabs: { label: string; value: "all" | KostGender }[] = [
+    { label: t.catalog.filterAll, value: "all" },
+    { label: t.catalog.filterCampur, value: "campur" },
+    { label: t.catalog.filterPutri, value: "putri" },
+    { label: t.catalog.filterPutra, value: "putra" },
+  ];
 
   return (
     <section
       id="properties"
-      className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
     >
-      <div className="flex flex-col justify-between gap-4 border-b border-[#e7e2da] pb-6 sm:flex-row sm:items-end">
+      {/* Editorial Section Masthead */}
+      <div className="flex flex-col justify-between gap-6 border-b border-[#DDD6CA] pb-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold tracking-widest text-[#b8643b] uppercase">
-            Surabaya Boarding House Portfolio
-          </p>
-          <h2 className="mt-1 font-serif text-3xl text-[#181a1f] sm:text-4xl">
-            Inspect Every Room Before You Visit
+          <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] text-[#9E472A] uppercase">
+            <span>{t.catalog.sectionIndex}</span>
+            <span className="h-px w-6 bg-[#9E472A]/60" />
+            <span>{t.catalog.eyebrow}</span>
+          </div>
+          <h2 className="mt-2.5 font-serif text-3xl leading-[1.1] tracking-tight text-[#191714] sm:text-4xl">
+            {t.catalog.heading}
           </h2>
         </div>
 
-        {/* Audience Filter */}
-        <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#e3ddd2] bg-white p-1">
-          {[
-            { label: "All Properties", value: "all" as const },
-            { label: "Kost Campur", value: "campur" as const },
-            { label: "Kost Putri", value: "putri" as const },
-            { label: "Kost Putra", value: "putra" as const },
-          ].map((tab) => (
-            <button
-              key={tab.value}
-              type="button"
-              onClick={() => setFilter(tab.value)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                filter === tab.value
-                  ? "bg-[#181a1f] text-white"
-                  : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Clean Architectural Filter Bar */}
+        <div className="flex flex-wrap items-center gap-5 border-b border-transparent">
+          {filterTabs.map((tab) => {
+            const active = filter === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setFilter(tab.value)}
+                className={`relative pb-1.5 text-xs font-medium tracking-wide transition ${
+                  active
+                    ? "text-[#191714]"
+                    : "text-[#625C53] hover:text-[#191714]"
+                }`}
+              >
+                {tab.label}
+                {active && (
+                  <span className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#191714]" />
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Property Grid */}
-      <div className="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((property) => {
-          const summary = getPropertyAvailabilitySummary(property);
-          const waUrl = buildWhatsAppUrl(property);
-          const genderMeta = getGenderMeta(property.genderTag);
+      {/* Property Dossier Grid */}
+      {filtered.length === 0 ? (
+        <div className="mt-10 border border-[#DDD6CA] bg-[#FAF8F4] px-6 py-12 text-center">
+          <p className="text-sm text-[#625C53]">{t.catalog.emptyState}</p>
+          <button
+            type="button"
+            onClick={() => setFilter("all")}
+            className="mt-4 border border-[#191714] px-4 py-2 text-xs font-medium text-[#191714] transition hover:bg-[#191714] hover:text-[#FAF8F4]"
+          >
+            {t.catalog.resetFilter}
+          </button>
+        </div>
+      ) : (
+        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((property, index) => {
+            const summary = getPropertyAvailabilitySummary(property);
+            const waUrl = buildWhatsAppUrl(property, null, locale);
+            const genderMeta = getGenderMeta(property.genderTag, locale);
+            const availabilityText =
+              property.type === "boarding_house"
+                ? t.catalog.unitsOpen(summary.availableUnits, summary.totalUnits)
+                : summary.isAvailable
+                  ? t.catalog.houseAvailable
+                  : t.catalog.houseLeased;
 
-          return (
-            <article
-              key={property.id}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-[#e3ddd2] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
-            >
-              {/* Cover Image */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-200">
-                <img
-                  src={property.coverImage}
-                  alt={property.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-
-                {/* Top Badges */}
-                <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
+            return (
+              <article
+                key={property.id}
+                className="group flex flex-col border border-[#DDD6CA] bg-[#FAF8F4] transition-colors hover:border-[#B8AFA0]"
+              >
+                {/* Top Index & Category Strip */}
+                <div className="flex items-center justify-between border-b border-[#E8E2D7] px-5 py-3">
+                  <span className="font-mono text-[11px] text-[#625C53]">
+                    0{index + 1} · {property.district}
+                  </span>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md ${genderMeta.badgeClass}`}
+                    className={`border px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide uppercase ${genderMeta.badgeClass}`}
                   >
-                    <Users className="h-3 w-3" />
                     {genderMeta.label}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#181a1f]/85 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
-                    <Box className="h-3 w-3 text-[#e5a076]" />
-                    3D Tour
-                  </span>
                 </div>
 
-                {/* Title & Availability */}
-                <div className="absolute right-3.5 bottom-3.5 left-3.5 text-white">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="flex items-center gap-1 text-xs text-stone-200">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {property.district}
-                    </p>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${
-                        summary.isAvailable
-                          ? "bg-emerald-500 text-white"
-                          : "bg-rose-500 text-white"
-                      }`}
-                    >
-                      {summary.availableUnits}/{summary.totalUnits} Open
-                    </span>
-                  </div>
-                  <h3 className="mt-1 font-serif text-2xl leading-tight">
-                    {property.name}
-                  </h3>
-                </div>
-              </div>
+                {/* Unobstructed Site Photography */}
+                <Link
+                  href={`/properties/${property.slug}`}
+                  className="block overflow-hidden bg-[#E5DFD3]"
+                >
+                  <img
+                    src={property.coverImage}
+                    alt={property.name}
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </Link>
 
-              {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <p className="text-xs font-semibold text-[#181a1f]">
+                {/* Dossier Content */}
+                <div className="flex flex-1 flex-col p-5">
+                  <Link href={`/properties/${property.slug}`}>
+                    <h3 className="font-serif text-[26px] leading-[1.15] text-[#191714] transition-colors group-hover:text-[#9E472A]">
+                      {property.name}
+                    </h3>
+                  </Link>
+
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-[#575148]">
                     {property.tagline}
                   </p>
-                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-stone-600">
-                    {property.summary}
-                  </p>
 
-                  {/* Highlights */}
-                  <ul className="mt-4 space-y-1.5">
-                    {property.highlights.slice(0, 4).map((item, i) => (
+                  {/* Spec Strip: Monthly Rate + Live Status */}
+                  <div className="mt-5 grid grid-cols-2 gap-3 border-y border-[#E6DFD3] py-3.5">
+                    <div>
+                      <span className="block font-mono text-[10px] tracking-wider text-[#7A7368] uppercase">
+                        {t.catalog.monthlyRate}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-[15px] font-semibold text-[#191714] tabular-nums">
+                        {formatIDR(summary.startingRent, locale)}
+                        <span className="text-[11px] font-normal text-[#625C53]">
+                          {t.catalog.perMonthShort}
+                        </span>
+                      </span>
+                    </div>
+                    <div className="border-l border-[#E6DFD3] pl-3">
+                      <span className="block font-mono text-[10px] tracking-wider text-[#7A7368] uppercase">
+                        {t.catalog.availabilityLabel}
+                      </span>
+                      <span className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#191714]">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            summary.isAvailable
+                              ? "bg-[#236B4E]"
+                              : "bg-[#B64137]"
+                          }`}
+                        />
+                        {availabilityText}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Concise Highlights */}
+                  <ul className="mt-4 space-y-2">
+                    {property.highlights.slice(0, 3).map((item, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-2 text-xs text-stone-700"
+                        className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4C473F]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#246a4f]" />
+                        <span className="mt-2 h-px w-2.5 shrink-0 bg-[#9E472A]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
 
-                {/* Pricing & Actions */}
-                <div className="mt-5 border-t border-[#efeae2] pt-4">
-                  <div className="flex items-baseline justify-between">
-                    <div>
-                      <span className="block text-[10px] font-semibold tracking-wider text-stone-400 uppercase">
-                        Monthly Rate
-                      </span>
-                      <span className="text-lg font-bold text-[#181a1f]">
-                        {formatIDR(summary.startingRent)}
-                        <span className="text-xs font-normal text-stone-500">
-                          /mo
-                        </span>
-                      </span>
+                  {/* Actions */}
+                  <div className="mt-auto pt-6">
+                    <div className="grid grid-cols-[1fr_auto] gap-2">
+                      <Link
+                        href={`/properties/${property.slug}`}
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#191714] px-4 py-2.5 text-xs font-medium tracking-wide text-[#FAF8F4] transition hover:bg-[#9E472A]"
+                      >
+                        {t.catalog.view3D}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 border border-[#C5D1CC] bg-[#EEF3F0] px-3.5 py-2.5 text-xs font-medium text-[#1F4A39] transition hover:border-[#234E3C] hover:bg-[#E2ECE6]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        {t.catalog.whatsapp}
+                      </a>
                     </div>
 
                     {property.mamikosUrl && (
-                      <a
-                        href={property.mamikosUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline"
-                      >
-                        Mamikos
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
+                      <div className="mt-3 flex justify-end">
+                        <a
+                          href={property.mamikosUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] text-[#625C53] underline-offset-4 transition hover:text-[#234E3C] hover:underline"
+                        >
+                          {t.catalog.mamikos}
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      </div>
                     )}
                   </div>
-
-                  <div className="mt-3.5 grid grid-cols-[auto_1fr] gap-2">
-                    <a
-                      href={waUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      WhatsApp
-                    </a>
-                    <Link
-                      href={`/properties/${property.slug}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#181a1f] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#b8643b]"
-                    >
-                      Explore in 3D
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
                 </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

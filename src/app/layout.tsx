@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { cookies } from "next/headers";
+import {
+  IBM_Plex_Mono,
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import { LOCALE_COOKIE, normalizeLocale } from "@/lib/i18n/config";
+import { TRANSLATIONS } from "@/lib/i18n/translations";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -15,28 +23,44 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-export const metadata: Metadata = {
-  title: "Bambang Group Properties — Interactive 3D Boarding Houses & Rented Homes",
-  description:
-    "Explore modern boarding houses and rented homes with interactive 3D dollhouse floorplans, walkable room interiors, live availability, and direct WhatsApp booking.",
-};
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-mono",
+  weight: ["400", "500", "600"],
+});
 
-export default function RootLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const cookieStore = await cookies();
+  const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+  const t = TRANSLATIONS[locale].meta;
+
+  return {
+    title: t.title,
+    description: t.description,
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const initialLocale = normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+
   return (
     <html
-      lang="en"
-      className={`${plusJakarta.variable} ${instrumentSerif.variable}`}
+      lang={initialLocale}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
       <body
-        className="min-h-screen bg-[#f8f6f2] text-[#181a1f] antialiased"
+        className="min-h-screen bg-[#F4F1EA] text-[#191714] antialiased selection:bg-[#9E472A]/20 selection:text-[#191714]"
         suppressHydrationWarning
       >
-        {children}
+        <LocaleProvider initialLocale={initialLocale}>
+          {children}
+        </LocaleProvider>
       </body>
     </html>
   );

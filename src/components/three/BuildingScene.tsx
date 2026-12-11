@@ -329,10 +329,10 @@ export function BuildingScene({
                     <meshBasicMaterial
                       color={
                         isSelected
-                          ? "#b8643b"
+                          ? "#9E472A"
                           : showStatusOverlay && room.rentable
                             ? statusMeta.hex
-                            : "#246a4f"
+                            : "#234E3C"
                       }
                       transparent
                       opacity={isSelected ? 0.34 : isHovered ? 0.22 : 0.14}
@@ -456,10 +456,10 @@ export function BuildingScene({
                       e.stopPropagation();
                       onSelectRoom(room);
                     }}
-                    className={`group flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold shadow-md backdrop-blur-md transition-all ${
+                    className={`group flex items-center gap-1.5 whitespace-nowrap border px-2 py-0.5 font-mono text-[11px] font-medium shadow-sm backdrop-blur-sm transition-all ${
                       isSelected
-                        ? "scale-105 border-[#b8643b] bg-[#181a1f] text-white"
-                        : "border-white/80 bg-white/92 text-[#181a1f] hover:scale-105 hover:bg-white"
+                        ? "scale-105 border-[#9E472A] bg-[#191714] text-[#FAF8F4]"
+                        : "border-[#CFC7B9] bg-[#FAF8F4]/95 text-[#191714] hover:scale-105 hover:border-[#191714]"
                     }`}
                   >
                     <span

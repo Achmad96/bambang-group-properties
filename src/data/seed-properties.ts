@@ -12,9 +12,9 @@ export const SEED_PROPERTIES: Property[] = [
     type: "rented_house",
     genderTag: "campur",
     tagline:
-      "Rumah Kontrakan Twin-Unit Berkonsep Mezzanine Loft, Roster Terakota & Halaman Luas di Sukolilo, Surabaya",
+      "Rumah kontrakan kembar berkonsep mezzanine dengan roster terakota dan halaman luas di Sukolilo.",
     summary:
-      "Modeled directly from site photography (Kav 8 No 1 / 59A, Sukolilo, East Surabaya). This twin-unit industrial-minimalist mezzanine rented house pairs a gated concrete courtyard with inlaid turf strips, exposed red-brick center pier, black steel awning canopy, geometric terracotta roster ventilation windows, double-height living room with skylight & white steel stairs, raised mezzanine sleeping loft with wall-mounted wastafel, indoor sitting-toilet bathroom, compact kitchen, and private open-air back utility yard.",
+      "Berlokasi di Kav 8 No 1 / 59A, Sukolilo, Surabaya Timur. Dua unit rumah kontrakan bergaya industrial rapi dengan ruang tamu plafon tinggi 4,9 meter, tangga besi menuju area tidur mezzanine, ventilasi roster terakota, dapur bawah tangga, kamar mandi dalam, halaman belakang untuk mencuci, serta pekarangan depan berpaving untuk parkir motor dan mobil kompak.",
     address: "Kav 8 No 1 / 59A, Kec. Sukolilo, Surabaya Timur, Jawa Timur",
     district: "Sukolilo, Surabaya",
     mapEmbedQuery: "Sukolilo, Surabaya, Jawa Timur",
@@ -37,10 +37,10 @@ export const SEED_PROPERTIES: Property[] = [
       "/kontrakan-mezzanine/15-foto-kamar-mandi.jpg",
     ],
     highlights: [
-      "Double-Height 4.9m Living Void with Skylight & White Steel Mezzanine Stairs",
-      "Iconic Terracotta Roster-Block Ventilation Windows & Industrial Cement Walls",
-      "Gated Courtyard with Red-Brick Pier, Twin White Gates & Green Turf Strips",
-      "Mezzanine Loft with Wall Wastafel, Indoor Sitting Toilet & Back Utility Yard",
+      "Ruang tamu plafon tinggi 4,9 m dengan skylight dan tangga besi putih",
+      "Ventilasi roster terakota dan dinding acian industrial yang sejuk",
+      "Halaman depan berpaving dengan pagar lipat dan parkir mobil kompak",
+      "Area tidur mezzanine dengan wastafel pribadi, kamar mandi dalam, dan halaman cuci belakang",
     ],
     rules: [
       "Akses 24 jam dengan kunci pagar & pintu kayu masing-masing unit",
@@ -798,9 +798,9 @@ export const SEED_PROPERTIES: Property[] = [
     type: "boarding_house",
     genderTag: "putri",
     tagline:
-      "Kost Putri 2 Lantai Ber-AC, Dapur Bersama & Ruang Makan Nyaman di Wonokromo, Surabaya",
+      "Kost putri 2 lantai ber-AC dengan dapur bersama, ruang makan, dan kamar mandi dalam di Wonokromo.",
     summary:
-      "Modeled directly from site photography in Wonokromo, South Surabaya. This 2-story women's boarding house features a stepped flat concrete roofline, recessed 2F front balcony, full-width emerald-green folding steel gate with tropical breadfruit tree, curved smoky-brown polycarbonate carport canopy, cream-tiled 1F dining hall with concrete staircase, CCTV, individual KWh sub-meters, under-stair kitchenette, maroon-tiled back shared kitchen with twin gas stoves & 3kg LPG bays, and 7 private AC rooms with Split AC, hanging ceiling fan, floral single bed, built-in wood closet, and en-suite bathroom.",
+      "Kost khusus putri dua lantai di Wonokromo, Surabaya Selatan. Dilengkapi pagar besi penuh dan kanopi parkir motor yang teduh, ruang makan bersama lantai satu, dua area dapur lengkap dengan kompor gas, pengawasan CCTV di area tangga, serta tujuh kamar ber-AC dengan meteran listrik masing-masing dan kamar mandi dalam.",
     address: "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
     district: "Wonokromo, Surabaya",
     mapEmbedQuery: "Wonokromo, Surabaya, Jawa Timur",
@@ -1218,7 +1218,7 @@ export const SEED_PROPERTIES: Property[] = [
           deposit: 250000,
           areaSqm: 12,
           description:
-            "Kamar contoh utama berkeramik merah marun dengan akses langsung ke dapur bersama belakang. Dilengkapi pintu kayu berbovenlicht kaca 2 daun, lemari kayu built-in bertirai putih, meja toska bertaplak oranye, ranjang kayu sprei biru floral, AC Split, kipas angin plafon gantung, jendela tinggi berkasa hijau tua, dan kamar mandi dalam.",
+            "Kamar lantai satu sisi belakang dengan akses dekat ke dapur bersama. Dilengkapi pintu kayu berventilasi kaca atas, lemari kayu tanam bertirai, meja samping, ranjang single, AC split, kipas plafon, jendela tinggi berkasa, dan kamar mandi dalam.",
           facilities: [
             "AC Split",
             "Kipas Angin Plafon",
@@ -1754,9 +1754,9 @@ export const SEED_PROPERTIES: Property[] = [
     type: "boarding_house",
     genderTag: "putra",
     tagline:
-      "Kost 2 Lantai Ekonomis dengan Ruang Makan Bersama, Dapur Bawah Tangga & Kamar Jendela Nako di Wonokromo",
+      "Kost putra 2 lantai terjangkau dengan ruang makan bersama, dapur bawah tangga, dan kamar berventilasi baik di Wonokromo.",
     summary:
-      "Modeled directly from site photography in public/kost-non-ac. This 2-story boarding house in Wonokromo, South Surabaya features a full-width forest-green folding steel gate, curved bronze translucent polycarbonate carport canopy, stepped modern flat roof cornice, front 2F balcony, cream-tiled common dining hall with floral 4-seat dining table, L-shaped concrete & wrought-iron staircase, white-tiled under-stair shared kitchen with maroon sink curtain & gas stove, individual sub-kWh meters, and bright Non-AC bedrooms with dark-wood doors, nako glass-louver windows, honey-brown mirrored wardrobes, tufted-headboard floral spring beds, and batik-draped study desks.",
+      "Kost khusus putra dua lantai di Wonokromo, Surabaya Selatan yang rapi dan terang. Tersedia halaman parkir motor berkanopi, ruang makan bersama di lantai dasar, dapur keramik bawah tangga lengkap dengan kompor dan bak cuci, meteran listrik per kamar, serta kamar berperabot lengkap dengan jendela nako berteralis dan kipas angin.",
     address: "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
     district: "Wonokromo, Surabaya",
     mapEmbedQuery: "Wonokromo, Surabaya, Jawa Timur",
@@ -1986,7 +1986,7 @@ export const SEED_PROPERTIES: Property[] = [
         {
           id: "ar-nac-102",
           code: "N-102",
-          name: "Kamar N-102 — Tipe Non-AC Lantai 1 (Sesuai Foto)",
+          name: "Kamar N-102 · Putra Non-AC (Lantai 1 Tengah)",
           floor: 0,
           category: "bedroom",
           rentable: true,
@@ -1995,7 +1995,7 @@ export const SEED_PROPERTIES: Property[] = [
           deposit: 150000,
           areaSqm: 13,
           description:
-            "Kamar Non-AC persis seperti foto dokumentasi 01 & 03 menghadap langsung ke ruang makan dan dapur keramik bawah tangga. Dilengkapi spring bed sandaran tufted abu-abu bersprei floral kuning, lemari kayu cokelat madu 2 pintu dengan cermin lengkung, meja belajar taplak batik merah-krem & kursi putar hitam, kapstok 5 kait di dinding, jendela nako kaca bergorden krem, pintu kayu cokelat, serta kipas angin dinding.",
+            "Kamar lantai satu menghadap ruang makan dan dapur bawah tangga. Dilengkapi spring bed dengan sandaran empuk, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, gantungan baju dinding, jendela nako bergorden, dan kipas angin dinding.",
           facilities: [
             "Spring Bed + Sprei Floral",
             "Lemari Kayu Cermin 2 Pintu",
@@ -2199,7 +2199,7 @@ export const SEED_PROPERTIES: Property[] = [
           deposit: 0,
           areaSqm: 7,
           description:
-            "Balkon teduh lantai 2 menghadap jalan depan dan kanopi lengkung dengan pagar besi horizontal putih serta tanaman pot hijau sesuai tampak depan bangunan.",
+            "Balkon teduh lantai dua menghadap jalan depan dengan pagar besi horizontal putih dan tanaman pot.",
           facilities: ["Railing Besi Horizontal", "Teras Teduh 2F", "Tanaman Pot"],
           photos: ["/kost-non-ac/04-foto.jpg"],
           bounds: { x: -1.65, z: 2.9, width: 5.1, depth: 1.4 },
@@ -2229,7 +2229,7 @@ export const SEED_PROPERTIES: Property[] = [
           deposit: 150000,
           areaSqm: 13,
           description:
-            "Kamar Non-AC lantai 2 menghadap depan (jendela kanan atas pada foto tampak bangunan) dengan pintu kayu cokelat, jendela nako, spring bed floral, lemari cermin 2 pintu, meja belajar, dan kipas angin.",
+            "Kamar lantai dua menghadap depan dengan pencahayaan alami yang baik, pintu kayu, jendela nako, spring bed, lemari cermin 2 pintu, meja belajar, dan kipas angin.",
           facilities: [
             "Spring Bed + Dipan",
             "Lemari Kayu 2 Pintu + Cermin",

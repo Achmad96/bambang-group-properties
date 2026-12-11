@@ -3,17 +3,15 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Building2,
+  ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
-  KeyRound,
   LogOut,
   Pencil,
   Save,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import type { Property, RoomSpec, RoomStatus } from "@/types/property";
+import { useLocale } from "@/components/LocaleProvider";
 import {
   formatIDR,
   getPropertyAvailabilitySummary,
@@ -29,6 +27,7 @@ export function AdminDashboardClient({
   initialAuthenticated,
   initialProperties,
 }: AdminDashboardClientProps) {
+  const { locale, t } = useLocale();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [passcode, setPasscode] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
@@ -41,7 +40,6 @@ export function AdminDashboardClient({
   const [savingId, setSavingId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Room modal edit state
   const [editingRoom, setEditingRoom] = useState<RoomSpec | null>(null);
   const [roomForm, setRoomForm] = useState({
     name: "",
@@ -53,7 +51,6 @@ export function AdminDashboardClient({
     facilitiesText: "",
   });
 
-  // Property settings form synced with active property
   const activeProperty = useMemo(
     () => properties.find((p) => p.id === activePropId) ?? properties[0],
     [properties, activePropId]
@@ -97,14 +94,13 @@ export function AdminDashboardClient({
         body: JSON.stringify({ passcode }),
       });
       if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
-        setAuthError(data.error ?? "Invalid passcode");
+        setAuthError(t.admin.invalidPasscode);
         return;
       }
       setAuthenticated(true);
       setPasscode("");
     } catch {
-      setAuthError("Could not sign in. Please try again.");
+      setAuthError(t.admin.signInError);
     } finally {
       setAuthLoading(false);
     }
@@ -135,9 +131,9 @@ export function AdminDashboardClient({
       setProperties((prev) =>
         prev.map((p) => (p.id === data.property.id ? data.property : p))
       );
-      showToast("Room status updated & synced to 3D viewer");
+      showToast(t.admin.toastRoomStatus);
     } catch {
-      showToast("Error updating room status");
+      showToast(t.admin.toastRoomStatusErr);
     } finally {
       setSavingId(null);
     }
@@ -189,9 +185,9 @@ export function AdminDashboardClient({
         prev.map((p) => (p.id === data.property.id ? data.property : p))
       );
       setEditingRoom(null);
-      showToast(`Saved changes for ${roomForm.name}`);
+      showToast(t.admin.toastRoomSaved(roomForm.name));
     } catch {
-      showToast("Failed to save room details");
+      showToast(t.admin.toastRoomSaveErr);
     } finally {
       setSavingId(null);
     }
@@ -221,9 +217,9 @@ export function AdminDashboardClient({
       setProperties((prev) =>
         prev.map((p) => (p.id === data.property.id ? data.property : p))
       );
-      showToast("Property details updated");
+      showToast(t.admin.toastPropSaved);
     } catch {
-      showToast("Failed to update property settings");
+      showToast(t.admin.toastPropSaveErr);
     } finally {
       setSavingId(null);
     }
@@ -248,60 +244,61 @@ export function AdminDashboardClient({
     };
   }, [properties]);
 
+  const inputClass =
+    "mt-1.5 w-full border border-[#CFC7B9] bg-white px-3 py-2 text-sm text-[#191714] outline-none transition focus:border-[#191714]";
+
   if (!authenticated) {
     return (
       <div className="mx-auto flex min-h-[75vh] max-w-md items-center px-4 py-12">
-        <div className="w-full rounded-3xl border border-[#e3ddd2] bg-white p-8 shadow-sm">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#181a1f] text-[#e5a076]">
-            <KeyRound className="h-6 w-6" />
-          </div>
-          <h1 className="mt-5 font-serif text-3xl text-[#181a1f]">
-            Owner Admin Portal
+        <div className="w-full border border-[#CFC7B9] bg-[#FAF8F4] p-8">
+          <p className="font-mono text-[10px] tracking-[0.14em] text-[#9E472A] uppercase">
+            Bambang Group · Surabaya
+          </p>
+          <h1 className="mt-2 font-serif text-4xl text-[#191714]">
+            {t.admin.loginHeading}
           </h1>
-          <p className="mt-2 text-sm text-stone-600">
-            Update room availability, monthly rents, facilities, and WhatsApp
-            contact settings—synced live to the 3D property models.
+          <p className="mt-2.5 text-sm leading-relaxed text-[#575148]">
+            {t.admin.loginSubtitle}
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
               <label
                 htmlFor="passcode"
-                className="block text-xs font-semibold text-stone-700"
+                className="block font-mono text-[11px] tracking-wider text-[#4C473F] uppercase"
               >
-                Owner Passcode
+                {t.admin.passcodeLabel}
               </label>
               <input
                 id="passcode"
                 type="password"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Enter passcode"
-                className="mt-1.5 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3.5 py-2.5 text-sm text-[#181a1f] outline-none focus:border-[#b8643b] focus:bg-white"
+                placeholder={t.admin.passcodePlaceholder}
+                className={inputClass}
                 required
               />
             </div>
 
             {authError && (
-              <p className="text-xs font-medium text-rose-600">{authError}</p>
+              <p className="text-xs font-medium text-[#8E2F26]">{authError}</p>
             )}
 
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full rounded-xl bg-[#181a1f] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b8643b] disabled:opacity-60"
+              className="w-full bg-[#191714] px-4 py-2.5 text-xs font-medium tracking-wide text-[#FAF8F4] transition hover:bg-[#9E472A] disabled:opacity-60"
             >
-              {authLoading ? "Signing in…" : "Sign In to Dashboard"}
+              {authLoading ? t.admin.signingIn : t.admin.signIn}
             </button>
           </form>
 
-          <div className="mt-5 rounded-xl border border-amber-200/70 bg-amber-50/70 p-3 text-xs text-amber-900">
-            <strong>Prototype demo passcode:</strong>{" "}
-            <code className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold">
+          <div className="mt-6 border-t border-[#E5DED2] pt-4 text-xs leading-relaxed text-[#625C53]">
+            <span>{t.admin.demoPasscodePrefix}</span>{" "}
+            <code className="border border-[#DDD6CA] bg-white px-1.5 py-0.5 font-mono font-medium text-[#191714]">
               bambang2026
             </code>{" "}
-            (change anytime via <code>ADMIN_PASSCODE</code> in{" "}
-            <code>.env.local</code>).
+            <span>{t.admin.demoPasscodeSuffix}</span>
           </div>
         </div>
       </div>
@@ -312,58 +309,59 @@ export function AdminDashboardClient({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-full bg-[#181a1f] px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+        <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 border border-white/15 bg-[#191714] px-4 py-2.5 text-xs font-medium text-[#FAF8F4] shadow-lg">
+          <CheckCircle2 className="h-4 w-4 text-[#69B890]" />
           {toast}
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#e7e2da] pb-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6CA] pb-6 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#246a4f] uppercase">
-            <ShieldCheck className="h-4 w-4" />
-            Owner Management Console
+          <span className="font-mono text-[11px] tracking-[0.14em] text-[#234E3C] uppercase">
+            {t.admin.consoleEyebrow}
           </span>
-          <h1 className="mt-1 font-serif text-3xl text-[#181a1f] sm:text-4xl">
-            Bambang Group Portfolio
+          <h1 className="mt-1.5 font-serif text-3xl text-[#191714] sm:text-4xl">
+            {t.admin.consoleHeading}
           </h1>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#dfd8cd] bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start border border-[#CFC7B9] bg-[#FAF8F4] px-4 py-2 text-xs font-medium text-[#191714] transition hover:border-[#8E2F26] hover:text-[#8E2F26] sm:self-auto"
         >
           <LogOut className="h-3.5 w-3.5" />
-          Sign Out
+          {t.admin.signOut}
         </button>
       </div>
 
-      {/* KPI Row */}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* KPI Strip */}
+      <div className="mt-6 grid border border-[#DDD6CA] bg-[#FAF8F4] sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: "Total Properties", value: kpis.propertyCount },
-          { label: "Rentable Units", value: kpis.totalUnits },
+          { label: t.admin.kpiProperties, value: kpis.propertyCount },
+          { label: t.admin.kpiUnits, value: kpis.totalUnits },
           {
-            label: "Available Now",
+            label: t.admin.kpiAvailable,
             value: kpis.availableUnits,
-            accent: "text-emerald-700",
+            accent: "text-[#234E3C]",
           },
           {
-            label: "Occupancy Rate",
+            label: t.admin.kpiOccupancy,
             value: `${kpis.occupancyPct}%`,
-            accent: "text-[#b8643b]",
+            accent: "text-[#9E472A]",
           },
-        ].map((card) => (
+        ].map((card, i) => (
           <div
             key={card.label}
-            className="rounded-2xl border border-[#e3ddd2] bg-white p-5 shadow-xs"
+            className={`p-5 ${
+              i > 0 ? "border-t border-[#E5DED2] sm:border-t-0 sm:border-l" : ""
+            }`}
           >
-            <span className="text-xs font-medium text-stone-500">
+            <span className="font-mono text-[10px] tracking-[0.12em] text-[#7A7368] uppercase">
               {card.label}
             </span>
             <p
-              className={`mt-1 text-3xl font-bold ${card.accent ?? "text-[#181a1f]"}`}
+              className={`mt-1.5 font-mono text-3xl font-medium tabular-nums ${card.accent ?? "text-[#191714]"}`}
             >
               {card.value}
             </p>
@@ -372,32 +370,37 @@ export function AdminDashboardClient({
       </div>
 
       {/* Property Switcher Tabs */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {properties.map((prop) => (
-            <button
-              key={prop.id}
-              type="button"
-              onClick={() => selectPropertyTab(prop)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                activeProperty?.id === prop.id
-                  ? "border-[#181a1f] bg-[#181a1f] text-white"
-                  : "border-[#e3ddd2] bg-white text-stone-700 hover:border-stone-400"
-              }`}
-            >
-              <Building2 className="h-3.5 w-3.5" />
-              {prop.name}
-            </button>
-          ))}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6CA]">
+        <div className="flex flex-wrap gap-6">
+          {properties.map((prop) => {
+            const active = activeProperty?.id === prop.id;
+            return (
+              <button
+                key={prop.id}
+                type="button"
+                onClick={() => selectPropertyTab(prop)}
+                className={`relative pb-3 text-xs font-medium transition ${
+                  active
+                    ? "text-[#191714]"
+                    : "text-[#625C53] hover:text-[#191714]"
+                }`}
+              >
+                {prop.name}
+                {active && (
+                  <span className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#9E472A]" />
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {activeProperty && (
           <Link
             href={`/properties/${activeProperty.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#b8643b] hover:underline"
+            className="mb-2 inline-flex items-center gap-1 font-mono text-[11px] text-[#9E472A] underline-offset-4 hover:underline"
           >
-            Open Live 3D View
-            <ExternalLink className="h-3.5 w-3.5" />
+            {t.admin.openLive3D}
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         )}
       </div>
@@ -407,19 +410,19 @@ export function AdminDashboardClient({
           {/* Property Settings Form */}
           <form
             onSubmit={handleSavePropertySettings}
-            className="rounded-2xl border border-[#e3ddd2] bg-white p-6 shadow-xs lg:col-span-4"
+            className="border border-[#DDD6CA] bg-[#FAF8F4] p-6 lg:col-span-4"
           >
-            <h2 className="text-base font-bold text-[#181a1f]">
-              Property Settings
+            <h2 className="font-serif text-2xl text-[#191714]">
+              {t.admin.settingsHeading}
             </h2>
-            <p className="mt-1 text-xs text-stone-500">
-              Updates WhatsApp inquiry links and listing metadata immediately.
+            <p className="mt-1 text-xs leading-relaxed text-[#625C53]">
+              {t.admin.settingsSubtitle}
             </p>
 
-            <div className="mt-4 space-y-4">
+            <div className="mt-5 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  WhatsApp Number (digits with country code)
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.whatsappLabel}
                 </label>
                 <input
                   type="text"
@@ -430,13 +433,13 @@ export function AdminDashboardClient({
                       whatsappNumber: e.target.value,
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  District / Area
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.districtLabel}
                 </label>
                 <input
                   type="text"
@@ -444,13 +447,13 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setPropDraft((d) => ({ ...d, district: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  Full Address
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.addressLabel}
                 </label>
                 <input
                   type="text"
@@ -458,15 +461,15 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setPropDraft((d) => ({ ...d, address: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                 />
               </div>
 
               {activeProperty.type === "rented_house" && (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700">
-                      Whole-House Lease Status
+                    <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                      {t.admin.leaseStatusLabel}
                     </label>
                     <select
                       value={propDraft.wholePropertyStatus}
@@ -476,18 +479,20 @@ export function AdminDashboardClient({
                           wholePropertyStatus: e.target.value as RoomStatus,
                         }))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                      className={inputClass}
                     >
-                      <option value="available">Available</option>
-                      <option value="occupied">Occupied</option>
-                      <option value="maintenance">Maintenance</option>
+                      <option value="available">{t.status.available}</option>
+                      <option value="occupied">{t.status.occupied}</option>
+                      <option value="maintenance">
+                        {t.status.maintenance}
+                      </option>
                     </select>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700">
-                        Monthly Rent (IDR)
+                      <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                        {t.admin.monthlyRentIdr}
                       </label>
                       <input
                         type="number"
@@ -498,12 +503,12 @@ export function AdminDashboardClient({
                             wholePropertyRent: Number(e.target.value),
                           }))
                         }
-                        className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                        className={inputClass}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700">
-                        Deposit (IDR)
+                      <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                        {t.admin.depositIdr}
                       </label>
                       <input
                         type="number"
@@ -514,7 +519,7 @@ export function AdminDashboardClient({
                             wholePropertyDeposit: Number(e.target.value),
                           }))
                         }
-                        className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                        className={inputClass}
                       />
                     </div>
                   </div>
@@ -524,32 +529,30 @@ export function AdminDashboardClient({
               <button
                 type="submit"
                 disabled={savingId === activeProperty.id}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#181a1f] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#b8643b] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 bg-[#191714] px-4 py-2.5 text-xs font-medium text-[#FAF8F4] transition hover:bg-[#9E472A] disabled:opacity-60"
               >
                 <Save className="h-3.5 w-3.5" />
                 {savingId === activeProperty.id
-                  ? "Saving…"
-                  : "Save Property Settings"}
+                  ? t.admin.saving
+                  : t.admin.saveSettings}
               </button>
             </div>
           </form>
 
           {/* Rooms & Spaces Table */}
-          <div className="overflow-hidden rounded-2xl border border-[#e3ddd2] bg-white shadow-xs lg:col-span-8">
-            <div className="border-b border-[#efeae2] p-5">
-              <h2 className="text-base font-bold text-[#181a1f]">
-                Rooms & Availability ({activeProperty.building.rooms.length}{" "}
-                spaces)
+          <div className="border border-[#DDD6CA] bg-[#FAF8F4] lg:col-span-8">
+            <div className="border-b border-[#E5DED2] p-5">
+              <h2 className="font-serif text-2xl text-[#191714]">
+                {t.admin.roomsHeading(activeProperty.building.rooms.length)}
               </h2>
-              <p className="mt-1 text-xs text-stone-500">
-                Toggle room status in one click to immediately update 3D
-                dollhouse badges and availability highlights.
+              <p className="mt-1 text-xs text-[#625C53]">
+                {t.admin.roomsSubtitle}
               </p>
             </div>
 
-            <div className="divide-y divide-[#f1ece4]">
+            <div className="divide-y divide-[#EAE3D7]">
               {activeProperty.building.rooms.map((room) => {
-                const statusMeta = getStatusMeta(room.status);
+                const statusMeta = getStatusMeta(room.status, locale);
                 return (
                   <div
                     key={room.id}
@@ -557,36 +560,40 @@ export function AdminDashboardClient({
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-bold text-stone-700">
+                        <span className="border border-[#D5CEC2] bg-[#F4F1EA] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#191714]">
                           {room.code}
                         </span>
-                        <span className="text-sm font-bold text-[#181a1f]">
+                        <span className="text-sm font-semibold text-[#191714]">
                           {room.name}
                         </span>
-                        <span className="text-xs text-stone-400">
-                          · Floor {room.floor + 1} · {room.areaSqm} m²
+                        <span className="font-mono text-[11px] text-[#7A7368]">
+                          · {t.explorer.floorLabel(room.floor + 1)} ·{" "}
+                          {room.areaSqm} m²
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-stone-500">
+                      <p className="mt-1 font-mono text-[11px] text-[#625C53] tabular-nums">
                         {room.rentable
-                          ? `${formatIDR(room.monthlyRent)} / month · Deposit ${formatIDR(room.deposit)}`
-                          : "Shared / interior space"}
+                          ? t.admin.rentSummary(
+                              formatIDR(room.monthlyRent, locale),
+                              formatIDR(room.deposit, locale)
+                            )
+                          : t.admin.sharedSpaceLabel}
                       </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
                       {room.rentable ? (
-                        <div className="flex items-center rounded-full border border-[#e3ddd2] bg-[#faf8f4] p-0.5">
+                        <div className="flex items-center border border-[#D5CEC2] bg-[#F4F1EA] p-0.5">
                           {(
                             ["available", "occupied", "maintenance"] as const
                           ).map((st) => {
                             const active = room.status === st;
                             const label =
                               st === "available"
-                                ? "Available"
+                                ? t.status.available
                                 : st === "occupied"
-                                  ? "Occupied"
-                                  : "Maint.";
+                                  ? t.status.occupied
+                                  : t.status.maintenanceShort;
                             return (
                               <button
                                 key={st}
@@ -599,14 +606,14 @@ export function AdminDashboardClient({
                                     st
                                   )
                                 }
-                                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                                className={`px-2.5 py-1 text-[11px] font-medium transition ${
                                   active
                                     ? st === "available"
-                                      ? "bg-emerald-600 text-white"
+                                      ? "bg-[#234E3C] text-[#FAF8F4]"
                                       : st === "occupied"
-                                        ? "bg-rose-600 text-white"
-                                        : "bg-amber-600 text-white"
-                                    : "text-stone-600 hover:text-stone-900"
+                                        ? "bg-[#9E352B] text-[#FAF8F4]"
+                                        : "bg-[#9A661B] text-[#FAF8F4]"
+                                    : "text-[#575148] hover:text-[#191714]"
                                 }`}
                               >
                                 {label}
@@ -616,19 +623,19 @@ export function AdminDashboardClient({
                         </div>
                       ) : (
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${statusMeta.badgeClass} opacity-60`}
+                          className={`border px-2 py-0.5 font-mono text-[10px] ${statusMeta.badgeClass} opacity-70`}
                         >
-                          Space
+                          {t.admin.spaceBadge}
                         </span>
                       )}
 
                       <button
                         type="button"
                         onClick={() => openRoomEditor(room)}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#dfd8cd] bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-[#181a1f] hover:text-[#181a1f]"
+                        className="inline-flex items-center gap-1 border border-[#CFC7B9] bg-white px-3 py-1.5 text-xs font-medium text-[#191714] transition hover:border-[#191714]"
                       >
                         <Pencil className="h-3 w-3" />
-                        Edit
+                        {t.admin.editBtn}
                       </button>
                     </div>
                   </div>
@@ -641,21 +648,21 @@ export function AdminDashboardClient({
 
       {/* Room Details Edit Modal */}
       {editingRoom && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#e3ddd2] bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#efeae2] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#191714]/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg border border-[#CFC7B9] bg-[#FAF8F4] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E5DED2] pb-3">
               <div>
-                <span className="text-[11px] font-bold tracking-wider text-stone-400 uppercase">
-                  Editing {editingRoom.code}
+                <span className="font-mono text-[10px] tracking-[0.12em] text-[#9E472A] uppercase">
+                  {t.admin.editingPrefix(editingRoom.code)}
                 </span>
-                <h3 className="text-lg font-bold text-[#181a1f]">
+                <h3 className="font-serif text-2xl text-[#191714]">
                   {editingRoom.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingRoom(null)}
-                className="rounded-full p-1.5 text-stone-500 hover:bg-stone-100"
+                className="border border-transparent p-1.5 text-[#625C53] hover:border-[#CFC7B9] hover:text-[#191714]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -663,8 +670,8 @@ export function AdminDashboardClient({
 
             <form onSubmit={handleSaveRoomDetails} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  Room Display Name
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.roomDisplayName}
                 </label>
                 <input
                   type="text"
@@ -672,7 +679,7 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setRoomForm((f) => ({ ...f, name: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                   required
                 />
               </div>
@@ -680,8 +687,8 @@ export function AdminDashboardClient({
               {editingRoom.rentable && (
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700">
-                      Status
+                    <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                      {t.admin.statusLabel}
                     </label>
                     <select
                       value={roomForm.status}
@@ -691,16 +698,18 @@ export function AdminDashboardClient({
                           status: e.target.value as RoomStatus,
                         }))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-2.5 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                      className={inputClass}
                     >
-                      <option value="available">Available</option>
-                      <option value="occupied">Occupied</option>
-                      <option value="maintenance">Maintenance</option>
+                      <option value="available">{t.status.available}</option>
+                      <option value="occupied">{t.status.occupied}</option>
+                      <option value="maintenance">
+                        {t.status.maintenance}
+                      </option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700">
-                      Monthly Rent (IDR)
+                    <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                      {t.admin.monthlyRentIdr}
                     </label>
                     <input
                       type="number"
@@ -711,12 +720,12 @@ export function AdminDashboardClient({
                           monthlyRent: Number(e.target.value),
                         }))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700">
-                      Deposit (IDR)
+                    <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                      {t.admin.depositIdr}
                     </label>
                     <input
                       type="number"
@@ -727,15 +736,15 @@ export function AdminDashboardClient({
                           deposit: Number(e.target.value),
                         }))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                      className={inputClass}
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  Area (m²)
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.areaLabel}
                 </label>
                 <input
                   type="number"
@@ -746,13 +755,13 @@ export function AdminDashboardClient({
                       areaSqm: Number(e.target.value),
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  Description
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.descriptionLabel}
                 </label>
                 <textarea
                   rows={3}
@@ -760,13 +769,13 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setRoomForm((f) => ({ ...f, description: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700">
-                  Facilities (comma-separated)
+                <label className="block font-mono text-[10px] tracking-wider text-[#575148] uppercase">
+                  {t.admin.facilitiesLabel}
                 </label>
                 <input
                   type="text"
@@ -777,7 +786,7 @@ export function AdminDashboardClient({
                       facilitiesText: e.target.value,
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[#dcd5c9] bg-[#faf8f4] px-3 py-2 text-sm outline-none focus:border-[#b8643b] focus:bg-white"
+                  className={inputClass}
                 />
               </div>
 
@@ -785,17 +794,17 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={() => setEditingRoom(null)}
-                  className="rounded-xl border border-[#dcd5c9] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                  className="border border-[#CFC7B9] bg-white px-4 py-2 text-xs font-medium text-[#191714] hover:border-[#191714]"
                 >
-                  Cancel
+                  {t.admin.cancel}
                 </button>
                 <button
                   type="submit"
                   disabled={savingId === editingRoom.id}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#181a1f] px-5 py-2 text-xs font-semibold text-white hover:bg-[#b8643b]"
+                  className="inline-flex items-center gap-1.5 bg-[#191714] px-5 py-2 text-xs font-medium text-[#FAF8F4] transition hover:bg-[#9E472A]"
                 >
                   <Save className="h-3.5 w-3.5" />
-                  Save Changes
+                  {t.admin.saveChanges}
                 </button>
               </div>
             </form>

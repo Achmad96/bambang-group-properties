@@ -14,6 +14,7 @@ import {
   Sun,
 } from "lucide-react";
 import type { Property, RoomSpec } from "@/types/property";
+import { useLocale } from "@/components/LocaleProvider";
 import { BuildingScene, type FloorFilter, type ViewMode } from "./BuildingScene";
 import { CameraRig } from "./CameraRig";
 import {
@@ -43,6 +44,7 @@ export function Property3DViewer({
   onSelectRoom,
   onWalkToRoom,
 }: Property3DViewerProps) {
+  const { t } = useLocale();
   const [lightingMode, setLightingMode] = useState<"day" | "evening">("day");
   const [showStatusOverlay, setShowStatusOverlay] = useState(true);
   const [resetSignal, setResetSignal] = useState(0);
@@ -62,16 +64,16 @@ export function Property3DViewer({
 
   const floorOptions = useMemo(() => {
     const floors: { label: string; value: FloorFilter }[] = [
-      { label: "Exterior", value: "all" },
+      { label: t.viewer.exterior, value: "all" },
     ];
     for (let f = property.building.floorCount - 1; f >= 0; f--) {
-      floors.push({ label: `${f + 1}F Cutaway`, value: f });
+      floors.push({ label: t.viewer.floorCutaway(f + 1), value: f });
     }
     return floors;
-  }, [property.building.floorCount]);
+  }, [property.building.floorCount, t.viewer]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#e3ddd2] bg-[#e9e4db] shadow-sm select-none">
+    <div className="relative h-full w-full overflow-hidden border border-[#CFC7B9] bg-[#E8E2D7] select-none">
       {/* Three.js Interactive Viewport */}
       <Canvas
         shadows
@@ -150,24 +152,23 @@ export function Property3DViewer({
         />
       </Canvas>
 
-      {/* React 19-safe 3D HTML Overlay Layer (no nested createRoot) */}
+      {/* React 19-safe 3D HTML Overlay Layer */}
       <HtmlOverlayLayer store={overlayStore} />
 
-      {/* ===================== TOP-LEFT MODE & FLOOR CONTROLS ===================== */}
-      <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2">
-        {/* Dollhouse vs Walkthrough Toggle */}
-        <div className="pointer-events-auto flex items-center rounded-full border border-white/75 bg-white/90 p-1 shadow-md backdrop-blur-md">
+      {/* Top-Left Mode & Floor Controls */}
+      <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
+        <div className="pointer-events-auto flex items-center border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 shadow-xs backdrop-blur-sm">
           <button
             type="button"
             onClick={() => onViewModeChange("dollhouse")}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition ${
               viewMode === "dollhouse"
-                ? "bg-[#181a1f] text-white shadow-sm"
-                : "text-stone-600 hover:text-stone-900"
+                ? "bg-[#191714] text-[#FAF8F4]"
+                : "text-[#575148] hover:text-[#191714]"
             }`}
           >
             <Box className="h-3.5 w-3.5" />
-            Dollhouse 3D
+            {t.viewer.dollhouseMode}
           </button>
           <button
             type="button"
@@ -175,30 +176,29 @@ export function Property3DViewer({
               onViewModeChange("walkthrough");
               if (activeWalkRoom) onWalkToRoom(activeWalkRoom);
             }}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition ${
               viewMode === "walkthrough"
-                ? "bg-[#b8643b] text-white shadow-sm"
-                : "text-stone-600 hover:text-stone-900"
+                ? "bg-[#9E472A] text-[#FAF8F4]"
+                : "text-[#575148] hover:text-[#191714]"
             }`}
           >
             <Footprints className="h-3.5 w-3.5" />
-            Walk Inside
+            {t.viewer.walkthroughMode}
           </button>
         </div>
 
-        {/* Floor Cutaway Pills (Dollhouse mode only) */}
         {viewMode === "dollhouse" && (
-          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/75 bg-white/90 p-1 shadow-md backdrop-blur-md">
-            <Layers className="ml-2 h-3.5 w-3.5 text-stone-400" />
+          <div className="pointer-events-auto flex items-center gap-0.5 border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 shadow-xs backdrop-blur-sm">
+            <Layers className="mx-1.5 h-3.5 w-3.5 text-[#7A7368]" />
             {floorOptions.map((opt) => (
               <button
                 key={String(opt.value)}
                 type="button"
                 onClick={() => onVisibleFloorChange(opt.value)}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                className={`px-2.5 py-1.5 font-mono text-[11px] font-medium transition ${
                   visibleFloor === opt.value
-                    ? "bg-[#246a4f] text-white"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                    ? "bg-[#234E3C] text-[#FAF8F4]"
+                    : "text-[#575148] hover:bg-[#EAE3D7] hover:text-[#191714]"
                 }`}
               >
                 {opt.label}
@@ -208,21 +208,21 @@ export function Property3DViewer({
         )}
       </div>
 
-      {/* ===================== TOP-RIGHT LIGHTING & DISPLAY TOOLS ===================== */}
-      <div className="pointer-events-none absolute top-3.5 right-3.5 z-10 flex items-center gap-1.5">
+      {/* Top-Right Lighting & Display Controls */}
+      <div className="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5">
         {viewMode === "dollhouse" && (
           <button
             type="button"
             onClick={() => setShowStatusOverlay((v) => !v)}
-            title="Toggle Room Availability Tint"
-            className={`pointer-events-auto flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-md backdrop-blur-md transition ${
+            title={t.viewer.statusOverlayTitle}
+            className={`pointer-events-auto flex items-center gap-1.5 border px-2.5 py-1.5 text-xs font-medium shadow-xs backdrop-blur-sm transition ${
               showStatusOverlay
-                ? "border-emerald-200 bg-white/92 text-emerald-800"
-                : "border-white/75 bg-white/80 text-stone-600 hover:bg-white"
+                ? "border-[#234E3C] bg-[#EEF3F0]/95 text-[#1F4A39]"
+                : "border-[#CFC7B9] bg-[#FAF8F4]/90 text-[#575148] hover:text-[#191714]"
             }`}
           >
             <Eye className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Status Overlay</span>
+            <span className="hidden sm:inline">{t.viewer.statusOverlay}</span>
           </button>
         )}
 
@@ -231,18 +231,18 @@ export function Property3DViewer({
           onClick={() =>
             setLightingMode((m) => (m === "day" ? "evening" : "day"))
           }
-          title="Switch Day / Evening Lighting"
-          className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/75 bg-white/90 px-3 py-1.5 text-xs font-semibold text-stone-700 shadow-md backdrop-blur-md transition hover:bg-white"
+          title={t.viewer.lightingTitle}
+          className="pointer-events-auto flex items-center gap-1.5 border border-[#CFC7B9] bg-[#FAF8F4]/95 px-2.5 py-1.5 text-xs font-medium text-[#191714] shadow-xs backdrop-blur-sm transition hover:bg-white"
         >
           {lightingMode === "day" ? (
             <>
-              <Sun className="h-3.5 w-3.5 text-amber-500" />
-              <span className="hidden sm:inline">Day</span>
+              <Sun className="h-3.5 w-3.5 text-[#B87A24]" />
+              <span className="hidden sm:inline">{t.viewer.day}</span>
             </>
           ) : (
             <>
-              <Moon className="h-3.5 w-3.5 text-indigo-500" />
-              <span className="hidden sm:inline">Evening</span>
+              <Moon className="h-3.5 w-3.5 text-[#495F8C]" />
+              <span className="hidden sm:inline">{t.viewer.evening}</span>
             </>
           )}
         </button>
@@ -251,50 +251,50 @@ export function Property3DViewer({
           <button
             type="button"
             onClick={() => setResetSignal((n) => n + 1)}
-            title="Reset 3D Camera"
-            className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-white/75 bg-white/90 text-stone-700 shadow-md backdrop-blur-md transition hover:bg-white"
+            title={t.viewer.resetCameraTitle}
+            className="pointer-events-auto flex h-8 w-8 items-center justify-center border border-[#CFC7B9] bg-[#FAF8F4]/95 text-[#191714] shadow-xs backdrop-blur-sm transition hover:bg-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
 
-      {/* ===================== BOTTOM NAVIGATION BAR ===================== */}
-      <div className="pointer-events-none absolute right-3.5 bottom-3.5 left-3.5 z-10 flex flex-col items-center justify-between gap-2 sm:flex-row">
+      {/* Bottom Navigation Bar */}
+      <div className="pointer-events-none absolute right-3 bottom-3 left-3 z-10 flex flex-col items-center justify-between gap-2 sm:flex-row">
         {viewMode === "dollhouse" ? (
           <>
-            <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/75 bg-white/90 px-3.5 py-1.5 text-xs text-stone-600 shadow-md backdrop-blur-md">
-              <Compass className="h-3.5 w-3.5 text-[#b8643b]" />
-              <span>Drag to orbit · Scroll to zoom · Click any room to inspect</span>
+            <div className="pointer-events-auto flex items-center gap-2 border border-[#CFC7B9] bg-[#FAF8F4]/95 px-3 py-1.5 text-[11px] text-[#575148] shadow-xs backdrop-blur-sm">
+              <Compass className="h-3.5 w-3.5 text-[#9E472A]" />
+              <span>{t.viewer.dollhouseHint}</span>
             </div>
             {property.type === "boarding_house" && (
-              <div className="pointer-events-auto flex items-center gap-3 rounded-full border border-white/75 bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-stone-700 shadow-md backdrop-blur-md">
+              <div className="pointer-events-auto flex items-center gap-3 border border-[#CFC7B9] bg-[#FAF8F4]/95 px-3 py-1.5 font-mono text-[10px] font-medium text-[#191714] shadow-xs backdrop-blur-sm">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Available
+                  <span className="h-2 w-2 rounded-full bg-[#236B4E]" />
+                  {t.status.available}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-rose-500" />
-                  Occupied
+                  <span className="h-2 w-2 rounded-full bg-[#B64137]" />
+                  {t.status.occupied}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  Maintenance
+                  <span className="h-2 w-2 rounded-full bg-[#B87A24]" />
+                  {t.status.maintenance}
                 </span>
               </div>
             )}
           </>
         ) : (
-          <div className="pointer-events-auto flex w-full flex-col gap-2 rounded-2xl border border-white/25 bg-[#181a1f]/88 p-3 text-white shadow-xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+          <div className="pointer-events-auto flex w-full flex-col gap-2 border border-white/20 bg-[#191714]/92 p-3 text-[#FAF8F4] shadow-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="text-[11px] font-medium tracking-wider text-stone-400 uppercase">
-                Standing inside · Floor {(activeWalkRoom?.floor ?? 0) + 1}
+              <p className="font-mono text-[10px] tracking-[0.12em] text-[#B8AFA0] uppercase">
+                {t.viewer.standingInside((activeWalkRoom?.floor ?? 0) + 1)}
               </p>
               <p className="truncate text-sm font-semibold">
-                {activeWalkRoom?.name ?? "Interior Walkthrough"}
+                {activeWalkRoom?.name ?? t.viewer.walkthroughFallback}
               </p>
-              <p className="text-[11px] text-stone-300">
-                Drag to look 360° · Click glowing floor rings or press WASD to walk
+              <p className="text-[11px] text-[#C8C0B4]">
+                {t.viewer.walkthroughHint}
               </p>
             </div>
             {connectedRooms.length > 0 && (
@@ -304,7 +304,7 @@ export function Property3DViewer({
                     key={nextRoom.id}
                     type="button"
                     onClick={() => onWalkToRoom(nextRoom)}
-                    className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white transition hover:border-[#b8643b] hover:bg-[#b8643b]"
+                    className="border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#FAF8F4] transition hover:border-[#9E472A] hover:bg-[#9E472A]"
                   >
                     {nextRoom.floor > (activeWalkRoom?.floor ?? 0)
                       ? "↑ "
