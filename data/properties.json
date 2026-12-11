@@ -1,127 +1,1342 @@
 [
   {
-    "id": "prop-bambang-residence",
-    "slug": "bambang-residence",
-    "name": "Bambang Residence",
-    "type": "boarding_house",
-    "tagline": "Modern 2-Story Exclusive Boarding House with Private En-Suite Rooms",
-    "summary": "A sunlit, thoughtfully planned two-story boarding house featuring 7 private furnished suites, en-suite bathrooms, high-speed fiber Wi-Fi, shared pantry, covered parking, and a breezy second-floor sky balcony.",
-    "address": "Jl. Kemang Melati No. 18, South Jakarta",
-    "district": "Kemang, South Jakarta",
-    "mapEmbedQuery": "Kemang, South Jakarta",
+    "id": "prop-kost-harmoni-mezzanine",
+    "slug": "kost-harmoni-mezzanine-sukolilo",
+    "name": "Kontrakan Mezzanine — Kost Harmoni",
+    "type": "rented_house",
+    "genderTag": "campur",
+    "tagline": "Rumah Kontrakan Twin-Unit Berkonsep Mezzanine Loft, Roster Terakota & Halaman Luas di Sukolilo, Surabaya",
+    "summary": "Modeled directly from site photography (Kav 8 No 1 / 59A, Sukolilo, East Surabaya). This twin-unit industrial-minimalist mezzanine rented house pairs a gated concrete courtyard with inlaid turf strips, exposed red-brick center pier, black steel awning canopy, geometric terracotta roster ventilation windows, double-height living room with skylight & white steel stairs, raised mezzanine sleeping loft with wall-mounted wastafel, indoor sitting-toilet bathroom, compact kitchen, and private open-air back utility yard.",
+    "address": "Kav 8 No 1 / 59A, Kec. Sukolilo, Surabaya Timur, Jawa Timur",
+    "district": "Sukolilo, Surabaya",
+    "mapEmbedQuery": "Sukolilo, Surabaya, Jawa Timur",
     "whatsappNumber": "6281234567890",
+    "mamikosUrl": "https://mamikos.com/room/kost-surabaya-kost-campur-eksklusif-kost-harmoni-tipe-mezzanine-sukolilo-surabaya",
     "currency": "IDR",
-    "coverImage": "/images/boarding-exterior.jpg",
+    "wholePropertyRent": 2000000,
+    "wholePropertyDeposit": 500000,
+    "wholePropertyStatus": "available",
+    "coverImage": "/kontrakan-mezzanine/04-foto-bangunan.jpg",
     "gallery": [
-      "/images/boarding-exterior.jpg",
-      "/images/boarding-room.jpg",
-      "/images/boarding-room.jpg"
+      "/kontrakan-mezzanine/04-foto-bangunan.jpg",
+      "/kontrakan-mezzanine/02-foto-bangunan.jpg",
+      "/kontrakan-mezzanine/06-foto-kamar.jpg",
+      "/kontrakan-mezzanine/17-foto-fasilitas-bersama.jpg",
+      "/kontrakan-mezzanine/18-foto-fasilitas-bersama.jpg",
+      "/kontrakan-mezzanine/08-foto-kamar.jpg",
+      "/kontrakan-mezzanine/14-foto-kamar-mandi.jpg",
+      "/kontrakan-mezzanine/15-foto-kamar-mandi.jpg"
     ],
     "highlights": [
-      "7 Private En-Suite Furnished Suites",
-      "100 Mbps Fiber Wi-Fi & Workspace in Every Room",
-      "24/7 CCTV, Smart Key Gate & Covered Parking",
-      "Shared Pantry, Laundry Corner & 2F Sky Balcony"
+      "Double-Height 4.9m Living Void with Skylight & White Steel Mezzanine Stairs",
+      "Iconic Terracotta Roster-Block Ventilation Windows & Industrial Cement Walls",
+      "Gated Courtyard with Red-Brick Pier, Twin White Gates & Green Turf Strips",
+      "Mezzanine Loft with Wall Wastafel, Indoor Sitting Toilet & Back Utility Yard"
     ],
     "rules": [
-      "Minimum lease 1 month (discounts available for 6+ months)",
-      "Quiet hours from 22:00 – 06:00 for all residents",
-      "Electricity token per room; water & high-speed Wi-Fi included",
-      "No smoking inside rooms (designated balcony & porch areas)"
+      "Akses 24 jam dengan kunci pagar & pintu kayu masing-masing unit",
+      "Parkir motor & mobil kompak rapi di halaman depan berpaving",
+      "Menjaga kebersihan dapur, kamar mandi dalam, dan area cuci belakang",
+      "Pembayaran sewa bulanan atau tahunan; tamu menginap wajib lapor"
     ],
-    "updatedAt": "2026-12-11T10:00:00.000Z",
+    "updatedAt": "2026-12-12T00:15:00.000Z",
     "building": {
-      "lotWidth": 18,
-      "lotDepth": 19,
-      "floorHeight": 3,
+      "lotWidth": 10,
+      "lotDepth": 18,
+      "floorHeight": 2.45,
       "floorCount": 2,
-      "roofStyle": "tropical_gable",
+      "roofStyle": "parapet_mono_red",
       "roofBounds": {
         "x": 0,
-        "z": -0.5,
-        "width": 12.2,
-        "depth": 11.4
+        "z": -2.2,
+        "width": 8.1,
+        "depth": 6.9
       },
-      "exteriorWallColor": "#f2ede4",
-      "accentWoodColor": "#9c6644",
-      "roofColor": "#3a3f47",
+      "exteriorWallColor": "#ebeae4",
+      "accentWoodColor": "#8b4520",
+      "roofColor": "#a23c33",
       "stairs": [
         {
           "fromFloor": 0,
           "toFloor": 1,
-          "x": 0,
-          "z": -4,
-          "width": 1.5,
-          "depth": 2.6,
-          "direction": "north"
+          "x": -3.45,
+          "z": -0.75,
+          "width": 0.88,
+          "depth": 2.5,
+          "direction": "north",
+          "style": "white_steel",
+          "railingSide": "right"
+        },
+        {
+          "fromFloor": 0,
+          "toFloor": 1,
+          "x": 3.45,
+          "z": -0.75,
+          "width": 0.88,
+          "depth": 2.5,
+          "direction": "north",
+          "style": "white_steel",
+          "railingSide": "left"
         }
       ],
       "exteriorElements": {
-        "carportPos": {
-          "x": 0,
-          "z": 7.4,
-          "width": 8.6,
-          "depth": 2.6
-        },
-        "paths": [
-          {
-            "x": 0,
-            "z": 6.4,
-            "width": 2.4,
-            "depth": 3.4
-          }
-        ],
+        "mezzanineCompound": true,
         "trees": [
           {
-            "x": -6.8,
-            "z": 5.2,
-            "scale": 1.15
+            "x": -3.4,
+            "z": -8.3,
+            "scale": 1.05
           },
           {
-            "x": 6.8,
-            "z": 5,
-            "scale": 1
-          },
-          {
-            "x": -6.9,
-            "z": -4.2,
-            "scale": 1.2
-          },
-          {
-            "x": 6.8,
-            "z": -4.5,
+            "x": 3.5,
+            "z": -8.4,
             "scale": 0.95
           }
         ]
       },
       "rooms": [
         {
-          "id": "br-porch",
-          "code": "PORCH",
-          "name": "Front Porch & Entrance",
+          "id": "km-courtyard",
+          "code": "HALAMAN",
+          "name": "Halaman Depan, Pagar Putih & Teras Kanopi",
           "floor": 0,
           "category": "terrace",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 12,
-          "description": "Shaded teak-decked front porch with shoe bench, waiting area, and direct access to the main lobby.",
+          "areaSqm": 50,
+          "description": "Halaman depan berpaving beton dengan dua jalur rumput sintetis hijau, taman pot tengah, dinding bata ekspos Kav 8 No 1 / 59A, dua pagar besi lipat putih, serta teras teduh berkanopi besi hitam.",
           "facilities": [
-            "Covered Entrance",
-            "Shoe Bench",
-            "Smart Gate Access"
+            "Pagar Besi Lipat Putih",
+            "Kanopi Besi Hitam",
+            "Parkir Motor & Mobil",
+            "Taman & Strip Rumput"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/04-foto-bangunan.jpg",
+            "/kontrakan-mezzanine/02-foto-bangunan.jpg",
+            "/kontrakan-mezzanine/03-foto-bangunan.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": 4.35,
+            "width": 8,
+            "depth": 6.3
+          },
+          "floorMaterial": "concrete_paver",
+          "openSides": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ],
+          "openCeiling": true,
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "motorbike",
+              "x": 3.18,
+              "z": 0.35,
+              "rotationY": -0.45,
+              "color": "#1c2026"
+            }
+          ],
+          "walkPoint": {
+            "x": -1.75,
+            "z": 4.9,
+            "lookAtX": 0,
+            "lookAtZ": 0.4
+          },
+          "connectedRoomIds": [
+            "km-a-living",
+            "km-b-living"
+          ]
+        },
+        {
+          "id": "km-a-living",
+          "code": "TAMU-A",
+          "name": "Unit A — Ruang Tamu Double-Height & Tangga",
+          "floor": 0,
+          "category": "living",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 13,
+          "description": "Ruang tamu plafon tinggi 4,9m dengan skylight atap dan dinding acian industrial. Dilengkapi jendela roster terakota besar, pintu kayu mahoni berbingkai hitam, sofa futon di bawah tangga besi putih, kursi bistro hitam, dan hiasan dinding floral.",
+          "facilities": [
+            "Plafon Double-Height 4,9m",
+            "Tangga Besi Putih",
+            "Jendela Roster Terakota",
+            "Sofa Futon & Set Bistro"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/22-foto-lainnya.jpg",
+            "/kontrakan-mezzanine/17-foto-fasilitas-bersama.jpg",
+            "/kontrakan-mezzanine/04-foto-bangunan.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": -0.4,
+            "width": 4,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "north"
+          ],
+          "openCeiling": true,
+          "openings": [
+            {
+              "side": "south",
+              "type": "roster",
+              "offset": -1.32,
+              "width": 1.04,
+              "height": 1.72,
+              "sillHeight": 0.42,
+              "frameColor": "#1e2228",
+              "rosterColor": "#8e4431"
+            },
+            {
+              "side": "south",
+              "type": "door",
+              "offset": -0.1,
+              "width": 0.96,
+              "height": 2.15,
+              "frameColor": "#1e2228",
+              "doorColor": "#8b4520"
+            },
+            {
+              "side": "south",
+              "type": "roster",
+              "offset": 1.15,
+              "width": 1.04,
+              "height": 0.56,
+              "sillHeight": 1.6,
+              "frameColor": "#1e2228",
+              "rosterColor": "#8e4431"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "sofa_futon",
+              "x": -0.32,
+              "z": -0.95,
+              "rotationY": 0,
+              "color": "#6f4e3c"
+            },
+            {
+              "kind": "bistro_set_black",
+              "x": 1.54,
+              "z": -0.05,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_art_trio",
+              "x": 1.9,
+              "z": -0.05,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -1.85,
+            "z": 0.35,
+            "lookAtX": -2.5,
+            "lookAtZ": -2.8
+          },
+          "connectedRoomIds": [
+            "km-courtyard",
+            "km-a-kitchen",
+            "km-a-bath",
+            "km-a-mezz"
+          ]
+        },
+        {
+          "id": "km-a-void",
+          "code": "VOID-A",
+          "name": "Unit A — Upper Double-Height Void",
+          "floor": 1,
+          "category": "living",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 13,
+          "description": "Double-height atrium above Unit A living room with skylight.",
+          "facilities": [
+            "Roof Skylight",
+            "Pendant Bulb"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/06-foto-kamar.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": -0.4,
+            "width": 4,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "north"
+          ],
+          "isVoid": true,
+          "hasSkylight": true,
+          "openings": [],
+          "furniture": [],
+          "walkPoint": {
+            "x": -2,
+            "z": -0.4,
+            "lookAtX": -2,
+            "lookAtZ": 1
+          },
+          "connectedRoomIds": []
+        },
+        {
+          "id": "km-a-kitchen",
+          "code": "DAPUR-A",
+          "name": "Unit A — Dapur & Area Makan",
+          "floor": 0,
+          "category": "kitchen",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 8,
+          "description": "Dapur kompak di bawah lantai mezzanine lengkap dengan bak cuci piring stainless berkran angsa, tirai kolong kotak hitam-putih, rak dinding putih, meja anyaman, roster ventilasi belakang, dan pintu menuju area cuci belakang.",
+          "facilities": [
+            "Sink Stainless & Kran",
+            "Meja Kompor & Tirai Kolong",
+            "Rak Dinding Putih",
+            "Akses Pintu Belakang"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/18-foto-fasilitas-bersama.jpg",
+            "/kontrakan-mezzanine/15-foto-kamar-mandi.jpg"
+          ],
+          "bounds": {
+            "x": -2.85,
+            "z": -3.8,
+            "width": 2.3,
+            "depth": 3.6
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "door",
+              "offset": -0.56,
+              "width": 0.84,
+              "height": 2.04,
+              "frameColor": "#1e2228",
+              "doorColor": "#929590"
+            },
+            {
+              "side": "north",
+              "type": "roster",
+              "offset": 0.48,
+              "width": 0.86,
+              "height": 1.5,
+              "sillHeight": 0.56,
+              "frameColor": "#1e2228",
+              "rosterColor": "#8e4431"
+            },
+            {
+              "side": "east",
+              "type": "archway",
+              "offset": -0.9,
+              "width": 1.55,
+              "height": 2.25,
+              "frameColor": "#d8d5ce"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "kitchen_plaid_sink",
+              "x": 0.82,
+              "z": -0.88,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "woven_table",
+              "x": -0.76,
+              "z": 0.52,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wall_shelf",
+              "x": 1.06,
+              "z": 0.55,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.9,
+            "z": -3.45,
+            "lookAtX": -2.35,
+            "lookAtZ": -5.3
+          },
+          "connectedRoomIds": [
+            "km-a-living",
+            "km-a-bath",
+            "km-a-yard"
+          ]
+        },
+        {
+          "id": "km-a-alcove",
+          "code": "RAK-A",
+          "name": "Unit A — Lorong Rak & Akses KM",
+          "floor": 0,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 3,
+          "description": "Area transisi antara ruang tamu, dapur, dan kamar mandi dalam dengan rak besi siku 4 tingkat untuk penyimpanan barang.",
+          "facilities": [
+            "Rak Besi Siku 4 Tingkat",
+            "Akses KM Dalam"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/09-foto-kamar.jpg"
+          ],
+          "bounds": {
+            "x": -0.85,
+            "z": -2.9,
+            "width": 1.7,
+            "depth": 1.8
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "south",
+            "west"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "door",
+              "offset": -0.25,
+              "width": 0.78,
+              "height": 2.02,
+              "frameColor": "#ededeb",
+              "doorColor": "#f2f2ef"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "metal_shelf_rack",
+              "x": 0.56,
+              "z": 0.15,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -1.05,
+            "z": -2.95,
+            "lookAtX": -0.85,
+            "lookAtZ": -4.6
+          },
+          "connectedRoomIds": [
+            "km-a-living",
+            "km-a-kitchen",
+            "km-a-bath"
+          ]
+        },
+        {
+          "id": "km-a-bath",
+          "code": "KM-A",
+          "name": "Unit A — Kamar Mandi Dalam (Kloset Duduk)",
+          "floor": 0,
+          "category": "bathroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 3,
+          "description": "Kamar mandi dalam berkeramik dinding terang dilengkapi kloset duduk keramik putih, jet shower bidet, dan area mandi shower.",
+          "facilities": [
+            "Kloset Duduk",
+            "Jet Shower",
+            "Dinding Full Keramik",
+            "Shower"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/14-foto-kamar-mandi.jpg"
+          ],
+          "bounds": {
+            "x": -0.85,
+            "z": -4.7,
+            "width": 1.7,
+            "depth": 1.8
+          },
+          "floorMaterial": "tile_slate",
+          "wallColor": "#e6e6e3",
+          "openings": [
+            {
+              "side": "south",
+              "type": "door",
+              "offset": -0.25,
+              "width": 0.78,
+              "height": 2.02,
+              "frameColor": "#ededeb"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "toilet",
+              "x": 0.36,
+              "z": -0.52,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": -0.32,
+              "z": -0.38
+            }
+          ],
+          "walkPoint": {
+            "x": -1.05,
+            "z": -4.45,
+            "lookAtX": -0.45,
+            "lookAtZ": -5.2
+          },
+          "connectedRoomIds": [
+            "km-a-alcove",
+            "km-a-kitchen",
+            "km-a-living"
+          ]
+        },
+        {
+          "id": "km-a-mezz",
+          "code": "MEZZ-A",
+          "name": "Unit A — Kamar Tidur Mezzanine Loft",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 14,
+          "description": "Area tidur mezzanine atas dengan railing besi vertikal putih menghadap void ruang tamu. Dilengkapi ranjang kayu putih, jendela roster terakota, rak sepatu putih, rak gantung baju putih, wastafel dinding pribadi, meja belajar kompak, dan rak dinding atas.",
+          "facilities": [
+            "Railing Besi Putih",
+            "Ranjang Single Kayu Putih",
+            "Wastafel Dinding Pribadi",
+            "Meja Belajar & Rak Baju",
+            "Jendela Roster Terakota"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/06-foto-kamar.jpg",
+            "/kontrakan-mezzanine/08-foto-kamar.jpg",
+            "/kontrakan-mezzanine/01-foto-bangunan.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": -3.8,
+            "width": 4,
+            "depth": 3.6
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "south"
+          ],
+          "railingSides": [
+            "south"
+          ],
+          "railingStyle": "white_bars",
+          "openings": [
+            {
+              "side": "south",
+              "type": "stair_gap",
+              "offset": -1.48,
+              "width": 1.04
+            },
+            {
+              "side": "north",
+              "type": "roster",
+              "offset": 0.15,
+              "width": 0.78,
+              "height": 1.28,
+              "sillHeight": 0.64,
+              "frameColor": "#b8bdc4",
+              "rosterColor": "#8e4431"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single_white",
+              "x": -1.35,
+              "z": -0.68,
+              "rotationY": 0,
+              "color": "#e14f6c"
+            },
+            {
+              "kind": "shoe_rack_white",
+              "x": 0.15,
+              "z": -1.56,
+              "rotationY": 0
+            },
+            {
+              "kind": "garment_rack_white",
+              "x": 1.52,
+              "z": -1.48,
+              "rotationY": 0
+            },
+            {
+              "kind": "wastafel_wall",
+              "x": 1.9,
+              "z": -0.62,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "study_desk_compact",
+              "x": 1.62,
+              "z": 0.45,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_shelf",
+              "x": 1.9,
+              "z": 0.05,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -0.35,
+            "z": -3.05,
+            "lookAtX": -1.8,
+            "lookAtZ": 1.2
+          },
+          "connectedRoomIds": [
+            "km-a-living"
+          ]
+        },
+        {
+          "id": "km-a-yard",
+          "code": "BLKG-A",
+          "name": "Unit A — Area Cuci & KM Luar Belakang",
+          "floor": 0,
+          "category": "utility",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 9,
+          "description": "Halaman belakang semi-terbuka dengan kran air, jemuran baju, dan kamar mandi tambahan beratap seng dengan kloset jongkok keramik biru.",
+          "facilities": [
+            "Area Cuci & Jemuran",
+            "Kamar Mandi Luar (Kloset Jongkok)",
+            "Sirkulasi Udara Terbuka"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/15-foto-kamar-mandi.jpg",
+            "/kontrakan-mezzanine/16-foto-kamar-mandi.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": -6.7,
+            "width": 4,
+            "depth": 2.2
+          },
+          "floorMaterial": "concrete_warm",
+          "wallColor": "#d8d6cf",
+          "openSides": [
+            "north",
+            "south",
+            "west"
+          ],
+          "openCeiling": true,
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "outdoor_toilet_shed",
+              "x": -1.25,
+              "z": -0.35,
+              "rotationY": 0
+            },
+            {
+              "kind": "drying_rack",
+              "x": 1.05,
+              "z": -0.25,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -1.8,
+            "z": -6.25,
+            "lookAtX": -3.2,
+            "lookAtZ": -7.1
+          },
+          "connectedRoomIds": [
+            "km-a-kitchen"
+          ]
+        },
+        {
+          "id": "km-b-living",
+          "code": "TAMU-B",
+          "name": "Unit B — Ruang Tamu Double-Height & Tangga",
+          "floor": 0,
+          "category": "living",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 13,
+          "description": "Unit kembar sisi timur dengan ruang tamu double-height 4,9m, tangga besi putih di sisi timur, sofa futon biru floral, meja lipat kain batik, set kursi bistro hitam, jendela roster terakota, dan pintu kayu mahoni.",
+          "facilities": [
+            "Plafon Double-Height 4,9m",
+            "Tangga Besi Putih",
+            "Sofa Futon Floral & Meja Batik",
+            "Jendela Roster Terakota"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/17-foto-fasilitas-bersama.jpg",
+            "/kontrakan-mezzanine/11-foto-kamar.jpg",
+            "/kontrakan-mezzanine/04-foto-bangunan.jpg"
+          ],
+          "bounds": {
+            "x": 2,
+            "z": -0.4,
+            "width": 4,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "north"
+          ],
+          "openCeiling": true,
+          "openings": [
+            {
+              "side": "south",
+              "type": "roster",
+              "offset": -1.15,
+              "width": 1.04,
+              "height": 0.56,
+              "sillHeight": 1.6,
+              "frameColor": "#1e2228",
+              "rosterColor": "#8e4431"
+            },
+            {
+              "side": "south",
+              "type": "door",
+              "offset": 0.1,
+              "width": 0.96,
+              "height": 2.15,
+              "frameColor": "#1e2228",
+              "doorColor": "#8b4520"
+            },
+            {
+              "side": "south",
+              "type": "roster",
+              "offset": 1.32,
+              "width": 1.04,
+              "height": 1.72,
+              "sillHeight": 0.42,
+              "frameColor": "#1e2228",
+              "rosterColor": "#8e4431"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "sofa_futon",
+              "x": 0.32,
+              "z": -0.95,
+              "rotationY": 0,
+              "color": "#202d47"
+            },
+            {
+              "kind": "folding_table_batik",
+              "x": -1.46,
+              "z": -0.95,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "bistro_set_black",
+              "x": -1.54,
+              "z": 0.25,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wall_art_trio",
+              "x": -1.9,
+              "z": 0.25,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 1.85,
+            "z": 0.35,
+            "lookAtX": 2.5,
+            "lookAtZ": -2.8
+          },
+          "connectedRoomIds": [
+            "km-courtyard",
+            "km-b-kitchen",
+            "km-b-bath",
+            "km-b-mezz"
+          ]
+        },
+        {
+          "id": "km-b-void",
+          "code": "VOID-B",
+          "name": "Unit B — Upper Double-Height Void",
+          "floor": 1,
+          "category": "living",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 13,
+          "description": "Double-height atrium above Unit B living room with skylight.",
+          "facilities": [
+            "Roof Skylight",
+            "Pendant Bulb"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/06-foto-kamar.jpg"
+          ],
+          "bounds": {
+            "x": 2,
+            "z": -0.4,
+            "width": 4,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "north"
+          ],
+          "isVoid": true,
+          "hasSkylight": true,
+          "openings": [],
+          "furniture": [],
+          "walkPoint": {
+            "x": 2,
+            "z": -0.4,
+            "lookAtX": 2,
+            "lookAtZ": 1
+          },
+          "connectedRoomIds": []
+        },
+        {
+          "id": "km-b-kitchen",
+          "code": "DAPUR-B",
+          "name": "Unit B — Dapur & Area Makan",
+          "floor": 0,
+          "category": "kitchen",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 8,
+          "description": "Dapur Unit B di bawah mezzanine dengan sink stainless, tirai kolong kotak hitam-putih, meja makan anyaman, rak dinding putih, jendela roster, dan pintu belakang.",
+          "facilities": [
+            "Sink Stainless & Kran",
+            "Meja Kompor & Tirai Kolong",
+            "Rak Dinding Putih",
+            "Akses Pintu Belakang"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/18-foto-fasilitas-bersama.jpg"
+          ],
+          "bounds": {
+            "x": 2.85,
+            "z": -3.8,
+            "width": 2.3,
+            "depth": 3.6
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "roster",
+              "offset": -0.48,
+              "width": 0.86,
+              "height": 1.5,
+              "sillHeight": 0.56,
+              "frameColor": "#1e2228",
+              "rosterColor": "#8e4431"
+            },
+            {
+              "side": "north",
+              "type": "door",
+              "offset": 0.56,
+              "width": 0.84,
+              "height": 2.04,
+              "frameColor": "#1e2228",
+              "doorColor": "#929590"
+            },
+            {
+              "side": "west",
+              "type": "archway",
+              "offset": -0.9,
+              "width": 1.55,
+              "height": 2.25,
+              "frameColor": "#d8d5ce"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "kitchen_plaid_sink",
+              "x": -0.82,
+              "z": -0.88,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "woven_table",
+              "x": 0.76,
+              "z": 0.52,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_shelf",
+              "x": -1.06,
+              "z": 0.55,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.9,
+            "z": -3.45,
+            "lookAtX": 2.35,
+            "lookAtZ": -5.3
+          },
+          "connectedRoomIds": [
+            "km-b-living",
+            "km-b-bath",
+            "km-b-yard"
+          ]
+        },
+        {
+          "id": "km-b-alcove",
+          "code": "RAK-B",
+          "name": "Unit B — Lorong Rak & Akses KM",
+          "floor": 0,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 3,
+          "description": "Area penyimpanan dengan rak besi siku 4 tingkat yang menghubungkan ruang tamu, dapur, dan kamar mandi dalam Unit B.",
+          "facilities": [
+            "Rak Besi Siku 4 Tingkat",
+            "Akses KM Dalam"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/09-foto-kamar.jpg",
+            "/kontrakan-mezzanine/07-foto-kamar.jpg"
+          ],
+          "bounds": {
+            "x": 0.85,
+            "z": -2.9,
+            "width": 1.7,
+            "depth": 1.8
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "south",
+            "east"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "door",
+              "offset": 0.25,
+              "width": 0.78,
+              "height": 2.02,
+              "frameColor": "#ededeb",
+              "doorColor": "#f2f2ef"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "metal_shelf_rack",
+              "x": -0.56,
+              "z": 0.15,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 1.05,
+            "z": -2.95,
+            "lookAtX": 0.85,
+            "lookAtZ": -4.6
+          },
+          "connectedRoomIds": [
+            "km-b-living",
+            "km-b-kitchen",
+            "km-b-bath"
+          ]
+        },
+        {
+          "id": "km-b-bath",
+          "code": "KM-B",
+          "name": "Unit B — Kamar Mandi Dalam (Kloset Duduk)",
+          "floor": 0,
+          "category": "bathroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 3,
+          "description": "Kamar mandi dalam Unit B berkeramik terang dengan kloset duduk keramik putih, jet shower, dan area mandi.",
+          "facilities": [
+            "Kloset Duduk",
+            "Jet Shower",
+            "Dinding Full Keramik",
+            "Shower"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/14-foto-kamar-mandi.jpg"
+          ],
+          "bounds": {
+            "x": 0.85,
+            "z": -4.7,
+            "width": 1.7,
+            "depth": 1.8
+          },
+          "floorMaterial": "tile_slate",
+          "wallColor": "#e6e6e3",
+          "openings": [
+            {
+              "side": "south",
+              "type": "door",
+              "offset": 0.25,
+              "width": 0.78,
+              "height": 2.02,
+              "frameColor": "#ededeb"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "toilet",
+              "x": -0.36,
+              "z": -0.52,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": 0.32,
+              "z": -0.38
+            }
+          ],
+          "walkPoint": {
+            "x": 1.05,
+            "z": -4.45,
+            "lookAtX": 0.45,
+            "lookAtZ": -5.2
+          },
+          "connectedRoomIds": [
+            "km-b-alcove",
+            "km-b-kitchen",
+            "km-b-living"
+          ]
+        },
+        {
+          "id": "km-b-mezz",
+          "code": "MEZZ-B",
+          "name": "Unit B — Kamar Tidur Mezzanine Loft",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 14,
+          "description": "Mezzanine tidur Unit B dengan railing besi vertikal putih, kasur lesehan di atas alas matras biru, jendela roster terakota, rak baju putih, rak sepatu putih, wastafel dinding pribadi, dan meja belajar.",
+          "facilities": [
+            "Railing Besi Putih",
+            "Kasur & Alas Matras",
+            "Wastafel Dinding Pribadi",
+            "Meja Belajar & Rak Baju",
+            "Jendela Roster Terakota"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/10-foto-kamar.jpg",
+            "/kontrakan-mezzanine/12-foto-kamar.jpg",
+            "/kontrakan-mezzanine/07-foto-kamar.jpg",
+            "/kontrakan-mezzanine/13-foto-kamar.jpg"
+          ],
+          "bounds": {
+            "x": 2,
+            "z": -3.8,
+            "width": 4,
+            "depth": 3.6
+          },
+          "floorMaterial": "tile_white",
+          "wallColor": "#d8d5ce",
+          "openSides": [
+            "south"
+          ],
+          "railingSides": [
+            "south"
+          ],
+          "railingStyle": "white_bars",
+          "openings": [
+            {
+              "side": "south",
+              "type": "stair_gap",
+              "offset": 1.48,
+              "width": 1.04
+            },
+            {
+              "side": "north",
+              "type": "roster",
+              "offset": -0.15,
+              "width": 0.78,
+              "height": 1.28,
+              "sillHeight": 0.64,
+              "frameColor": "#b8bdc4",
+              "rosterColor": "#8e4431"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "floor_mattress",
+              "x": 1.15,
+              "z": -0.72,
+              "rotationY": 0
+            },
+            {
+              "kind": "shoe_rack_white",
+              "x": -0.15,
+              "z": -1.56,
+              "rotationY": 0
+            },
+            {
+              "kind": "garment_rack_white",
+              "x": -1.52,
+              "z": -1.48,
+              "rotationY": 0
+            },
+            {
+              "kind": "wastafel_wall",
+              "x": -1.9,
+              "z": -0.62,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "study_desk_compact",
+              "x": -1.62,
+              "z": 0.45,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wall_shelf",
+              "x": -1.9,
+              "z": 0.05,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 0.35,
+            "z": -3.05,
+            "lookAtX": 1.8,
+            "lookAtZ": 1.2
+          },
+          "connectedRoomIds": [
+            "km-b-living"
+          ]
+        },
+        {
+          "id": "km-b-yard",
+          "code": "BLKG-B",
+          "name": "Unit B — Area Cuci & KM Luar Belakang",
+          "floor": 0,
+          "category": "utility",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 9,
+          "description": "Halaman belakang semi-terbuka Unit B lengkap dengan area cuci jemuran dan kamar mandi luar beratap seng dengan kloset jongkok keramik biru.",
+          "facilities": [
+            "Area Cuci & Jemuran",
+            "Kamar Mandi Luar (Kloset Jongkok)",
+            "Sirkulasi Udara Terbuka"
+          ],
+          "photos": [
+            "/kontrakan-mezzanine/15-foto-kamar-mandi.jpg",
+            "/kontrakan-mezzanine/16-foto-kamar-mandi.jpg"
+          ],
+          "bounds": {
+            "x": 2,
+            "z": -6.7,
+            "width": 4,
+            "depth": 2.2
+          },
+          "floorMaterial": "concrete_warm",
+          "wallColor": "#d8d6cf",
+          "openSides": [
+            "north",
+            "south",
+            "east"
+          ],
+          "openCeiling": true,
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "outdoor_toilet_shed",
+              "x": 1.25,
+              "z": -0.35,
+              "rotationY": 0
+            },
+            {
+              "kind": "drying_rack",
+              "x": -1.05,
+              "z": -0.25,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 1.8,
+            "z": -6.25,
+            "lookAtX": 3.2,
+            "lookAtZ": -7.1
+          },
+          "connectedRoomIds": [
+            "km-b-kitchen"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop-achmad-raihan-ac",
+    "slug": "kost-achmad-raihan-ac-wonokromo",
+    "name": "Kost Achmad Raihan — Tipe AC",
+    "type": "boarding_house",
+    "genderTag": "putri",
+    "tagline": "Kost Putri Eksklusif Ber-AC & Kamar Mandi Dalam di Wonokromo, Surabaya",
+    "summary": "Comfortable, value-packed women's boarding house in Wonokromo, South Surabaya. Every room includes Split AC, spring bed, private en-suite bathroom with sitting toilet, and high-speed Wi-Fi—steps from Wonokromo transit hub and Royal Plaza.",
+    "address": "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
+    "district": "Wonokromo, Surabaya",
+    "mapEmbedQuery": "Wonokromo, Surabaya, Jawa Timur",
+    "whatsappNumber": "6281234567890",
+    "mamikosUrl": "https://mamikos.com/room/kost-surabaya-kost-putri-eksklusif-kost-achmad-raihan-tipe-ac-wonokromo-surabaya",
+    "currency": "IDR",
+    "coverImage": "/images/boarding-room.jpg",
+    "gallery": [
+      "/images/boarding-room.jpg",
+      "/images/boarding-exterior.jpg"
+    ],
+    "highlights": [
+      "Rp 1.000.000 / Bulan · Split AC & Spring Bed",
+      "Kamar Mandi Dalam + Kloset Duduk",
+      "Wi-Fi Cepat & Lingkungan Aman Khusus Putri",
+      "Lokasi Strategis Dekat Stasiun Wonokromo & Royal Plaza"
+    ],
+    "rules": [
+      "Khusus penghuni putri (tamu pria dilarang masuk kamar)",
+      "Menjaga kebersihan kamar dan fasilitas bersama",
+      "Parkir sepeda motor tersedia rapi di halaman depan",
+      "Pembayaran bulanan tepat waktu setiap awal periode"
+    ],
+    "updatedAt": "2026-12-11T17:00:00.000Z",
+    "building": {
+      "lotWidth": 16,
+      "lotDepth": 17,
+      "floorHeight": 3,
+      "floorCount": 2,
+      "roofStyle": "tropical_gable",
+      "roofBounds": {
+        "x": 0,
+        "z": -0.5,
+        "width": 11.2,
+        "depth": 10.6
+      },
+      "exteriorWallColor": "#f7f3ee",
+      "accentWoodColor": "#a8704a",
+      "roofColor": "#4a433d",
+      "stairs": [
+        {
+          "fromFloor": 0,
+          "toFloor": 1,
+          "x": 0,
+          "z": -3.8,
+          "width": 1.4,
+          "depth": 2.4,
+          "direction": "north"
+        }
+      ],
+      "exteriorElements": {
+        "carportPos": {
+          "x": 0,
+          "z": 6.7,
+          "width": 7.4,
+          "depth": 2.2
+        },
+        "paths": [
+          {
+            "x": 0,
+            "z": 5.8,
+            "width": 2.2,
+            "depth": 2.6
+          }
+        ],
+        "trees": [
+          {
+            "x": -6,
+            "z": 4.8,
+            "scale": 1.05
+          },
+          {
+            "x": 6,
+            "z": 4.8,
+            "scale": 0.95
+          },
+          {
+            "x": -6,
+            "z": -4.2,
+            "scale": 1.1
+          }
+        ]
+      },
+      "rooms": [
+        {
+          "id": "ar-ac-porch",
+          "code": "TERAS",
+          "name": "Teras Depan & Parkir Motor",
+          "floor": 0,
+          "category": "terrace",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 11,
+          "description": "Teras depan teduh dengan area parkir motor rapi dan akses pintu utama khusus penghuni putri.",
+          "facilities": [
+            "Parkir Motor",
+            "Teras Teduh",
+            "Rak Sepatu"
           ],
           "photos": [
             "/images/boarding-exterior.jpg"
           ],
           "bounds": {
             "x": 0,
-            "z": 5.5,
-            "width": 6,
-            "depth": 2
+            "z": 5,
+            "width": 5.6,
+            "depth": 1.8
           },
-          "floorMaterial": "deck_wood",
+          "floorMaterial": "tile_cream",
           "openSides": [
             "south",
             "east",
@@ -131,463 +1346,1500 @@
           "openings": [],
           "furniture": [
             {
-              "kind": "patio_set",
+              "kind": "motorbike",
               "x": -1.8,
-              "z": 0.1,
-              "rotationY": 0.2
+              "z": 0,
+              "rotationY": 0.1,
+              "color": "#7c3aed"
             },
             {
               "kind": "shoe_rack",
-              "x": 1.8,
-              "z": -0.5,
+              "x": 1.6,
+              "z": -0.45,
               "rotationY": 0
             },
             {
               "kind": "plant",
-              "x": -2.6,
-              "z": 0.6
-            },
-            {
-              "kind": "plant",
-              "x": 2.6,
-              "z": 0.6
+              "x": 2.4,
+              "z": 0.45
             }
           ],
           "walkPoint": {
             "x": 0,
-            "z": 5.6,
+            "z": 5.1,
             "lookAtX": 0,
             "lookAtZ": 0
           },
           "connectedRoomIds": [
-            "br-corridor-1f"
+            "ar-ac-hall-1f"
           ]
         },
         {
-          "id": "br-corridor-1f",
+          "id": "ar-ac-hall-1f",
           "code": "HALL-1F",
-          "name": "Ground Floor Lobby & Hallway",
+          "name": "Koridor Lantai 1",
           "floor": 0,
           "category": "corridor",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 22,
-          "description": "Bright central hallway connecting all ground-floor suites, the shared pantry, and the staircase up to the second floor.",
+          "areaSqm": 18,
+          "description": "Koridor terang lantai 1 menghubungkan kamar AC lantai bawah, dapur bersama, dan tangga ke lantai 2.",
           "facilities": [
-            "CCTV Monitored",
-            "Warm LED Lighting",
-            "Staircase to 2F"
+            "Wi-Fi Router",
+            "Penerangan Terang",
+            "Tangga ke 2F"
           ],
           "photos": [
             "/images/boarding-exterior.jpg"
           ],
           "bounds": {
             "x": 0,
-            "z": -0.5,
-            "width": 2.2,
-            "depth": 10
+            "z": -0.4,
+            "width": 2,
+            "depth": 9
           },
-          "floorMaterial": "terrazzo",
-          "openSides": [],
+          "floorMaterial": "tile_cream",
           "openings": [
             {
               "side": "south",
               "type": "door",
               "offset": 0,
-              "width": 1.4
+              "width": 1.2
             },
             {
               "side": "west",
               "type": "door",
-              "offset": 1.2,
-              "width": 0.9
+              "offset": 1,
+              "width": 0.85
             },
             {
               "side": "west",
               "type": "door",
-              "offset": -1.3,
-              "width": 0.9
+              "offset": -1.2,
+              "width": 0.85
             },
             {
               "side": "east",
               "type": "door",
-              "offset": 1.2,
-              "width": 0.9
+              "offset": 1,
+              "width": 0.85
             },
             {
               "side": "east",
               "type": "archway",
-              "offset": -2.2,
-              "width": 1.8
+              "offset": -2,
+              "width": 1.5
             }
           ],
-          "furniture": [
-            {
-              "kind": "plant",
-              "x": -0.75,
-              "z": 4.2
-            }
-          ],
+          "furniture": [],
           "walkPoint": {
             "x": 0,
-            "z": 1.4,
+            "z": 1.2,
             "lookAtX": 0,
-            "lookAtZ": -3.5
+            "lookAtZ": -3
           },
           "connectedRoomIds": [
-            "br-porch",
-            "br-101",
-            "br-102",
-            "br-103",
-            "br-kitchen",
-            "br-corridor-2f"
+            "ar-ac-porch",
+            "ar-ac-101",
+            "ar-ac-102",
+            "ar-ac-103",
+            "ar-ac-kitchen",
+            "ar-ac-hall-2f"
           ]
         },
         {
-          "id": "br-101",
-          "code": "101",
-          "name": "Room 101 — Standard Suite",
+          "id": "ar-ac-101",
+          "code": "AC-101",
+          "name": "Kamar AC-101 — Tipe AC Putri",
           "floor": 0,
           "category": "bedroom",
           "rentable": true,
           "status": "available",
-          "monthlyRent": 1950000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "Bright ground-floor corner suite with wide south-facing window, queen bed, study desk, wardrobe, AC, and private en-suite shower nook.",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 1 ber-AC dingin, dilengkapi spring bed nyaman, lemari, Wi-Fi, dan kamar mandi dalam dengan kloset duduk.",
           "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Study Desk",
-            "Wardrobe",
-            "Fiber Wi-Fi"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg",
-            "/images/boarding-exterior.jpg"
-          ],
-          "bounds": {
-            "x": -3.3,
-            "z": 2,
-            "width": 4.4,
-            "depth": 5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
-          "openings": [
-            {
-              "side": "east",
-              "type": "door",
-              "offset": -1.3,
-              "width": 0.9
-            },
-            {
-              "side": "south",
-              "type": "window",
-              "offset": 0,
-              "width": 1.8
-            },
-            {
-              "side": "west",
-              "type": "window",
-              "offset": 0.4,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": -1.05,
-              "z": 0.8,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": 0.1,
-              "z": 0.8
-            },
-            {
-              "kind": "desk_set",
-              "x": 0.95,
-              "z": 1.85,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "wardrobe",
-              "x": 1.25,
-              "z": -2,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": -2.02,
-              "z": 0.8,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": -1.55,
-              "z": -1.85
-            },
-            {
-              "kind": "vanity_sink",
-              "x": -0.25,
-              "z": -2.1,
-              "rotationY": 0
-            },
-            {
-              "kind": "toilet",
-              "x": -1.65,
-              "z": -0.75,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "plant",
-              "x": 1.75,
-              "z": 1.95
-            }
-          ],
-          "walkPoint": {
-            "x": -2.3,
-            "z": 1.1,
-            "lookAtX": -4.2,
-            "lookAtZ": 2.6
-          },
-          "connectedRoomIds": [
-            "br-corridor-1f"
-          ]
-        },
-        {
-          "id": "br-102",
-          "code": "102",
-          "name": "Room 102 — Garden View Suite",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "occupied",
-          "monthlyRent": 1850000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "Peaceful ground-floor rear suite overlooking the shaded side garden. Fully furnished with dedicated workspace and en-suite bathroom.",
-          "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Study Desk",
-            "Wardrobe",
-            "Fiber Wi-Fi"
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
           ],
           "photos": [
             "/images/boarding-room.jpg"
           ],
           "bounds": {
-            "x": -3.3,
-            "z": -3,
-            "width": 4.4,
-            "depth": 5
+            "x": -3,
+            "z": 1.85,
+            "width": 4,
+            "depth": 4.5
           },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
           "openings": [
             {
               "side": "east",
               "type": "door",
-              "offset": 1.2,
-              "width": 0.9
-            },
-            {
-              "side": "north",
-              "type": "window",
-              "offset": 0,
-              "width": 1.6
-            },
-            {
-              "side": "west",
-              "type": "window",
-              "offset": -0.4,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": -1.05,
-              "z": -0.7,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": 0.1,
-              "z": -0.7
-            },
-            {
-              "kind": "desk_set",
-              "x": 0.85,
-              "z": -1.85,
-              "rotationY": 0
-            },
-            {
-              "kind": "wardrobe",
-              "x": 1.25,
-              "z": 2,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "ac_unit",
-              "x": -2.02,
-              "z": -0.7,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": -1.55,
-              "z": 1.85
-            },
-            {
-              "kind": "vanity_sink",
-              "x": -0.25,
-              "z": 2.1,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "toilet",
-              "x": -1.65,
-              "z": 0.75,
-              "rotationY": 1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": -2.3,
-            "z": -2.2,
-            "lookAtX": -4.2,
-            "lookAtZ": -3.6
-          },
-          "connectedRoomIds": [
-            "br-corridor-1f"
-          ]
-        },
-        {
-          "id": "br-103",
-          "code": "103",
-          "name": "Room 103 — Morning Sun Suite",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "available",
-          "monthlyRent": 2050000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "East-facing ground-floor suite bathed in warm morning light. Features full oak flooring, ergonomic desk, split AC, and en-suite bathroom.",
-          "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Morning Sun Window",
-            "Study Desk",
-            "Fiber Wi-Fi"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg",
-            "/images/boarding-exterior.jpg"
-          ],
-          "bounds": {
-            "x": 3.3,
-            "z": 2,
-            "width": 4.4,
-            "depth": 5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door",
-              "offset": -1.3,
-              "width": 0.9
+              "offset": -1.1,
+              "width": 0.85
             },
             {
               "side": "south",
               "type": "window",
               "offset": 0,
-              "width": 1.8
-            },
-            {
-              "side": "east",
-              "type": "window",
-              "offset": 0.4,
               "width": 1.4
             }
           ],
           "furniture": [
             {
-              "kind": "bed_queen",
-              "x": 1.05,
-              "z": 0.8,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": -0.1,
-              "z": 0.8
-            },
-            {
-              "kind": "desk_set",
+              "kind": "bed_single",
               "x": -0.95,
-              "z": 1.85,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "wardrobe",
-              "x": -1.25,
-              "z": -2,
-              "rotationY": 0
+              "z": 0.75,
+              "rotationY": 1.5707963267948966,
+              "color": "#c99582"
             },
             {
               "kind": "ac_unit",
-              "x": 2.02,
-              "z": 0.8,
-              "rotationY": -1.5707963267948966
+              "x": -1.82,
+              "z": 0.75,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1,
+              "z": -1.75,
+              "rotationY": 0
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.7,
+              "z": 1.65,
+              "rotationY": 3.141592653589793
             },
             {
               "kind": "shower",
-              "x": 1.55,
-              "z": -1.85
+              "x": -1.35,
+              "z": -1.6
             },
             {
-              "kind": "vanity_sink",
-              "x": 0.25,
-              "z": -2.1,
+              "kind": "toilet",
+              "x": -1.45,
+              "z": -0.55,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.1,
+            "z": 1,
+            "lookAtX": -3.8,
+            "lookAtZ": 2.3
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-1f"
+          ]
+        },
+        {
+          "id": "ar-ac-102",
+          "code": "AC-102",
+          "name": "Kamar AC-102 — Tipe AC Putri",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 1 posisi tenang di bagian belakang, lengkap dengan AC, spring bed, Wi-Fi, dan kamar mandi dalam.",
+          "facilities": [
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": -2.65,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1,
+              "width": 0.85
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": -0.3,
+              "width": 1.3
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": -0.95,
+              "z": -0.65,
+              "rotationY": 1.5707963267948966,
+              "color": "#c99582"
+            },
+            {
+              "kind": "ac_unit",
+              "x": -1.82,
+              "z": -0.65,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1,
+              "z": 1.75,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.7,
+              "z": -1.65,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": -1.35,
+              "z": 1.6
+            },
+            {
+              "kind": "toilet",
+              "x": -1.45,
+              "z": 0.55,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.1,
+            "z": -2,
+            "lookAtX": -3.8,
+            "lookAtZ": -3.2
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-1f"
+          ]
+        },
+        {
+          "id": "ar-ac-103",
+          "code": "AC-103",
+          "name": "Kamar AC-103 — Tipe AC Putri",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 1 hadap timur dengan AC, spring bed, meja belajar, Wi-Fi, dan kamar mandi dalam kloset duduk.",
+          "facilities": [
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": 1.85,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.1,
+              "width": 0.85
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": 0.95,
+              "z": 0.75,
+              "rotationY": -1.5707963267948966,
+              "color": "#c99582"
+            },
+            {
+              "kind": "ac_unit",
+              "x": 1.82,
+              "z": 0.75,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": -1,
+              "z": -1.75,
+              "rotationY": 0
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.7,
+              "z": 1.65,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "shower",
+              "x": 1.35,
+              "z": -1.6
+            },
+            {
+              "kind": "toilet",
+              "x": 1.45,
+              "z": -0.55,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.1,
+            "z": 1,
+            "lookAtX": 3.8,
+            "lookAtZ": 2.3
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-1f"
+          ]
+        },
+        {
+          "id": "ar-ac-kitchen",
+          "code": "DAPUR",
+          "name": "Dapur Bersama",
+          "floor": 0,
+          "category": "kitchen",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 16,
+          "description": "Dapur bersih bersama dengan kompor, wastafel, dan kulkas untuk kebutuhan memasak harian penghuni.",
+          "facilities": [
+            "Kompor Bersama",
+            "Kulkas",
+            "Wastafel"
+          ],
+          "photos": [
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": -2.65,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "west",
+              "type": "archway",
+              "offset": 0.25,
+              "width": 1.5
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "kitchen_counter",
+              "x": 0.3,
+              "z": -1.75,
+              "rotationY": 0
+            },
+            {
+              "kind": "fridge",
+              "x": -1.4,
+              "z": -1.7,
+              "rotationY": 0
+            },
+            {
+              "kind": "plant",
+              "x": 1.45,
+              "z": 1.5
+            }
+          ],
+          "walkPoint": {
+            "x": 2.2,
+            "z": -2.5,
+            "lookAtX": 3.4,
+            "lookAtZ": -4.2
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-1f"
+          ]
+        },
+        {
+          "id": "ar-ac-hall-2f",
+          "code": "HALL-2F",
+          "name": "Koridor Lantai 2",
+          "floor": 1,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 18,
+          "description": "Koridor lantai 2 menghubungkan kamar putri tipe AC lantai atas dan area jemuran/balkon.",
+          "facilities": [
+            "Balkon Depan",
+            "Tangga ke 1F",
+            "Wi-Fi Repeater"
+          ],
+          "photos": [
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": -0.4,
+            "width": 2,
+            "depth": 9
+          },
+          "floorMaterial": "tile_cream",
+          "openings": [
+            {
+              "side": "south",
+              "type": "sliding_glass",
+              "offset": 0,
+              "width": 1.4
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 1,
+              "width": 0.85
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.2,
+              "width": 0.85
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1,
+              "width": 0.85
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -1.2,
+              "width": 0.85
+            }
+          ],
+          "furniture": [],
+          "walkPoint": {
+            "x": 0,
+            "z": 1.2,
+            "lookAtX": 0,
+            "lookAtZ": 4.8
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-1f",
+            "ar-ac-201",
+            "ar-ac-202",
+            "ar-ac-203",
+            "ar-ac-204"
+          ]
+        },
+        {
+          "id": "ar-ac-201",
+          "code": "AC-201",
+          "name": "Kamar AC-201 — Tipe AC Putri",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 2 dengan jendela depan terang, AC, spring bed, Wi-Fi, dan kamar mandi dalam kloset duduk.",
+          "facilities": [
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": 1.85,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -1.1,
+              "width": 0.85
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.5
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": -0.95,
+              "z": 0.75,
+              "rotationY": 1.5707963267948966,
+              "color": "#c99582"
+            },
+            {
+              "kind": "ac_unit",
+              "x": -1.82,
+              "z": 0.75,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1,
+              "z": -1.75,
+              "rotationY": 0
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.7,
+              "z": 1.65,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "shower",
+              "x": -1.35,
+              "z": -1.6
+            },
+            {
+              "kind": "toilet",
+              "x": -1.45,
+              "z": -0.55,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.1,
+            "z": 1,
+            "lookAtX": -3.8,
+            "lookAtZ": 2.3
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-ac-202",
+          "code": "AC-202",
+          "name": "Kamar AC-202 — Tipe AC Putri",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 2 sisi belakang, tenang dan sejuk lengkap dengan AC, spring bed, Wi-Fi, dan kamar mandi dalam.",
+          "facilities": [
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": -2.65,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1,
+              "width": 0.85
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": -0.3,
+              "width": 1.3
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": -0.95,
+              "z": -0.65,
+              "rotationY": 1.5707963267948966,
+              "color": "#c99582"
+            },
+            {
+              "kind": "ac_unit",
+              "x": -1.82,
+              "z": -0.65,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1,
+              "z": 1.75,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.7,
+              "z": -1.65,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": -1.35,
+              "z": 1.6
+            },
+            {
+              "kind": "toilet",
+              "x": -1.45,
+              "z": 0.55,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.1,
+            "z": -2,
+            "lookAtX": -3.8,
+            "lookAtZ": -3.2
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-ac-203",
+          "code": "AC-203",
+          "name": "Kamar AC-203 — Tipe AC Putri",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 2 hadap depan timur dengan AC dingin, spring bed, Wi-Fi, dan kamar mandi dalam.",
+          "facilities": [
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": 1.85,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.1,
+              "width": 0.85
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.5
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": 0.95,
+              "z": 0.75,
+              "rotationY": -1.5707963267948966,
+              "color": "#c99582"
+            },
+            {
+              "kind": "ac_unit",
+              "x": 1.82,
+              "z": 0.75,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": -1,
+              "z": -1.75,
+              "rotationY": 0
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.7,
+              "z": 1.65,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "shower",
+              "x": 1.35,
+              "z": -1.6
+            },
+            {
+              "kind": "toilet",
+              "x": 1.45,
+              "z": -0.55,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.1,
+            "z": 1,
+            "lookAtX": 3.8,
+            "lookAtZ": 2.3
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-ac-204",
+          "code": "AC-204",
+          "name": "Kamar AC-204 — Tipe AC Putri",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 1000000,
+          "deposit": 250000,
+          "areaSqm": 14,
+          "description": "Kamar putri lantai 2 belakang yang rapi dengan AC, spring bed, lemari, Wi-Fi, dan kamar mandi dalam.",
+          "facilities": [
+            "AC Split",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": -2.65,
+            "width": 4,
+            "depth": 4.5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 1,
+              "width": 0.85
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": -0.3,
+              "width": 1.3
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": 0.95,
+              "z": -0.65,
+              "rotationY": -1.5707963267948966,
+              "color": "#c99582"
+            },
+            {
+              "kind": "ac_unit",
+              "x": 1.82,
+              "z": -0.65,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": -1,
+              "z": 1.75,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.7,
+              "z": -1.65,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": 1.35,
+              "z": 1.6
+            },
+            {
+              "kind": "toilet",
+              "x": 1.45,
+              "z": 0.55,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.1,
+            "z": -2,
+            "lookAtX": 3.8,
+            "lookAtZ": -3.2
+          },
+          "connectedRoomIds": [
+            "ar-ac-hall-2f"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop-achmad-raihan-non-ac",
+    "slug": "kost-achmad-raihan-non-ac-wonokromo",
+    "name": "Kost Achmad Raihan — Tipe Non-AC",
+    "type": "boarding_house",
+    "genderTag": "putra",
+    "tagline": "Kost Putra Ekonomis dengan Kamar Mandi Dalam, Kipas Angin & Wi-Fi di Wonokromo",
+    "summary": "Affordable, well-ventilated men's boarding house in Wonokromo, Surabaya at Rp 650.000/month. Each room comes with spring bed, wall fan, private en-suite bathroom (sitting toilet & tap), Wi-Fi, plus shared kitchen with stove, sunny clothes-drying area, and covered motorbike parking.",
+    "address": "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
+    "district": "Wonokromo, Surabaya",
+    "mapEmbedQuery": "Wonokromo, Surabaya, Jawa Timur",
+    "whatsappNumber": "6281234567890",
+    "mamikosUrl": "https://mamikos.com/room/kost-kota-surabaya-kost-putra-murah-kost-achmad-raihan-tipe-non-ac-wonokromo-surabaya-2",
+    "currency": "IDR",
+    "coverImage": "/images/rented-exterior.jpg",
+    "gallery": [
+      "/images/rented-exterior.jpg",
+      "/images/boarding-room.jpg"
+    ],
+    "highlights": [
+      "Rp 650.000 / Bulan · Spring Bed & Kipas Angin",
+      "Kamar Mandi Dalam (Kloset Duduk, Kran & Ember)",
+      "Dapur Bersama (Kompor), Area Jemuran & Wi-Fi",
+      "Parkir Sepeda Motor Aman (Maks. 1 Motor / Kamar)"
+    ],
+    "rules": [
+      "Parkir sepeda motor maksimal 1 motor per penghuni",
+      "Menjaga kebersihan dapur bersama dan area jemuran",
+      "Jam bertamu sopan & menjaga ketenangan lingkungan kost",
+      "Cocok untuk mahasiswa maupun karyawan di Surabaya Selatan"
+    ],
+    "updatedAt": "2026-12-11T17:00:00.000Z",
+    "building": {
+      "lotWidth": 16,
+      "lotDepth": 19,
+      "floorHeight": 3,
+      "floorCount": 1,
+      "roofStyle": "tropical_gable",
+      "roofBounds": {
+        "x": 0,
+        "z": 0,
+        "width": 11.2,
+        "depth": 12.2
+      },
+      "exteriorWallColor": "#f2ede4",
+      "accentWoodColor": "#8b5e3c",
+      "roofColor": "#4f463e",
+      "stairs": [],
+      "exteriorElements": {
+        "carportPos": {
+          "x": 0,
+          "z": 7.4,
+          "width": 8.4,
+          "depth": 2.5
+        },
+        "paths": [
+          {
+            "x": 0,
+            "z": 6.4,
+            "width": 2.2,
+            "depth": 2.8
+          }
+        ],
+        "trees": [
+          {
+            "x": -6.2,
+            "z": 6.5,
+            "scale": 1.15
+          },
+          {
+            "x": 6.2,
+            "z": 6,
+            "scale": 1
+          },
+          {
+            "x": -6.2,
+            "z": -5.8,
+            "scale": 1.05
+          }
+        ]
+      },
+      "rooms": [
+        {
+          "id": "ar-nac-parkir",
+          "code": "PARKIR",
+          "name": "Parkir Motor & Teras Depan",
+          "floor": 0,
+          "category": "terrace",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 14,
+          "description": "Area parkir sepeda motor beratap untuk penghuni kost (maksimal 1 motor per kamar) di depan koridor utama.",
+          "facilities": [
+            "Parkir Sepeda Motor (Maks. 1)",
+            "Kanopi Teduh",
+            "Rak Sepatu"
+          ],
+          "photos": [
+            "/images/rented-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": 6,
+            "width": 7.2,
+            "depth": 2.2
+          },
+          "floorMaterial": "concrete_warm",
+          "openSides": [
+            "south",
+            "east",
+            "west",
+            "north"
+          ],
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "motorbike",
+              "x": -2.4,
+              "z": 0.1,
+              "rotationY": 0.15,
+              "color": "#1e3a5f"
+            },
+            {
+              "kind": "motorbike",
+              "x": -1.3,
+              "z": 0.1,
+              "rotationY": 0.08,
+              "color": "#991b1b"
+            },
+            {
+              "kind": "motorbike",
+              "x": 2.2,
+              "z": 0.1,
+              "rotationY": -0.1,
+              "color": "#1f2937"
+            },
+            {
+              "kind": "shoe_rack",
+              "x": 1.1,
+              "z": -0.65,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": 6,
+            "lookAtX": 0,
+            "lookAtZ": 0
+          },
+          "connectedRoomIds": [
+            "ar-nac-hall"
+          ]
+        },
+        {
+          "id": "ar-nac-hall",
+          "code": "KORIDOR",
+          "name": "Koridor Utama",
+          "floor": 0,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 20,
+          "description": "Koridor sejuk beratap tinggi yang menghubungkan kamar tipe Non-AC, dapur bersama, hingga area jemuran di belakang.",
+          "facilities": [
+            "Wi-Fi",
+            "Sirkulasi Udara Lancar",
+            "Akses Dapur & Jemuran"
+          ],
+          "photos": [
+            "/images/rented-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": 0,
+            "width": 2,
+            "depth": 10
+          },
+          "floorMaterial": "tile_cream",
+          "openings": [
+            {
+              "side": "south",
+              "type": "door",
+              "offset": 0,
+              "width": 1.3
+            },
+            {
+              "side": "north",
+              "type": "door",
+              "offset": 0,
+              "width": 1.1
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 2.2,
+              "width": 0.85
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -0.8,
+              "width": 0.85
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -3.5,
+              "width": 0.85
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 2.2,
+              "width": 0.85
+            },
+            {
+              "side": "east",
+              "type": "archway",
+              "offset": -2,
+              "width": 1.8
+            }
+          ],
+          "furniture": [],
+          "walkPoint": {
+            "x": 0,
+            "z": 1.2,
+            "lookAtX": 0,
+            "lookAtZ": -4.5
+          },
+          "connectedRoomIds": [
+            "ar-nac-parkir",
+            "ar-nac-101",
+            "ar-nac-102",
+            "ar-nac-103",
+            "ar-nac-104",
+            "ar-nac-kitchen",
+            "ar-nac-jemuran"
+          ]
+        },
+        {
+          "id": "ar-nac-101",
+          "code": "N-101",
+          "name": "Kamar N-101 — Tipe Non-AC Putra",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 650000,
+          "deposit": 150000,
+          "areaSqm": 12,
+          "description": "Kamar ekonomis dekat depan dengan spring bed, kipas angin dinding, jendela ventilasi lega, Wi-Fi, dan kamar mandi dalam (kloset duduk).",
+          "facilities": [
+            "Kipas Angin",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": 2.8,
+            "width": 4,
+            "depth": 3.4
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -0.6,
+              "width": 0.85
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": -0.95,
+              "z": 0.45,
+              "rotationY": 1.5707963267948966,
+              "color": "#64748b"
+            },
+            {
+              "kind": "wall_fan",
+              "x": -1.82,
+              "z": 0.45,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 0.9,
+              "z": -1.25,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": -1.35,
+              "z": -1.1
+            },
+            {
+              "kind": "toilet",
+              "x": -0.35,
+              "z": -1.2,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": -2.1,
+            "z": 2.6,
+            "lookAtX": -3.8,
+            "lookAtZ": 3.4
+          },
+          "connectedRoomIds": [
+            "ar-nac-hall"
+          ]
+        },
+        {
+          "id": "ar-nac-102",
+          "code": "N-102",
+          "name": "Kamar N-102 — Tipe Non-AC Putra",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 650000,
+          "deposit": 150000,
+          "areaSqm": 12,
+          "description": "Kamar putra tengah dengan kipas angin, spring bed, Wi-Fi, dan kamar mandi dalam kloset duduk.",
+          "facilities": [
+            "Kipas Angin",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": -0.6,
+            "width": 4,
+            "depth": 3.4
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -0.2,
+              "width": 0.85
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": 0,
+              "width": 1.3
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": -0.95,
+              "z": 0.45,
+              "rotationY": 1.5707963267948966,
+              "color": "#64748b"
+            },
+            {
+              "kind": "wall_fan",
+              "x": -1.82,
+              "z": 0.45,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 0.9,
+              "z": -1.25,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": -1.35,
+              "z": -1.1
+            },
+            {
+              "kind": "toilet",
+              "x": -0.35,
+              "z": -1.2,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": -2.1,
+            "z": -0.6,
+            "lookAtX": -3.8,
+            "lookAtZ": 0.2
+          },
+          "connectedRoomIds": [
+            "ar-nac-hall"
+          ]
+        },
+        {
+          "id": "ar-nac-103",
+          "code": "N-103",
+          "name": "Kamar N-103 — Tipe Non-AC Putra",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 650000,
+          "deposit": 150000,
+          "areaSqm": 12,
+          "description": "Kamar putra dekat area jemuran belakang, adem dengan kipas angin, spring bed, Wi-Fi, dan kamar mandi dalam.",
+          "facilities": [
+            "Kipas Angin",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": -3.65,
+            "width": 4,
+            "depth": 2.7
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 0.15,
+              "width": 0.85
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.3
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": -0.95,
+              "z": 0.2,
+              "rotationY": 1.5707963267948966,
+              "color": "#64748b"
+            },
+            {
+              "kind": "wall_fan",
+              "x": -1.82,
+              "z": 0.2,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": 0.9,
+              "z": -0.95,
               "rotationY": 0
             },
             {
               "kind": "toilet",
-              "x": 1.65,
-              "z": -0.75,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "plant",
-              "x": -1.75,
-              "z": 1.95
+              "x": -1.45,
+              "z": -0.9,
+              "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": 2.3,
-            "z": 1.1,
-            "lookAtX": 4.2,
-            "lookAtZ": 2.6
+            "x": -2.1,
+            "z": -3.6,
+            "lookAtX": -3.8,
+            "lookAtZ": -3.2
           },
           "connectedRoomIds": [
-            "br-corridor-1f"
+            "ar-nac-hall"
           ]
         },
         {
-          "id": "br-kitchen",
-          "code": "PANTRY",
-          "name": "Shared Pantry & Dining Lounge",
+          "id": "ar-nac-104",
+          "code": "N-104",
+          "name": "Kamar N-104 — Tipe Non-AC Putra",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 650000,
+          "deposit": 150000,
+          "areaSqm": 14,
+          "description": "Kamar putra sisi timur dekat pintu depan dengan pencahayaan pagi, kipas angin, spring bed, Wi-Fi, dan kamar mandi dalam.",
+          "facilities": [
+            "Kipas Angin",
+            "Spring Bed",
+            "Kamar Mandi Dalam",
+            "Kloset Duduk",
+            "Wi-Fi",
+            "Lemari"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": 2.45,
+            "width": 4,
+            "depth": 4.1
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -0.25,
+              "width": 0.85
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.4
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": 0,
+              "width": 1.3
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": 0.95,
+              "z": 0.65,
+              "rotationY": -1.5707963267948966,
+              "color": "#64748b"
+            },
+            {
+              "kind": "wall_fan",
+              "x": 1.82,
+              "z": 0.65,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe",
+              "x": -0.95,
+              "z": -1.55,
+              "rotationY": 0
+            },
+            {
+              "kind": "shower",
+              "x": 1.35,
+              "z": -1.4
+            },
+            {
+              "kind": "toilet",
+              "x": 0.3,
+              "z": -1.55,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 2.1,
+            "z": 2.2,
+            "lookAtX": 3.8,
+            "lookAtZ": 3
+          },
+          "connectedRoomIds": [
+            "ar-nac-hall"
+          ]
+        },
+        {
+          "id": "ar-nac-kitchen",
+          "code": "DAPUR",
+          "name": "Dapur Bersama (Kompor)",
           "floor": 0,
           "category": "kitchen",
           "rentable": false,
@@ -595,24 +2847,24 @@
           "monthlyRent": 0,
           "deposit": 0,
           "areaSqm": 20,
-          "description": "Communal kitchen and dining lounge open to all residents—equipped with refrigerator, induction hob, sink, filtered water dispenser, and 4-seat dining table.",
+          "description": "Dapur bersama lengkap dengan kompor, wastafel cuci piring, dan meja makan praktis untuk seluruh penghuni.",
           "facilities": [
-            "Shared Refrigerator",
-            "Induction Stove",
-            "Dining Table",
-            "Filtered Water"
+            "Dapur Bersama",
+            "Kompor",
+            "Wastafel",
+            "Meja Makan"
           ],
           "photos": [
-            "/images/boarding-room.jpg"
+            "/images/rented-exterior.jpg"
           ],
           "bounds": {
-            "x": 3.3,
-            "z": -3,
-            "width": 4.4,
-            "depth": 5
+            "x": 3,
+            "z": -2.3,
+            "width": 4,
+            "depth": 5.4
           },
           "floorMaterial": "tile_cream",
-          "wallColor": "#f5f2eb",
+          "wallColor": "#faf7f2",
           "openings": [
             {
               "side": "west",
@@ -622,1358 +2874,73 @@
             },
             {
               "side": "north",
-              "type": "window",
+              "type": "door",
               "offset": 0,
-              "width": 1.8
-            },
-            {
-              "side": "east",
-              "type": "window",
-              "offset": 0,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "kitchen_counter",
-              "x": 0.3,
-              "z": -2.05,
-              "rotationY": 0
-            },
-            {
-              "kind": "fridge",
-              "x": -1.6,
-              "z": -2,
-              "rotationY": 0
-            },
-            {
-              "kind": "dining_set",
-              "x": 0.3,
-              "z": 0.65,
-              "rotationY": 0
-            },
-            {
-              "kind": "washing_machine",
-              "x": 1.65,
-              "z": 1.9,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "plant",
-              "x": 1.75,
-              "z": -0.5
-            }
-          ],
-          "walkPoint": {
-            "x": 2.3,
-            "z": -2.7,
-            "lookAtX": 3.8,
-            "lookAtZ": -4.4
-          },
-          "connectedRoomIds": [
-            "br-corridor-1f"
-          ]
-        },
-        {
-          "id": "br-corridor-2f",
-          "code": "HALL-2F",
-          "name": "Second Floor Hallway",
-          "floor": 1,
-          "category": "corridor",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 22,
-          "description": "Upper residential corridor opening onto the breezy front sky balcony and four upper-level private suites.",
-          "facilities": [
-            "Balcony Access",
-            "Staircase to 1F",
-            "CCTV Monitored"
-          ],
-          "photos": [
-            "/images/boarding-exterior.jpg"
-          ],
-          "bounds": {
-            "x": 0,
-            "z": -0.5,
-            "width": 2.2,
-            "depth": 10
-          },
-          "floorMaterial": "terrazzo",
-          "openings": [
-            {
-              "side": "south",
-              "type": "sliding_glass",
-              "offset": 0,
-              "width": 1.6
-            },
-            {
-              "side": "west",
-              "type": "door",
-              "offset": 1.2,
-              "width": 0.9
-            },
-            {
-              "side": "west",
-              "type": "door",
-              "offset": -1.3,
-              "width": 0.9
-            },
-            {
-              "side": "east",
-              "type": "door",
-              "offset": 1.2,
-              "width": 0.9
-            },
-            {
-              "side": "east",
-              "type": "door",
-              "offset": -1.3,
-              "width": 0.9
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "plant",
-              "x": 0.75,
-              "z": 4.1
-            }
-          ],
-          "walkPoint": {
-            "x": 0,
-            "z": 1.5,
-            "lookAtX": 0,
-            "lookAtZ": 5.5
-          },
-          "connectedRoomIds": [
-            "br-corridor-1f",
-            "br-balcony-2f",
-            "br-201",
-            "br-202",
-            "br-203",
-            "br-204"
-          ]
-        },
-        {
-          "id": "br-balcony-2f",
-          "code": "BALCONY",
-          "name": "2F Sky Balcony Lounge",
-          "floor": 1,
-          "category": "balcony",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 12,
-          "description": "Open-air teak terrace overlooking the neighborhood canopy—ideal for morning coffee or evening breeze.",
-          "facilities": [
-            "Outdoor Seating",
-            "Neighborhood View",
-            "Wood Decking"
-          ],
-          "photos": [
-            "/images/boarding-exterior.jpg"
-          ],
-          "bounds": {
-            "x": 0,
-            "z": 5.5,
-            "width": 6,
-            "depth": 2
-          },
-          "floorMaterial": "deck_wood",
-          "openSides": [
-            "south",
-            "east",
-            "west",
-            "north"
-          ],
-          "railingSides": [
-            "south",
-            "east",
-            "west"
-          ],
-          "openings": [],
-          "furniture": [
-            {
-              "kind": "patio_set",
-              "x": 1.6,
-              "z": 0.1,
-              "rotationY": -0.3
-            },
-            {
-              "kind": "plant",
-              "x": -2.4,
-              "z": 0.5
-            },
-            {
-              "kind": "plant",
-              "x": 2.5,
-              "z": 0.5
-            }
-          ],
-          "walkPoint": {
-            "x": 0,
-            "z": 5.5,
-            "lookAtX": 0,
-            "lookAtZ": 8.5
-          },
-          "connectedRoomIds": [
-            "br-corridor-2f"
-          ]
-        },
-        {
-          "id": "br-201",
-          "code": "201",
-          "name": "Room 201 — Sky View Suite",
-          "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "available",
-          "monthlyRent": 2150000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "Elevated front suite with panoramic street-tree views, steps away from the 2F balcony. Quiet, airy, and move-in ready.",
-          "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Near Sky Balcony",
-            "Study Desk",
-            "Fiber Wi-Fi"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": -3.3,
-            "z": 2,
-            "width": 4.4,
-            "depth": 5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
-          "openings": [
-            {
-              "side": "east",
-              "type": "door",
-              "offset": -1.3,
-              "width": 0.9
-            },
-            {
-              "side": "south",
-              "type": "window",
-              "offset": 0,
-              "width": 2
-            },
-            {
-              "side": "west",
-              "type": "window",
-              "offset": 0.4,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": -1.05,
-              "z": 0.8,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": 0.1,
-              "z": 0.8
-            },
-            {
-              "kind": "desk_set",
-              "x": 0.95,
-              "z": 1.85,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "wardrobe",
-              "x": 1.25,
-              "z": -2,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": -2.02,
-              "z": 0.8,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": -1.55,
-              "z": -1.85
-            },
-            {
-              "kind": "vanity_sink",
-              "x": -0.25,
-              "z": -2.1,
-              "rotationY": 0
-            },
-            {
-              "kind": "toilet",
-              "x": -1.65,
-              "z": -0.75,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "plant",
-              "x": 1.75,
-              "z": 1.95
-            }
-          ],
-          "walkPoint": {
-            "x": -2.3,
-            "z": 1.1,
-            "lookAtX": -4.2,
-            "lookAtZ": 2.6
-          },
-          "connectedRoomIds": [
-            "br-corridor-2f"
-          ]
-        },
-        {
-          "id": "br-202",
-          "code": "202",
-          "name": "Room 202 — Quiet Study Suite",
-          "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "available",
-          "monthlyRent": 2050000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "Our quietest upper-rear suite—favored by remote workers and graduate students looking for zero street noise.",
-          "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Quiet Rear Orientation",
-            "Study Desk",
-            "Fiber Wi-Fi"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": -3.3,
-            "z": -3,
-            "width": 4.4,
-            "depth": 5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
-          "openings": [
-            {
-              "side": "east",
-              "type": "door",
-              "offset": 1.2,
-              "width": 0.9
-            },
-            {
-              "side": "north",
-              "type": "window",
-              "offset": 0,
-              "width": 1.6
-            },
-            {
-              "side": "west",
-              "type": "window",
-              "offset": -0.4,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": -1.05,
-              "z": -0.7,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": 0.1,
-              "z": -0.7
-            },
-            {
-              "kind": "desk_set",
-              "x": 0.85,
-              "z": -1.85,
-              "rotationY": 0
-            },
-            {
-              "kind": "wardrobe",
-              "x": 1.25,
-              "z": 2,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "ac_unit",
-              "x": -2.02,
-              "z": -0.7,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": -1.55,
-              "z": 1.85
-            },
-            {
-              "kind": "vanity_sink",
-              "x": -0.25,
-              "z": 2.1,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "toilet",
-              "x": -1.65,
-              "z": 0.75,
-              "rotationY": 1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": -2.3,
-            "z": -2.2,
-            "lookAtX": -4.2,
-            "lookAtZ": -3.6
-          },
-          "connectedRoomIds": [
-            "br-corridor-2f"
-          ]
-        },
-        {
-          "id": "br-203",
-          "code": "203",
-          "name": "Room 203 — Deluxe Corner Suite",
-          "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "occupied",
-          "monthlyRent": 2350000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "Premium east-south corner suite with abundant cross-ventilation, warm morning light, and upgraded furnishings.",
-          "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Cross Ventilation",
-            "Study Desk",
-            "Fiber Wi-Fi"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": 3.3,
-            "z": 2,
-            "width": 4.4,
-            "depth": 5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door",
-              "offset": -1.3,
-              "width": 0.9
-            },
-            {
-              "side": "south",
-              "type": "window",
-              "offset": 0,
-              "width": 2
-            },
-            {
-              "side": "east",
-              "type": "window",
-              "offset": 0.4,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": 1.05,
-              "z": 0.8,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": -0.1,
-              "z": 0.8
-            },
-            {
-              "kind": "desk_set",
-              "x": -0.95,
-              "z": 1.85,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "wardrobe",
-              "x": -1.25,
-              "z": -2,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": 2.02,
-              "z": 0.8,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": 1.55,
-              "z": -1.85
-            },
-            {
-              "kind": "vanity_sink",
-              "x": 0.25,
-              "z": -2.1,
-              "rotationY": 0
-            },
-            {
-              "kind": "toilet",
-              "x": 1.65,
-              "z": -0.75,
-              "rotationY": -1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": 2.3,
-            "z": 1.1,
-            "lookAtX": 4.2,
-            "lookAtZ": 2.6
-          },
-          "connectedRoomIds": [
-            "br-corridor-2f"
-          ]
-        },
-        {
-          "id": "br-204",
-          "code": "204",
-          "name": "Room 204 — Executive Suite",
-          "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "maintenance",
-          "monthlyRent": 2450000,
-          "deposit": 500000,
-          "areaSqm": 20,
-          "description": "Upgraded executive corner room currently receiving fresh paint and new smart-lock hardware. Opening next month.",
-          "facilities": [
-            "Queen Bed",
-            "Private En-Suite",
-            "Split AC",
-            "Upgraded Desk",
-            "Smart Lock",
-            "Fiber Wi-Fi"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": 3.3,
-            "z": -3,
-            "width": 4.4,
-            "depth": 5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f7f4ef",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door",
-              "offset": 1.2,
-              "width": 0.9
-            },
-            {
-              "side": "north",
-              "type": "window",
-              "offset": 0,
-              "width": 1.6
-            },
-            {
-              "side": "east",
-              "type": "window",
-              "offset": -0.4,
-              "width": 1.4
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": 1.05,
-              "z": -0.7,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": -0.1,
-              "z": -0.7
-            },
-            {
-              "kind": "desk_set",
-              "x": -0.85,
-              "z": -1.85,
-              "rotationY": 0
-            },
-            {
-              "kind": "wardrobe",
-              "x": -1.25,
-              "z": 2,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "ac_unit",
-              "x": 2.02,
-              "z": -0.7,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": 1.55,
-              "z": 1.85
-            },
-            {
-              "kind": "vanity_sink",
-              "x": 0.25,
-              "z": 2.1,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "toilet",
-              "x": 1.65,
-              "z": 0.75,
-              "rotationY": -1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": 2.3,
-            "z": -2.2,
-            "lookAtX": 4.2,
-            "lookAtZ": -3.6
-          },
-          "connectedRoomIds": [
-            "br-corridor-2f"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "prop-villa-bambang",
-    "slug": "villa-bambang",
-    "name": "Villa Bambang",
-    "type": "rented_house",
-    "tagline": "Single-Story Tropical 2-Bedroom Rented House with Private Garden",
-    "summary": "A warm, move-in ready single-story family home featuring an open-plan living & dining room, modern kitchen, two bright bedrooms, covered carport, front terrace, and private backyard patio.",
-    "address": "Jl. Cendana Asri No. 7, Bintaro Jaya",
-    "district": "Bintaro, South Tangerang",
-    "mapEmbedQuery": "Bintaro Jaya, South Tangerang",
-    "whatsappNumber": "6281234567890",
-    "currency": "IDR",
-    "wholePropertyRent": 5200000,
-    "wholePropertyDeposit": 3000000,
-    "wholePropertyStatus": "available",
-    "coverImage": "/images/rented-exterior.jpg",
-    "gallery": [
-      "/images/rented-exterior.jpg",
-      "/images/boarding-room.jpg",
-      "/images/boarding-room.jpg"
-    ],
-    "highlights": [
-      "110 m² Living Space on 180 m² Private Lot",
-      "2 Spacious Bedrooms + Open-Plan Living & Kitchen",
-      "Private Carport, Front Terrace & Backyard Garden Patio",
-      "Semi-Furnished with Split ACs & High-Speed Fiber Ready"
-    ],
-    "rules": [
-      "Available for monthly (min. 6 months) or yearly lease",
-      "Small house-trained pets considered with owner approval",
-      "Utilities (PLN electricity & PDAM water) paid by tenant",
-      "24-hour residential cluster security included"
-    ],
-    "updatedAt": "2026-12-11T10:00:00.000Z",
-    "building": {
-      "lotWidth": 16,
-      "lotDepth": 20,
-      "floorHeight": 3.2,
-      "floorCount": 1,
-      "roofStyle": "tropical_gable",
-      "roofBounds": {
-        "x": 0,
-        "z": 0,
-        "width": 11.4,
-        "depth": 12.4
-      },
-      "exteriorWallColor": "#f4efe6",
-      "accentWoodColor": "#8f5d3c",
-      "roofColor": "#4a433d",
-      "stairs": [],
-      "exteriorElements": {
-        "carportPos": {
-          "x": 3,
-          "z": 7.2,
-          "width": 3.8,
-          "depth": 3.4
-        },
-        "paths": [
-          {
-            "x": -2,
-            "z": 8.2,
-            "width": 2,
-            "depth": 2.4
-          }
-        ],
-        "trees": [
-          {
-            "x": -6.4,
-            "z": 7.4,
-            "scale": 1.25
-          },
-          {
-            "x": -6.3,
-            "z": -6.8,
-            "scale": 1.1
-          },
-          {
-            "x": 6.2,
-            "z": -6.2,
-            "scale": 1.05
-          }
-        ]
-      },
-      "rooms": [
-        {
-          "id": "vb-terrace",
-          "code": "TERRACE",
-          "name": "Front Garden Terrace",
-          "floor": 0,
-          "category": "terrace",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 12,
-          "description": "Covered front veranda shaded by deep tropical roof eaves, leading directly to the living room glass doors.",
-          "facilities": [
-            "Covered Porch",
-            "Teak Deck",
-            "Garden View"
-          ],
-          "photos": [
-            "/images/rented-exterior.jpg"
-          ],
-          "bounds": {
-            "x": -2,
-            "z": 6.5,
-            "width": 5.6,
-            "depth": 2
-          },
-          "floorMaterial": "deck_wood",
-          "openSides": [
-            "south",
-            "east",
-            "west",
-            "north"
-          ],
-          "openings": [],
-          "furniture": [
-            {
-              "kind": "patio_set",
-              "x": -1.4,
-              "z": 0.1,
-              "rotationY": 0.3
-            },
-            {
-              "kind": "plant",
-              "x": -2.4,
-              "z": 0.6
-            },
-            {
-              "kind": "plant",
-              "x": 2.3,
-              "z": 0.6
-            }
-          ],
-          "walkPoint": {
-            "x": -2,
-            "z": 6.6,
-            "lookAtX": -2,
-            "lookAtZ": 2.5
-          },
-          "connectedRoomIds": [
-            "vb-living"
-          ]
-        },
-        {
-          "id": "vb-living",
-          "code": "LIVING",
-          "name": "Open-Plan Living & Dining",
-          "floor": 0,
-          "category": "living",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 36,
-          "description": "Sun-filled central living and dining space with terrazzo flooring, wide sliding glass entry, split AC, and seamless flow to the kitchen and bedrooms.",
-          "facilities": [
-            "3-Seat Sofa",
-            "4-Seat Dining Table",
-            "TV Console",
-            "Split AC",
-            "Sliding Glass Entry"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg",
-            "/images/rented-exterior.jpg"
-          ],
-          "bounds": {
-            "x": -2,
-            "z": 2.5,
-            "width": 6,
-            "depth": 6
-          },
-          "floorMaterial": "terrazzo",
-          "wallColor": "#faf7f2",
-          "openings": [
-            {
-              "side": "south",
-              "type": "sliding_glass",
-              "offset": 0,
-              "width": 2.4
-            },
-            {
-              "side": "west",
-              "type": "window",
-              "offset": 0.5,
-              "width": 2
-            },
-            {
-              "side": "north",
-              "type": "archway",
-              "offset": -1,
-              "width": 2.8
-            },
-            {
-              "side": "north",
-              "type": "archway",
-              "offset": 2,
-              "width": 1.5
-            },
-            {
-              "side": "east",
-              "type": "door",
-              "offset": 0.5,
-              "width": 0.9
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "sofa",
-              "x": -2,
-              "z": 0.4,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "coffee_table",
-              "x": -0.75,
-              "z": 0.4,
-              "rotationY": 0
-            },
-            {
-              "kind": "rug",
-              "x": -1.1,
-              "z": 0.4,
-              "scale": 1.35
-            },
-            {
-              "kind": "tv_console",
-              "x": 2.55,
-              "z": 0.4,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "dining_set",
-              "x": -0.8,
-              "z": -2,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": -2.82,
-              "z": 0.4,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "plant",
-              "x": 2.35,
-              "z": 2.35
-            }
-          ],
-          "walkPoint": {
-            "x": -1.5,
-            "z": 3.4,
-            "lookAtX": -2.2,
-            "lookAtZ": -1
-          },
-          "connectedRoomIds": [
-            "vb-terrace",
-            "vb-kitchen",
-            "vb-master",
-            "vb-hall"
-          ]
-        },
-        {
-          "id": "vb-kitchen",
-          "code": "KITCHEN",
-          "name": "Modern Kitchen",
-          "floor": 0,
-          "category": "kitchen",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 20,
-          "description": "Bright modern kitchen with stone countertop, double sink, gas stove, full refrigerator, and rear door opening onto the backyard garden patio.",
-          "facilities": [
-            "Stone Countertop",
-            "2-Burner Hob & Sink",
-            "Full Refrigerator",
-            "Backyard Access"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": -3,
-            "z": -3,
-            "width": 4,
-            "depth": 5
-          },
-          "floorMaterial": "tile_cream",
-          "wallColor": "#faf7f2",
-          "openings": [
-            {
-              "side": "south",
-              "type": "archway",
-              "offset": 0,
-              "width": 2.8
-            },
-            {
-              "side": "north",
-              "type": "door",
-              "offset": 0.6,
               "width": 0.95
             },
             {
-              "side": "west",
-              "type": "window",
-              "offset": -0.5,
-              "width": 1.6
-            },
-            {
               "side": "east",
-              "type": "archway",
-              "offset": 1.5,
-              "width": 1.4
+              "type": "window",
+              "offset": 0,
+              "width": 1.5
             }
           ],
           "furniture": [
             {
               "kind": "kitchen_counter",
-              "x": -1.55,
-              "z": -0.5,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "fridge",
-              "x": -1.45,
-              "z": -1.95,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "plant",
-              "x": 1.4,
-              "z": -1.9
-            }
-          ],
-          "walkPoint": {
-            "x": -2.6,
-            "z": -2.4,
-            "lookAtX": -4.2,
-            "lookAtZ": -3.5
-          },
-          "connectedRoomIds": [
-            "vb-living",
-            "vb-hall",
-            "vb-backyard"
-          ]
-        },
-        {
-          "id": "vb-hall",
-          "code": "UTILITY",
-          "name": "Inner Hall & Laundry Nook",
-          "floor": 0,
-          "category": "utility",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 4,
-          "description": "Compact circulation hall connecting the living area, kitchen, bathroom, and second bedroom, with a tucked-in front-load washing machine.",
-          "facilities": [
-            "Washing Machine",
-            "Central Access"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": 0,
-            "z": -1.5,
-            "width": 2,
-            "depth": 2
-          },
-          "floorMaterial": "terrazzo",
-          "wallColor": "#faf7f2",
-          "openings": [
-            {
-              "side": "south",
-              "type": "archway",
-              "offset": 0,
-              "width": 1.5
-            },
-            {
-              "side": "west",
-              "type": "archway",
-              "offset": 0,
-              "width": 1.4
-            },
-            {
-              "side": "north",
-              "type": "door",
-              "offset": 0,
-              "width": 0.85
-            },
-            {
-              "side": "east",
-              "type": "door",
-              "offset": 0,
-              "width": 0.9
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "washing_machine",
-              "x": -0.55,
-              "z": -0.6,
-              "rotationY": 1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": 0,
-            "z": -1.5,
-            "lookAtX": 2.5,
-            "lookAtZ": -2.2
-          },
-          "connectedRoomIds": [
-            "vb-living",
-            "vb-kitchen",
-            "vb-bath",
-            "vb-bed2"
-          ]
-        },
-        {
-          "id": "vb-bath",
-          "code": "BATH",
-          "name": "Main Bathroom",
-          "floor": 0,
-          "category": "bathroom",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 6,
-          "description": "Clean tiled bathroom featuring glass walk-in rain shower, floating vanity sink, modern toilet, and high frosted ventilation window.",
-          "facilities": [
-            "Walk-In Shower",
-            "Water Heater",
-            "Vanity Mirror"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": 0,
-            "z": -4,
-            "width": 2,
-            "depth": 3
-          },
-          "floorMaterial": "tile_slate",
-          "wallColor": "#f1efe9",
-          "openings": [
-            {
-              "side": "south",
-              "type": "door",
-              "offset": 0,
-              "width": 0.85
-            },
-            {
-              "side": "north",
-              "type": "window",
-              "offset": 0,
-              "width": 0.9,
-              "sillHeight": 1.7,
-              "height": 0.6
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "shower",
-              "x": 0,
-              "z": -0.95
-            },
-            {
-              "kind": "vanity_sink",
-              "x": -0.6,
-              "z": 0.45,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "toilet",
-              "x": 0.55,
-              "z": 0.45,
-              "rotationY": -1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": 0,
-            "z": -3.2,
-            "lookAtX": 0,
-            "lookAtZ": -5
-          },
-          "connectedRoomIds": [
-            "vb-hall"
-          ]
-        },
-        {
-          "id": "vb-master",
-          "code": "MASTER",
-          "name": "Master Bedroom",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 22,
-          "description": "Generous primary bedroom with warm oak flooring, queen bed, wide wardrobe, study corner, split AC, and corner windows facing the front garden.",
-          "facilities": [
-            "Queen Bed",
-            "Large Wardrobe",
-            "Split AC",
-            "Study Desk"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": 3,
-            "z": 2.75,
-            "width": 4,
-            "depth": 5.5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f8f5ef",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door",
-              "offset": 0.25,
-              "width": 0.9
-            },
-            {
-              "side": "south",
-              "type": "window",
-              "offset": 0,
-              "width": 1.8
-            },
-            {
-              "side": "east",
-              "type": "window",
-              "offset": 0,
-              "width": 1.6
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_queen",
-              "x": 0.85,
-              "z": 0.2,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": -0.2,
-              "z": 0.2
-            },
-            {
-              "kind": "wardrobe",
-              "x": 0.2,
+              "x": 0.25,
               "z": -2.2,
               "rotationY": 0
             },
             {
-              "kind": "desk_set",
-              "x": -0.6,
-              "z": 2.05,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "ac_unit",
-              "x": 1.82,
-              "z": 0.2,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "plant",
-              "x": 1.4,
-              "z": 2.15
-            }
-          ],
-          "walkPoint": {
-            "x": 2.1,
-            "z": 2.4,
-            "lookAtX": 4,
-            "lookAtZ": 3
-          },
-          "connectedRoomIds": [
-            "vb-living"
-          ]
-        },
-        {
-          "id": "vb-bed2",
-          "code": "BED-2",
-          "name": "Second Bedroom / Home Office",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 22,
-          "description": "Flexible second bedroom overlooking the quiet backyard—configured with a comfortable bed, closet, and workspace for family or work-from-home setups.",
-          "facilities": [
-            "Single/Full Bed",
-            "Wardrobe",
-            "Split AC",
-            "Quiet Rear View"
-          ],
-          "photos": [
-            "/images/boarding-room.jpg"
-          ],
-          "bounds": {
-            "x": 3,
-            "z": -2.75,
-            "width": 4,
-            "depth": 5.5
-          },
-          "floorMaterial": "oak",
-          "wallColor": "#f8f5ef",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door",
-              "offset": 1.25,
-              "width": 0.9
-            },
-            {
-              "side": "north",
-              "type": "window",
-              "offset": 0,
-              "width": 1.8
-            },
-            {
-              "side": "east",
-              "type": "window",
-              "offset": 0,
-              "width": 1.6
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_single",
-              "x": 0.85,
-              "z": -0.6,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "rug",
-              "x": -0.2,
-              "z": -0.6
-            },
-            {
-              "kind": "wardrobe",
-              "x": 0.2,
-              "z": 2.2,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "desk_set",
-              "x": -0.5,
-              "z": -2.05,
+              "kind": "fridge",
+              "x": -1.45,
+              "z": -2.1,
               "rotationY": 0
             },
             {
-              "kind": "ac_unit",
-              "x": 1.82,
-              "z": -0.6,
-              "rotationY": -1.5707963267948966
+              "kind": "dining_set",
+              "x": 0.15,
+              "z": 0.85,
+              "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": 2.1,
+            "x": 2.2,
             "z": -2,
-            "lookAtX": 4,
-            "lookAtZ": -3.2
+            "lookAtX": 3.5,
+            "lookAtZ": -4.2
           },
           "connectedRoomIds": [
-            "vb-hall"
+            "ar-nac-hall",
+            "ar-nac-jemuran"
           ]
         },
         {
-          "id": "vb-backyard",
-          "code": "PATIO",
-          "name": "Backyard Garden Patio",
+          "id": "ar-nac-jemuran",
+          "code": "JEMURAN",
+          "name": "Area Jemuran Baju",
           "floor": 0,
           "category": "terrace",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 15,
-          "description": "Private sunlit rear patio off the kitchen—great for weekend barbecues, drying laundry, or container gardening.",
+          "areaSqm": 16,
+          "description": "Area jemuran baju terbuka yang terkena sinar matahari langsung di belakang kost, mudah diakses dari koridor maupun dapur.",
           "facilities": [
-            "Private Backyard",
-            "Outdoor Seating",
-            "Natural Breeze"
+            "Jemuran Baju",
+            "Sinar Matahari Langsung",
+            "Area Cuci"
           ],
           "photos": [
             "/images/rented-exterior.jpg"
           ],
           "bounds": {
-            "x": -2,
-            "z": -6.75,
-            "width": 6,
-            "depth": 2.5
+            "x": 1,
+            "z": -6.3,
+            "width": 6.4,
+            "depth": 2.6
           },
           "floorMaterial": "concrete_warm",
           "openSides": [
@@ -1985,30 +2952,38 @@
           "openings": [],
           "furniture": [
             {
-              "kind": "patio_set",
-              "x": 0.8,
+              "kind": "drying_rack",
+              "x": -1.5,
               "z": -0.2,
-              "rotationY": 3.141592653589793
+              "rotationY": 0
+            },
+            {
+              "kind": "drying_rack",
+              "x": 1.4,
+              "z": -0.2,
+              "rotationY": 0
+            },
+            {
+              "kind": "washing_machine",
+              "x": 2.5,
+              "z": 0.65,
+              "rotationY": -1.5707963267948966
             },
             {
               "kind": "plant",
-              "x": -2.4,
-              "z": -0.7
-            },
-            {
-              "kind": "plant",
-              "x": 2.4,
-              "z": -0.7
+              "x": -2.7,
+              "z": -0.8
             }
           ],
           "walkPoint": {
-            "x": -2,
-            "z": -6.6,
-            "lookAtX": -2,
-            "lookAtZ": -3
+            "x": 0.5,
+            "z": -6.2,
+            "lookAtX": 1.5,
+            "lookAtZ": -4
           },
           "connectedRoomIds": [
-            "vb-kitchen"
+            "ar-nac-hall",
+            "ar-nac-kitchen"
           ]
         }
       ]

@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  allowedDevOrigins:[
+    "https://4fpb43q0-3000.asse.devtunnels.ms/"
+  ]
 };
 
 export default nextConfig;

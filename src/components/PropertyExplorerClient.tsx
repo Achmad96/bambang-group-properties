@@ -55,19 +55,24 @@ interface PropertyExplorerClientProps {
 export function PropertyExplorerClient({
   property,
 }: PropertyExplorerClientProps) {
+  const navigableRooms = useMemo(
+    () => property.building.rooms.filter((r) => !r.isVoid),
+    [property.building.rooms]
+  );
+
   const defaultRoom = useMemo(() => {
-    const firstAvailable = property.building.rooms.find(
+    const firstAvailable = navigableRooms.find(
       (r) => r.rentable && r.status === "available"
     );
     if (firstAvailable) return firstAvailable;
-    const living = property.building.rooms.find((r) => r.category === "living");
-    return living ?? property.building.rooms[0] ?? null;
-  }, [property.building.rooms]);
+    const living = navigableRooms.find((r) => r.category === "living");
+    return living ?? navigableRooms[0] ?? null;
+  }, [navigableRooms]);
 
   const [selectedRoom, setSelectedRoom] = useState<RoomSpec | null>(defaultRoom);
   const [viewMode, setViewMode] = useState<ViewMode>("dollhouse");
   const [visibleFloor, setVisibleFloor] = useState<FloorFilter>(
-    property.building.floorCount > 1 ? 0 : 0
+    property.type === "rented_house" ? "all" : 0
   );
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [directoryFloor, setDirectoryFloor] = useState<"all" | number>("all");
@@ -103,10 +108,10 @@ export function PropertyExplorerClient({
   );
 
   const directoryRooms = useMemo(() => {
-    return property.building.rooms.filter((r) =>
+    return navigableRooms.filter((r) =>
       directoryFloor === "all" ? true : r.floor === directoryFloor
     );
-  }, [property.building.rooms, directoryFloor]);
+  }, [navigableRooms, directoryFloor]);
 
   const waHref = buildWhatsAppUrl(property, selectedRoom);
 
@@ -210,14 +215,14 @@ export function PropertyExplorerClient({
           <div className="border-b border-[#efeae2] bg-[#faf8f4] p-3.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">
-                Inspect Room ({property.building.rooms.length} Spaces)
+                Inspect Room ({navigableRooms.length} Spaces)
               </span>
               <span className="text-[11px] text-stone-500">
                 Click to focus in 3D
               </span>
             </div>
             <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-1">
-              {property.building.rooms.map((room) => {
+              {navigableRooms.map((room) => {
                 const isActive = selectedRoom?.id === room.id;
                 const statusDot = room.rentable
                   ? getStatusMeta(room.status).dotClass

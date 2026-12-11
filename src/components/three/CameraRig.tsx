@@ -256,6 +256,7 @@ export function CameraRig({
       );
       const inside = property.building.rooms.find(
         (r) =>
+          !r.isVoid &&
           r.floor === currentFloor &&
           Math.abs(camera.position.x - r.bounds.x) <= r.bounds.width / 2 &&
           Math.abs(camera.position.z - r.bounds.z) <= r.bounds.depth / 2

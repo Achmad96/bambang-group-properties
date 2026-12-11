@@ -21,39 +21,59 @@ export type FloorMaterial =
   | "oak"
   | "tile_cream"
   | "tile_slate"
+  | "tile_white"
   | "terrazzo"
   | "deck_wood"
-  | "concrete_warm";
+  | "concrete_warm"
+  | "concrete_paver";
 
 export interface WallOpening {
   side: WallSide;
-  type: "door" | "window" | "archway" | "sliding_glass";
+  type: "door" | "window" | "archway" | "sliding_glass" | "roster" | "stair_gap";
   /** Offset along the wall from its center in meters */
   offset: number;
   width: number;
   height?: number;
   sillHeight?: number;
+  frameColor?: string;
+  doorColor?: string;
+  rosterColor?: string;
 }
 
 export type FurnitureKind =
   | "bed_single"
   | "bed_queen"
+  | "bed_single_white"
+  | "floor_mattress"
   | "wardrobe"
   | "desk_set"
+  | "study_desk_compact"
   | "ac_unit"
   | "sofa"
+  | "sofa_futon"
   | "coffee_table"
+  | "bistro_set_black"
+  | "woven_table"
+  | "folding_table_batik"
   | "tv_console"
   | "dining_set"
   | "kitchen_counter"
+  | "kitchen_plaid_sink"
   | "fridge"
   | "toilet"
   | "vanity_sink"
+  | "wastafel_wall"
   | "shower"
   | "plant"
   | "rug"
   | "patio_set"
   | "shoe_rack"
+  | "shoe_rack_white"
+  | "garment_rack_white"
+  | "metal_shelf_rack"
+  | "wall_shelf"
+  | "wall_art_trio"
+  | "outdoor_toilet_shed"
   | "washing_machine"
   | "mezzanine_loft"
   | "wall_fan"
@@ -97,6 +117,13 @@ export interface RoomSpec {
   openings: WallOpening[];
   openSides?: WallSide[];
   railingSides?: WallSide[];
+  railingStyle?: "glass" | "white_bars";
+  /** Skip floor slab & badge (used for upper double-height atrium/void wrappers) */
+  isVoid?: boolean;
+  /** Skip ceiling slab (used for lower double-height rooms & open courtyards) */
+  openCeiling?: boolean;
+  /** Render a ceiling skylight cutout and hanging pendant bulb */
+  hasSkylight?: boolean;
   furniture: FurnitureItem[];
   walkPoint: {
     x: number;
@@ -115,6 +142,8 @@ export interface StaircaseSpec {
   width: number;
   depth: number;
   direction: WallSide;
+  style?: "wood" | "white_steel";
+  railingSide?: "left" | "right" | "both" | "none";
 }
 
 export interface BuildingSpec {
@@ -122,7 +151,7 @@ export interface BuildingSpec {
   lotDepth: number;
   floorHeight: number;
   floorCount: number;
-  roofStyle: "tropical_gable" | "modern_flat";
+  roofStyle: "tropical_gable" | "modern_flat" | "parapet_mono_red";
   roofBounds: {
     x: number;
     z: number;
@@ -137,6 +166,7 @@ export interface BuildingSpec {
     carportPos?: { x: number; z: number; width: number; depth: number };
     trees?: { x: number; z: number; scale?: number }[];
     paths?: { x: number; z: number; width: number; depth: number }[];
+    mezzanineCompound?: boolean;
   };
   rooms: RoomSpec[];
 }

@@ -667,5 +667,524 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
           </mesh>
         </group>
       );
+
+    case "bed_single_white":
+      return (
+        <group>
+          {/* White painted wooden bed frame */}
+          <mesh position={[0, 0.2, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.02, 0.16, 1.98]} />
+            <meshStandardMaterial color="#ecece8" roughness={0.65} />
+          </mesh>
+          {/* 4 corner legs */}
+          {[
+            [-0.47, 0.14, -0.95],
+            [0.47, 0.14, -0.95],
+            [-0.47, 0.14, 0.95],
+            [0.47, 0.14, 0.95],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <boxGeometry args={[0.06, 0.28, 0.06]} />
+              <meshStandardMaterial color="#e6e6e2" roughness={0.65} />
+            </mesh>
+          ))}
+          {/* White slatted headboard */}
+          <mesh position={[0, 0.56, -0.96]} castShadow>
+            <boxGeometry args={[1.04, 0.68, 0.05]} />
+            <meshStandardMaterial color="#ededeb" roughness={0.62} />
+          </mesh>
+          {/* Mattress & pink-floral batik sheet */}
+          <mesh position={[0, 0.36, 0.01]} castShadow receiveShadow>
+            <boxGeometry args={[0.96, 0.19, 1.9]} />
+            <meshStandardMaterial color={customColor ?? "#e14f6c"} roughness={0.88} />
+          </mesh>
+          {/* Center cream floral batik runner panel */}
+          <mesh position={[0, 0.46, 0.15]}>
+            <boxGeometry args={[0.62, 0.02, 1.45]} />
+            <meshStandardMaterial color="#f3ebd8" roughness={0.9} />
+          </mesh>
+          {/* Patterned pillow */}
+          <mesh position={[0, 0.51, -0.68]} castShadow>
+            <boxGeometry args={[0.58, 0.11, 0.34]} />
+            <meshStandardMaterial color="#e7d9b5" roughness={0.9} />
+          </mesh>
+        </group>
+      );
+
+    case "floor_mattress":
+      return (
+        <group>
+          {/* Blue floor mat underneath */}
+          <mesh position={[0.22, 0.012, 0]} receiveShadow>
+            <boxGeometry args={[1.62, 0.015, 2.02]} />
+            <meshStandardMaterial color="#255b75" roughness={0.92} />
+          </mesh>
+          {/* Foam floor mattress */}
+          <mesh position={[-0.14, 0.11, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.96, 0.18, 1.9]} />
+            <meshStandardMaterial color={customColor ?? "#6e9db5"} roughness={0.9} />
+          </mesh>
+          {/* Pillow & pink bolster */}
+          <mesh position={[-0.14, 0.24, -0.68]} castShadow>
+            <boxGeometry args={[0.56, 0.1, 0.34]} />
+            <meshStandardMaterial color="#d8c8a2" roughness={0.9} />
+          </mesh>
+          <mesh position={[0.12, 0.25, -0.1]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.09, 0.09, 0.72, 12]} />
+            <meshStandardMaterial color="#d64b6d" roughness={0.9} />
+          </mesh>
+        </group>
+      );
+
+    case "sofa_futon":
+      return (
+        <group>
+          {/* Short dark legs */}
+          {[
+            [-0.68, 0.09, -0.3],
+            [0.68, 0.09, -0.3],
+            [-0.68, 0.09, 0.3],
+            [0.68, 0.09, 0.3],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <cylinderGeometry args={[0.028, 0.022, 0.18, 8]} />
+              <meshStandardMaterial color="#25282e" roughness={0.5} />
+            </mesh>
+          ))}
+          {/* Futon seat cushion */}
+          <mesh position={[0, 0.26, 0.04]} castShadow receiveShadow>
+            <boxGeometry args={[1.55, 0.2, 0.74]} />
+            <meshStandardMaterial color={customColor ?? "#6f4e3c"} roughness={0.88} />
+          </mesh>
+          {/* Slanted tufted backrest */}
+          <mesh position={[0, 0.54, -0.26]} rotation={[-0.22, 0, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.55, 0.48, 0.16]} />
+            <meshStandardMaterial color={customColor ?? "#684837"} roughness={0.88} />
+          </mesh>
+          {/* Accent throw pillow */}
+          <mesh position={[-0.22, 0.46, -0.08]} rotation={[0.15, 0.12, 0.05]} castShadow>
+            <boxGeometry args={[0.36, 0.32, 0.11]} />
+            <meshStandardMaterial color="#e6dfd2" roughness={0.9} />
+          </mesh>
+        </group>
+      );
+
+    case "bistro_set_black":
+      return (
+        <group>
+          {/* Small dark woven coffee/side table */}
+          <mesh position={[0, 0.46, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.62, 0.06, 0.44]} />
+            <meshStandardMaterial color="#2d3035" roughness={0.78} />
+          </mesh>
+          {[
+            [-0.27, 0.23, -0.18],
+            [0.27, 0.23, -0.18],
+            [-0.27, 0.23, 0.18],
+            [0.27, 0.23, 0.18],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <boxGeometry args={[0.045, 0.46, 0.045]} />
+              <meshStandardMaterial color="#26292e" roughness={0.75} />
+            </mesh>
+          ))}
+          {/* Tissue box on table */}
+          <mesh position={[0.04, 0.53, 0]}>
+            <boxGeometry args={[0.16, 0.08, 0.1]} />
+            <meshStandardMaterial color="#93c5fd" roughness={0.6} />
+          </mesh>
+          {/* Two slim black metal bistro chairs */}
+          {[-0.58, 0.58].map((cx, idx) => (
+            <group key={idx} position={[cx, 0, 0.02]}>
+              <mesh position={[0, 0.44, 0]} castShadow>
+                <cylinderGeometry args={[0.18, 0.18, 0.03, 14]} />
+                <meshStandardMaterial color="#1f2228" roughness={0.5} />
+              </mesh>
+              <mesh position={[0, 0.78, -0.16]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+                <cylinderGeometry args={[0.14, 0.14, 0.025, 14]} />
+                <meshStandardMaterial color="#1f2228" roughness={0.5} />
+              </mesh>
+              {[-0.12, 0.12].map((px, j) => (
+                <mesh key={j} position={[px, 0.42, -0.14]} castShadow>
+                  <cylinderGeometry args={[0.012, 0.012, 0.82, 8]} />
+                  <meshStandardMaterial color="#22252b" metalness={0.4} />
+                </mesh>
+              ))}
+              {[-0.12, 0.12].map((px, j) => (
+                <mesh key={`f-${j}`} position={[px, 0.22, 0.12]} castShadow>
+                  <cylinderGeometry args={[0.012, 0.012, 0.44, 8]} />
+                  <meshStandardMaterial color="#22252b" metalness={0.4} />
+                </mesh>
+              ))}
+            </group>
+          ))}
+        </group>
+      );
+
+    case "woven_table":
+      return (
+        <group>
+          {/* Dark brown woven plastic/rattan table */}
+          <mesh position={[0, 0.54, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.84, 0.08, 0.52]} />
+            <meshStandardMaterial color="#3c2f2a" roughness={0.8} />
+          </mesh>
+          {/* Draped off-white table cloth */}
+          <mesh position={[0, 0.585, 0]} castShadow>
+            <boxGeometry args={[0.82, 0.02, 0.5]} />
+            <meshStandardMaterial color="#ece8df" roughness={0.92} />
+          </mesh>
+          {[
+            [-0.37, 0.26, -0.22],
+            [0.37, 0.26, -0.22],
+            [-0.37, 0.26, 0.22],
+            [0.37, 0.26, 0.22],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <boxGeometry args={[0.05, 0.52, 0.05]} />
+              <meshStandardMaterial color="#352924" roughness={0.8} />
+            </mesh>
+          ))}
+          {/* Glass snack jar */}
+          <mesh position={[0.16, 0.68, -0.04]}>
+            <cylinderGeometry args={[0.055, 0.055, 0.16, 12]} />
+            <meshStandardMaterial color="#cbd5e1" transparent opacity={0.65} roughness={0.15} />
+          </mesh>
+          <mesh position={[0.16, 0.77, -0.04]}>
+            <cylinderGeometry args={[0.05, 0.05, 0.03, 12]} />
+            <meshStandardMaterial color="#1f6e52" roughness={0.4} />
+          </mesh>
+        </group>
+      );
+
+    case "folding_table_batik":
+      return (
+        <group>
+          {/* Slim steel folding legs */}
+          {[
+            [-0.34, 0.34, -0.22],
+            [0.34, 0.34, -0.22],
+            [-0.34, 0.34, 0.22],
+            [0.34, 0.34, 0.22],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <cylinderGeometry args={[0.012, 0.012, 0.68, 8]} />
+              <meshStandardMaterial color="#8a9199" metalness={0.5} roughness={0.35} />
+            </mesh>
+          ))}
+          {/* Draped dark batik cloth tabletop */}
+          <mesh position={[0, 0.69, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.8, 0.05, 0.54]} />
+            <meshStandardMaterial color={customColor ?? "#263d36"} roughness={0.88} />
+          </mesh>
+          <mesh position={[0, 0.58, 0.26]}>
+            <boxGeometry args={[0.8, 0.2, 0.02]} />
+            <meshStandardMaterial color={customColor ?? "#263d36"} roughness={0.88} />
+          </mesh>
+          <mesh position={[0, 0.58, -0.26]}>
+            <boxGeometry args={[0.8, 0.2, 0.02]} />
+            <meshStandardMaterial color={customColor ?? "#263d36"} roughness={0.88} />
+          </mesh>
+        </group>
+      );
+
+    case "kitchen_plaid_sink":
+      return (
+        <group>
+          {/* Twin slim white metal kitchen frame (sink + prep table) */}
+          <mesh position={[0, 0.4, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.56, 0.8, 0.5]} />
+            <meshStandardMaterial color="#eaeae6" roughness={0.55} />
+          </mesh>
+          {/* Black-and-white grid/plaid under-sink curtain on front (+Z) */}
+          <mesh position={[0, 0.38, 0.254]}>
+            <boxGeometry args={[1.48, 0.7, 0.012]} />
+            <meshStandardMaterial color="#1d2026" roughness={0.9} />
+          </mesh>
+          {/* White grid stripes on the curtain */}
+          {[-0.62, -0.44, -0.26, -0.08, 0.1, 0.28, 0.46, 0.64].map((gx, i) => (
+            <mesh key={`gv-${i}`} position={[gx, 0.38, 0.262]}>
+              <boxGeometry args={[0.012, 0.69, 0.004]} />
+              <meshStandardMaterial color="#f1f1ef" roughness={0.85} />
+            </mesh>
+          ))}
+          {[0.14, 0.3, 0.46, 0.62].map((gy, i) => (
+            <mesh key={`gh-${i}`} position={[0, gy, 0.262]}>
+              <boxGeometry args={[1.47, 0.012, 0.004]} />
+              <meshStandardMaterial color="#f1f1ef" roughness={0.85} />
+            </mesh>
+          ))}
+          {/* Stainless steel sink deck & prep countertop */}
+          <mesh position={[0, 0.815, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.58, 0.03, 0.52]} />
+            <meshStandardMaterial color="#bcc4cc" metalness={0.55} roughness={0.3} />
+          </mesh>
+          {/* Recessed sink bowl on right half */}
+          <mesh position={[0.36, 0.832, 0.02]}>
+            <boxGeometry args={[0.52, 0.015, 0.36]} />
+            <meshStandardMaterial color="#87929e" metalness={0.65} roughness={0.25} />
+          </mesh>
+          {/* Gooseneck chrome faucet */}
+          <mesh position={[0.36, 0.96, -0.18]}>
+            <cylinderGeometry args={[0.012, 0.014, 0.26, 10]} />
+            <meshStandardMaterial color="#cfd6de" metalness={0.8} roughness={0.18} />
+          </mesh>
+          <mesh position={[0.36, 1.08, -0.1]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.011, 0.011, 0.16, 10]} />
+            <meshStandardMaterial color="#cfd6de" metalness={0.8} roughness={0.18} />
+          </mesh>
+          {/* Upper wall-mounted white shelf above sink */}
+          <mesh position={[-0.25, 1.56, -0.14]} castShadow>
+            <boxGeometry args={[1.05, 0.035, 0.24]} />
+            <meshStandardMaterial color="#f1f0ec" roughness={0.6} />
+          </mesh>
+          {[-0.65, 0.15].map((bx, i) => (
+            <mesh key={i} position={[bx, 1.47, -0.16]}>
+              <boxGeometry args={[0.02, 0.16, 0.18]} />
+              <meshStandardMaterial color="#cbd0d6" metalness={0.3} />
+            </mesh>
+          ))}
+        </group>
+      );
+
+    case "wastafel_wall":
+      return (
+        <group position={[0, 0.82, 0]}>
+          {/* Compact white ceramic wall-mounted basin */}
+          <mesh position={[0, 0, 0.16]} castShadow receiveShadow>
+            <boxGeometry args={[0.46, 0.12, 0.32]} />
+            <meshStandardMaterial color="#f6f7f8" roughness={0.22} />
+          </mesh>
+          <mesh position={[0, 0.062, 0.17]}>
+            <boxGeometry args={[0.36, 0.015, 0.22]} />
+            <meshStandardMaterial color="#dce2e8" roughness={0.2} />
+          </mesh>
+          {/* Small chrome tap */}
+          <mesh position={[0, 0.12, 0.05]}>
+            <cylinderGeometry args={[0.014, 0.016, 0.12, 10]} />
+            <meshStandardMaterial color="#d2d8e0" metalness={0.75} roughness={0.2} />
+          </mesh>
+          {/* White curved U-trap drain pipe underneath */}
+          <mesh position={[0, -0.14, 0.14]}>
+            <cylinderGeometry args={[0.022, 0.022, 0.22, 10]} />
+            <meshStandardMaterial color="#eceee8" roughness={0.45} />
+          </mesh>
+          <mesh position={[0, -0.24, 0.08]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.022, 0.022, 0.14, 10]} />
+            <meshStandardMaterial color="#eceee8" roughness={0.45} />
+          </mesh>
+        </group>
+      );
+
+    case "garment_rack_white":
+      return (
+        <group>
+          {/* 4 tall white tubular uprights */}
+          {[
+            [-0.31, 0.82, -0.19],
+            [0.31, 0.82, -0.19],
+            [-0.31, 0.82, 0.19],
+            [0.31, 0.82, 0.19],
+          ].map(([px, py, pz], i) => (
+            <mesh key={i} position={[px, py, pz]} castShadow>
+              <cylinderGeometry args={[0.012, 0.012, 1.64, 8]} />
+              <meshStandardMaterial color="#f2f2ef" roughness={0.4} />
+            </mesh>
+          ))}
+          {/* 3 lower storage shelves */}
+          {[0.14, 0.42, 0.7].map((sy, i) => (
+            <mesh key={i} position={[0, sy, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.64, 0.022, 0.4]} />
+              <meshStandardMaterial color="#f5f5f2" roughness={0.5} />
+            </mesh>
+          ))}
+          {/* Top hanging bar + wire hangers */}
+          <mesh position={[0, 1.62, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.012, 0.012, 0.64, 8]} />
+            <meshStandardMaterial color="#e6e6e2" roughness={0.35} />
+          </mesh>
+          {[-0.18, -0.06, 0.06, 0.18].map((hx, i) => (
+            <mesh key={i} position={[hx, 1.54, 0]}>
+              <boxGeometry args={[0.015, 0.1, 0.24]} />
+              <meshStandardMaterial color="#9aa3ad" metalness={0.5} />
+            </mesh>
+          ))}
+        </group>
+      );
+
+    case "study_desk_compact":
+      return (
+        <group>
+          {/* White rounded tabletop */}
+          <mesh position={[0, 0.74, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.76, 0.035, 0.48]} />
+            <meshStandardMaterial color="#f3f3f0" roughness={0.45} />
+          </mesh>
+          {/* Grey metal under-desk shelf box */}
+          <mesh position={[0, 0.64, -0.02]} castShadow>
+            <boxGeometry args={[0.66, 0.14, 0.36]} />
+            <meshStandardMaterial color="#6e747c" roughness={0.55} />
+          </mesh>
+          {/* Grey steel legs */}
+          {[
+            [-0.33, 0.36, -0.2],
+            [0.33, 0.36, -0.2],
+            [-0.33, 0.36, 0.2],
+            [0.33, 0.36, 0.2],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <cylinderGeometry args={[0.014, 0.014, 0.72, 8]} />
+              <meshStandardMaterial color="#8d949c" metalness={0.4} roughness={0.4} />
+            </mesh>
+          ))}
+        </group>
+      );
+
+    case "shoe_rack_white":
+      return (
+        <group>
+          {[
+            [-0.38, 0.23, -0.12],
+            [0.38, 0.23, -0.12],
+            [-0.38, 0.23, 0.12],
+            [0.38, 0.23, 0.12],
+          ].map(([px, py, pz], i) => (
+            <mesh key={i} position={[px, py, pz]} castShadow>
+              <boxGeometry args={[0.022, 0.46, 0.022]} />
+              <meshStandardMaterial color="#f0f0ec" roughness={0.45} />
+            </mesh>
+          ))}
+          {[0.14, 0.38].map((sy, i) => (
+            <mesh key={i} position={[0, sy, 0]} castShadow>
+              <boxGeometry args={[0.78, 0.022, 0.26]} />
+              <meshStandardMaterial color="#f3f3ef" roughness={0.5} />
+            </mesh>
+          ))}
+        </group>
+      );
+
+    case "metal_shelf_rack":
+      return (
+        <group>
+          {/* Galvanized slotted-angle steel uprights */}
+          {[
+            [-0.46, 0.84, -0.2],
+            [0.46, 0.84, -0.2],
+            [-0.46, 0.84, 0.2],
+            [0.46, 0.84, 0.2],
+          ].map(([px, py, pz], i) => (
+            <mesh key={i} position={[px, py, pz]} castShadow>
+              <boxGeometry args={[0.032, 1.68, 0.032]} />
+              <meshStandardMaterial color="#969ea8" metalness={0.55} roughness={0.4} />
+            </mesh>
+          ))}
+          {/* 4 timber/MDF shelf boards */}
+          {[0.12, 0.62, 1.12, 1.62].map((sy, i) => (
+            <mesh key={i} position={[0, sy, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.94, 0.028, 0.42]} />
+              <meshStandardMaterial color="#b09c82" roughness={0.75} />
+            </mesh>
+          ))}
+          {/* Storage basket on middle shelf */}
+          <mesh position={[0.2, 0.71, 0]} castShadow>
+            <boxGeometry args={[0.32, 0.14, 0.26]} />
+            <meshStandardMaterial color="#d96b38" roughness={0.65} />
+          </mesh>
+          <mesh position={[-0.22, 0.23, 0]} castShadow>
+            <boxGeometry args={[0.28, 0.2, 0.24]} />
+            <meshStandardMaterial color="#1f6f58" roughness={0.7} />
+          </mesh>
+        </group>
+      );
+
+    case "wall_shelf":
+      return (
+        <group position={[0, 1.62, 0]}>
+          <mesh position={[0, 0, 0.12]} castShadow>
+            <boxGeometry args={[1.18, 0.032, 0.24]} />
+            <meshStandardMaterial color="#f2f1ed" roughness={0.55} />
+          </mesh>
+          {[-0.42, 0.42].map((bx, i) => (
+            <mesh key={i} position={[bx, -0.09, 0.08]}>
+              <boxGeometry args={[0.02, 0.18, 0.16]} />
+              <meshStandardMaterial color="#d0d4da" metalness={0.3} />
+            </mesh>
+          ))}
+        </group>
+      );
+
+    case "wall_art_trio":
+      return (
+        <group position={[0, 1.55, 0]}>
+          {[
+            [-0.42, 0.18, "#d49a6a"],
+            [0.0, 0.06, "#c98b5b"],
+            [0.42, -0.1, "#9aa9c4"],
+          ].map(([ax, ay, accent], i) => (
+            <group key={i} position={[ax as number, ay as number, 0.02]}>
+              <mesh castShadow>
+                <boxGeometry args={[0.2, 0.32, 0.02]} />
+                <meshStandardMaterial color="#1e2228" roughness={0.5} />
+              </mesh>
+              <mesh position={[0, 0, 0.012]}>
+                <boxGeometry args={[0.14, 0.22, 0.005]} />
+                <meshStandardMaterial color={accent as string} roughness={0.7} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      );
+
+    case "outdoor_toilet_shed":
+      return (
+        <group>
+          {/* Compact concrete wet-bathroom shed in back yard (1.25m x 1.35m) */}
+          {/* Back wall (-Z) */}
+          <mesh position={[0, 1.02, -0.64]} castShadow receiveShadow>
+            <boxGeometry args={[1.25, 2.04, 0.1]} />
+            <meshStandardMaterial color="#deddd7" roughness={0.88} />
+          </mesh>
+          {/* Left wall (-X) */}
+          <mesh position={[-0.58, 1.02, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.1, 2.04, 1.32]} />
+            <meshStandardMaterial color="#c4c3bd" roughness={0.9} />
+          </mesh>
+          {/* Right wall (+X) */}
+          <mesh position={[0.58, 1.02, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.1, 2.04, 1.32]} />
+            <meshStandardMaterial color="#e2e1db" roughness={0.88} />
+          </mesh>
+          {/* Sloped dark corrugated metal roof */}
+          <mesh position={[0, 2.12, 0.02]} rotation={[0.14, 0, 0]} castShadow>
+            <boxGeometry args={[1.48, 0.05, 1.52]} />
+            <meshStandardMaterial color="#3c4249" metalness={0.45} roughness={0.55} />
+          </mesh>
+          {/* Dark polycarbonate/wood-framed door slightly ajar on front (+Z) */}
+          <group position={[-0.48, 0, 0.64]} rotation={[0, -0.45, 0]}>
+            <mesh position={[0.42, 0.96, 0]} castShadow>
+              <boxGeometry args={[0.84, 1.9, 0.04]} />
+              <meshStandardMaterial color="#2a241f" roughness={0.55} />
+            </mesh>
+          </group>
+          {/* Raised tiled plinth + Blue ceramic squat toilet (kloset jongkok) */}
+          <mesh position={[0, 0.12, -0.22]} receiveShadow>
+            <boxGeometry args={[0.96, 0.24, 0.72]} />
+            <meshStandardMaterial color="#d8d6cf" roughness={0.55} />
+          </mesh>
+          <mesh position={[0, 0.25, -0.22]}>
+            <boxGeometry args={[0.42, 0.04, 0.52]} />
+            <meshStandardMaterial color="#4b89b8" roughness={0.25} />
+          </mesh>
+          {/* Wall tap with red valve handle */}
+          <mesh position={[0.48, 0.68, 0.24]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.018, 0.018, 0.12, 8]} />
+            <meshStandardMaterial color="#e5e7eb" roughness={0.4} />
+          </mesh>
+          <mesh position={[0.46, 0.73, 0.24]}>
+            <boxGeometry args={[0.03, 0.06, 0.02]} />
+            <meshStandardMaterial color="#dc2626" roughness={0.4} />
+          </mesh>
+        </group>
+      );
   }
 }

@@ -14,6 +14,20 @@ const DATA_FILE = path.join(DATA_DIR, "properties.json");
 async function ensureDataFile(): Promise<void> {
   try {
     await fs.access(DATA_FILE);
+    const raw = await fs.readFile(DATA_FILE, "utf-8");
+    const parsed = JSON.parse(raw) as Property[];
+    const seedIds = new Set(SEED_PROPERTIES.map((p) => p.id));
+    const hasCurrentSeeds =
+      Array.isArray(parsed) &&
+      parsed.length > 0 &&
+      parsed.some((p) => seedIds.has(p.id));
+    if (!hasCurrentSeeds) {
+      await fs.writeFile(
+        DATA_FILE,
+        JSON.stringify(SEED_PROPERTIES, null, 2),
+        "utf-8"
+      );
+    }
   } catch {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.writeFile(

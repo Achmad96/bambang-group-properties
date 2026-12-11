@@ -16,6 +16,11 @@ import {
 import type { Property, RoomSpec } from "@/types/property";
 import { BuildingScene, type FloorFilter, type ViewMode } from "./BuildingScene";
 import { CameraRig } from "./CameraRig";
+import {
+  createHtmlOverlayStore,
+  HtmlOverlayContext,
+  HtmlOverlayLayer,
+} from "./SceneHtml";
 
 interface Property3DViewerProps {
   property: Property;
@@ -41,6 +46,7 @@ export function Property3DViewer({
   const [lightingMode, setLightingMode] = useState<"day" | "evening">("day");
   const [showStatusOverlay, setShowStatusOverlay] = useState(true);
   const [resetSignal, setResetSignal] = useState(0);
+  const [overlayStore] = useState(() => createHtmlOverlayStore());
 
   const activeWalkRoom = useMemo(() => {
     if (selectedRoom) return selectedRoom;
@@ -109,17 +115,19 @@ export function Property3DViewer({
           color="#d8e6f5"
         />
 
-        <BuildingScene
-          property={property}
-          viewMode={viewMode}
-          visibleFloor={visibleFloor}
-          selectedRoomId={selectedRoom?.id ?? null}
-          activeWalkRoomId={activeWalkRoom?.id ?? null}
-          showStatusOverlay={showStatusOverlay}
-          lightingMode={lightingMode}
-          onSelectRoom={onSelectRoom}
-          onWalkToRoom={onWalkToRoom}
-        />
+        <HtmlOverlayContext.Provider value={overlayStore}>
+          <BuildingScene
+            property={property}
+            viewMode={viewMode}
+            visibleFloor={visibleFloor}
+            selectedRoomId={selectedRoom?.id ?? null}
+            activeWalkRoomId={activeWalkRoom?.id ?? null}
+            showStatusOverlay={showStatusOverlay}
+            lightingMode={lightingMode}
+            onSelectRoom={onSelectRoom}
+            onWalkToRoom={onWalkToRoom}
+          />
+        </HtmlOverlayContext.Provider>
 
         {viewMode === "dollhouse" && (
           <ContactShadows
@@ -141,6 +149,9 @@ export function Property3DViewer({
           onDetectedWalkRoom={(room) => onSelectRoom(room)}
         />
       </Canvas>
+
+      {/* React 19-safe 3D HTML Overlay Layer (no nested createRoot) */}
+      <HtmlOverlayLayer store={overlayStore} />
 
       {/* ===================== TOP-LEFT MODE & FLOOR CONTROLS ===================== */}
       <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2">
