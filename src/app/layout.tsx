@@ -30,8 +30,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakarta.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#f8f6f2] text-[#181a1f] antialiased">
+      <body
+        className="min-h-screen bg-[#f8f6f2] text-[#181a1f] antialiased"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
