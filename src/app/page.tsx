@@ -42,31 +42,31 @@ export default async function HomePage() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#f1c3a5] backdrop-blur-sm">
               <Box className="h-3.5 w-3.5" />
-              Interactive 3D Dollhouse & Interior Walkthroughs
+              Surabaya Kost Portfolio · Sukolilo & Wonokromo
             </div>
             <h1 className="mt-5 font-serif text-4xl leading-[1.08] tracking-tight sm:text-6xl">
-              Walk through your next home—room by room, in live 3D.
+              Walk through our Surabaya boarding houses—room by room, in 3D.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-300">
-              Bambang Group Properties curates bright, move-in ready boarding
-              houses and rented family homes. Peel back each floor, inspect
-              individual room layouts and live availability, and step inside
-              before booking a visit.
+              Explore Kost Harmoni Tipe Mezzanine in Sukolilo and Kost Achmad
+              Raihan (Tipe AC & Non-AC) in Wonokromo. Inspect mezzanine lofts,
+              en-suite layouts, live room availability, and walk inside before
+              booking.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/properties/bambang-residence"
+                href="/properties/kost-harmoni-mezzanine-sukolilo"
                 className="inline-flex items-center gap-2 rounded-full bg-[#b8643b] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#ca7246]"
               >
-                Tour Boarding House 3D
+                Tour Harmoni Mezzanine 3D
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/properties/villa-bambang"
+                href="/properties/kost-achmad-raihan-ac-wonokromo"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
-                Tour Rented House 3D
+                Tour Achmad Raihan (Wonokromo)
               </Link>
             </div>
 

@@ -521,5 +521,151 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
           </mesh>
         </group>
       );
+
+    case "mezzanine_loft":
+      return (
+        <group>
+          {/* Steel vertical corner columns */}
+          {[
+            [-1.12, 1.02, -0.95],
+            [1.12, 1.02, -0.95],
+            [-1.12, 1.02, 0.95],
+            [1.12, 1.02, 0.95],
+          ].map(([cx, cy, cz], i) => (
+            <mesh key={i} position={[cx, cy, cz]} castShadow>
+              <boxGeometry args={[0.08, 2.04, 0.08]} />
+              <meshStandardMaterial color="#2a2f36" metalness={0.45} roughness={0.45} />
+            </mesh>
+          ))}
+          {/* Elevated timber mezzanine deck (at Y = 2.04m) */}
+          <mesh position={[0, 2.06, 0]} castShadow receiveShadow>
+            <boxGeometry args={[2.36, 0.12, 2.02]} />
+            <meshStandardMaterial color="#a47148" roughness={0.62} />
+          </mesh>
+          {/* Safety guardrail along front edge (+Z) */}
+          <mesh position={[-0.3, 2.52, 0.98]} castShadow>
+            <boxGeometry args={[1.68, 0.05, 0.05]} />
+            <meshStandardMaterial color="#2a2f36" metalness={0.45} roughness={0.45} />
+          </mesh>
+          <mesh position={[-0.3, 2.32, 0.98]}>
+            <boxGeometry args={[1.68, 0.03, 0.03]} />
+            <meshStandardMaterial color="#2a2f36" metalness={0.45} roughness={0.45} />
+          </mesh>
+          {[-1.12, -0.58, -0.02, 0.52].map((px, idx) => (
+            <mesh key={idx} position={[px, 2.31, 0.98]}>
+              <boxGeometry args={[0.04, 0.44, 0.04]} />
+              <meshStandardMaterial color="#2a2f36" metalness={0.45} />
+            </mesh>
+          ))}
+          {/* Compact loft staircase/ladder on right front (+X, +Z) */}
+          <group position={[0.84, 0, 1.06]}>
+            {[-0.22, 0.22].map((lx, idx) => (
+              <mesh key={idx} position={[lx, 1.05, 0.14]} rotation={[-0.22, 0, 0]} castShadow>
+                <boxGeometry args={[0.05, 2.15, 0.07]} />
+                <meshStandardMaterial color="#2a2f36" metalness={0.45} />
+              </mesh>
+            ))}
+            {[0.3, 0.62, 0.94, 1.26, 1.58, 1.9].map((ry, idx) => (
+              <mesh key={idx} position={[0, ry, 0.34 - idx * 0.068]} castShadow>
+                <boxGeometry args={[0.44, 0.04, 0.16]} />
+                <meshStandardMaterial color="#b27d52" roughness={0.6} />
+              </mesh>
+            ))}
+          </group>
+          {/* Loft Mattress & Bedding on top of mezzanine */}
+          <mesh position={[-0.22, 2.22, -0.04]} castShadow receiveShadow>
+            <boxGeometry args={[1.55, 0.2, 1.85]} />
+            <meshStandardMaterial color="#f7f4ef" roughness={0.85} />
+          </mesh>
+          <mesh position={[-0.22, 2.25, 0.22]} castShadow>
+            <boxGeometry args={[1.58, 0.19, 1.22]} />
+            <meshStandardMaterial color={customColor ?? "#b8643b"} roughness={0.9} />
+          </mesh>
+          <mesh position={[-0.55, 2.36, -0.68]} castShadow>
+            <boxGeometry args={[0.52, 0.11, 0.32]} />
+            <meshStandardMaterial color="#ffffff" roughness={0.9} />
+          </mesh>
+          <mesh position={[0.12, 2.36, -0.68]} castShadow>
+            <boxGeometry args={[0.52, 0.11, 0.32]} />
+            <meshStandardMaterial color="#ffffff" roughness={0.9} />
+          </mesh>
+        </group>
+      );
+
+    case "wall_fan":
+      return (
+        <group position={[0, 2.15, 0]}>
+          <mesh position={[0, 0, -0.06]}>
+            <boxGeometry args={[0.16, 0.22, 0.08]} />
+            <meshStandardMaterial color="#e5e7eb" roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 0.04, 0.08]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.24, 0.24, 0.06, 18]} />
+            <meshStandardMaterial color="#cbd5e1" wireframe={false} roughness={0.35} metalness={0.3} />
+          </mesh>
+          <mesh position={[0, 0.04, 0.115]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.07, 0.07, 0.02, 12]} />
+            <meshStandardMaterial color="#3b82f6" />
+          </mesh>
+        </group>
+      );
+
+    case "drying_rack":
+      return (
+        <group>
+          {[-0.65, 0.65].map((rx, i) => (
+            <group key={i} position={[rx, 0, 0]}>
+              <mesh position={[0, 0.65, -0.25]} rotation={[0.25, 0, 0]}>
+                <cylinderGeometry args={[0.015, 0.015, 1.35, 8]} />
+                <meshStandardMaterial color="#94a3b8" metalness={0.6} roughness={0.3} />
+              </mesh>
+              <mesh position={[0, 0.65, 0.25]} rotation={[-0.25, 0, 0]}>
+                <cylinderGeometry args={[0.015, 0.015, 1.35, 8]} />
+                <meshStandardMaterial color="#94a3b8" metalness={0.6} roughness={0.3} />
+              </mesh>
+            </group>
+          ))}
+          {[1.18, 0.92].map((ry, idx) => (
+            <mesh key={idx} position={[0, ry, 0]} rotation={[0, 0, Math.PI / 2]}>
+              <cylinderGeometry args={[0.014, 0.014, 1.38, 8]} />
+              <meshStandardMaterial color="#cbd5e1" metalness={0.65} roughness={0.25} />
+            </mesh>
+          ))}
+        </group>
+      );
+
+    case "motorbike":
+      return (
+        <group>
+          {/* Wheels */}
+          <mesh position={[0, 0.26, 0.56]} rotation={[0, 0, Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.25, 0.25, 0.11, 16]} />
+            <meshStandardMaterial color="#1f2328" roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 0.26, -0.56]} rotation={[0, 0, Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.25, 0.25, 0.11, 16]} />
+            <meshStandardMaterial color="#1f2328" roughness={0.85} />
+          </mesh>
+          {/* Scooter body */}
+          <mesh position={[0, 0.56, -0.08]} castShadow>
+            <boxGeometry args={[0.42, 0.34, 1.12]} />
+            <meshStandardMaterial color={customColor ?? "#2b3038"} roughness={0.35} metalness={0.3} />
+          </mesh>
+          {/* Seat */}
+          <mesh position={[0, 0.77, -0.22]} castShadow>
+            <boxGeometry args={[0.34, 0.12, 0.72]} />
+            <meshStandardMaterial color="#27272a" roughness={0.85} />
+          </mesh>
+          {/* Front fairing & handlebar */}
+          <mesh position={[0, 0.82, 0.44]} rotation={[-0.25, 0, 0]} castShadow>
+            <boxGeometry args={[0.38, 0.54, 0.24]} />
+            <meshStandardMaterial color={customColor ?? "#2b3038"} roughness={0.35} metalness={0.3} />
+          </mesh>
+          <mesh position={[0, 1.06, 0.36]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.02, 0.02, 0.62, 8]} />
+            <meshStandardMaterial color="#94a3b8" metalness={0.6} />
+          </mesh>
+        </group>
+      );
   }
 }

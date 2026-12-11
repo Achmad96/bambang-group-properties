@@ -8,18 +8,21 @@ import {
   Box,
   Check,
   DoorOpen,
+  ExternalLink,
   Footprints,
   MapPin,
   Maximize2,
   MessageCircle,
   ShieldAlert,
   Sparkles,
+  Users,
 } from "lucide-react";
 import type { Property, RoomSpec } from "@/types/property";
 import type { FloorFilter, ViewMode } from "@/components/three/BuildingScene";
 import {
   buildWhatsAppUrl,
   formatIDR,
+  getGenderMeta,
   getPropertyAvailabilitySummary,
   getStatusMeta,
 } from "@/lib/format";
@@ -70,6 +73,7 @@ export function PropertyExplorerClient({
   const [directoryFloor, setDirectoryFloor] = useState<"all" | number>("all");
 
   const availability = getPropertyAvailabilitySummary(property);
+  const genderMeta = getGenderMeta(property.genderTag);
 
   const handleSelectRoom = (room: RoomSpec) => {
     setSelectedRoom(room);
@@ -122,6 +126,14 @@ export function PropertyExplorerClient({
             <h1 className="font-serif text-3xl text-[#181a1f] sm:text-4xl">
               {property.name}
             </h1>
+            {property.genderTag && (
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-3 py-0.5 text-xs font-semibold ${genderMeta.badgeClass}`}
+              >
+                <Users className="h-3 w-3" />
+                {genderMeta.label}
+              </span>
+            )}
             <span
               className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${
                 availability.isAvailable
@@ -142,7 +154,18 @@ export function PropertyExplorerClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {property.mamikosUrl && (
+            <a
+              href={property.mamikosUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#dfd8cd] bg-white px-4 py-2 text-xs font-semibold text-stone-700 shadow-xs transition hover:border-emerald-600 hover:text-emerald-800"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              View on Mamikos
+            </a>
+          )}
           <button
             type="button"
             onClick={() => {

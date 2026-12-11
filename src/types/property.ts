@@ -2,6 +2,8 @@ export type RoomStatus = "available" | "occupied" | "maintenance";
 
 export type PropertyType = "boarding_house" | "rented_house";
 
+export type KostGender = "campur" | "putri" | "putra";
+
 export type RoomCategory =
   | "bedroom"
   | "living"
@@ -52,7 +54,11 @@ export type FurnitureKind =
   | "rug"
   | "patio_set"
   | "shoe_rack"
-  | "washing_machine";
+  | "washing_machine"
+  | "mezzanine_loft"
+  | "wall_fan"
+  | "drying_rack"
+  | "motorbike";
 
 export interface FurnitureItem {
   kind: FurnitureKind;
@@ -146,6 +152,8 @@ export interface Property {
   district: string;
   mapEmbedQuery: string;
   whatsappNumber: string;
+  mamikosUrl?: string;
+  genderTag?: KostGender;
   currency: "IDR";
   wholePropertyRent?: number;
   wholePropertyDeposit?: number;

@@ -1,4 +1,28 @@
-import type { Property, RoomSpec, RoomStatus } from "@/types/property";
+import type { KostGender, Property, RoomSpec, RoomStatus } from "@/types/property";
+
+export function getGenderMeta(gender?: KostGender): {
+  label: string;
+  badgeClass: string;
+} {
+  switch (gender) {
+    case "putri":
+      return {
+        label: "Kost Putri Eksklusif",
+        badgeClass: "bg-pink-50 text-pink-800 border-pink-200",
+      };
+    case "putra":
+      return {
+        label: "Kost Putra",
+        badgeClass: "bg-sky-50 text-sky-800 border-sky-200",
+      };
+    case "campur":
+    default:
+      return {
+        label: "Kost Campur Eksklusif",
+        badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+      };
+  }
+}
 
 export function formatIDR(amount: number): string {
   if (!amount || amount <= 0) return "Included";

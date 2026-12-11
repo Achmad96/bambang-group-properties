@@ -18,12 +18,12 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
               Bambang Group
             </span>
             <span className="block text-[11px] font-medium tracking-wide text-stone-500 uppercase">
-              Properties · 3D Tours
+              Surabaya Kost · 3D Tours
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
           <Link
             href="/"
             className={`transition ${
@@ -35,24 +35,34 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
             All Properties
           </Link>
           <Link
-            href="/properties/bambang-residence"
+            href="/properties/kost-harmoni-mezzanine-sukolilo"
             className={`transition ${
-              activePath === "/properties/bambang-residence"
+              activePath === "/properties/kost-harmoni-mezzanine-sukolilo"
                 ? "text-[#181a1f]"
                 : "text-stone-500 hover:text-[#181a1f]"
             }`}
           >
-            Boarding House 3D
+            Harmoni Mezzanine
           </Link>
           <Link
-            href="/properties/villa-bambang"
+            href="/properties/kost-achmad-raihan-ac-wonokromo"
             className={`transition ${
-              activePath === "/properties/villa-bambang"
+              activePath === "/properties/kost-achmad-raihan-ac-wonokromo"
                 ? "text-[#181a1f]"
                 : "text-stone-500 hover:text-[#181a1f]"
             }`}
           >
-            Rented House 3D
+            Achmad Raihan AC
+          </Link>
+          <Link
+            href="/properties/kost-achmad-raihan-non-ac-wonokromo"
+            className={`transition ${
+              activePath === "/properties/kost-achmad-raihan-non-ac-wonokromo"
+                ? "text-[#181a1f]"
+                : "text-stone-500 hover:text-[#181a1f]"
+            }`}
+          >
+            Achmad Raihan Non-AC
           </Link>
         </nav>
 
