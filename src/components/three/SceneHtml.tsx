@@ -1,15 +1,6 @@
 "use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -81,7 +72,7 @@ export function createHtmlOverlayStore(): HtmlOverlayStore {
       } else {
         positionSyncers.delete(id);
       }
-    },
+    }
   };
 }
 
@@ -91,28 +82,22 @@ const OUTER_STYLE: React.CSSProperties = {
   position: "absolute",
   top: 0,
   left: 0,
-  transformOrigin: "0 0",
+  transformOrigin: "0 0"
 };
 
 const INNER_STYLE_CENTER: React.CSSProperties = {
   position: "absolute",
   transform: "translate3d(-50%, -50%, 0)",
-  pointerEvents: "auto",
+  pointerEvents: "auto"
 };
 
 const INNER_STYLE_DEFAULT: React.CSSProperties = {
   position: "absolute",
   transform: "none",
-  pointerEvents: "auto",
+  pointerEvents: "auto"
 };
 
-function HtmlOverlayItem({
-  entry,
-  store,
-}: {
-  entry: HtmlOverlayEntry;
-  store: HtmlOverlayStore;
-}) {
+function HtmlOverlayItem({ entry, store }: { entry: HtmlOverlayEntry; store: HtmlOverlayStore }) {
   const setRef = useCallback(
     (node: HTMLDivElement | null) => {
       store.setElement(entry.id, node);
@@ -122,9 +107,7 @@ function HtmlOverlayItem({
 
   return (
     <div ref={setRef} style={OUTER_STYLE}>
-      <div style={entry.center ? INNER_STYLE_CENTER : INNER_STYLE_DEFAULT}>
-        {entry.children}
-      </div>
+      <div style={entry.center ? INNER_STYLE_CENTER : INNER_STYLE_DEFAULT}>{entry.children}</div>
     </div>
   );
 }
@@ -136,14 +119,10 @@ function HtmlOverlayItem({
  * race conditions during floor/view switches and StrictMode double-mounts.
  */
 export function HtmlOverlayLayer({ store }: { store: HtmlOverlayStore }) {
-  const entries = useSyncExternalStore(
-    store.subscribe,
-    store.getSnapshot,
-    store.getSnapshot
-  );
+  const entries = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 z-5 overflow-hidden">
       {entries.map((entry) => (
         <HtmlOverlayItem key={entry.id} entry={entry} store={store} />
       ))}
@@ -155,11 +134,7 @@ const v1 = new THREE.Vector3();
 const v2 = new THREE.Vector3();
 const v3 = new THREE.Vector3();
 
-function calculateScreenPosition(
-  object: THREE.Object3D,
-  camera: THREE.Camera,
-  size: { width: number; height: number }
-): [number, number] {
+function calculateScreenPosition(object: THREE.Object3D, camera: THREE.Camera, size: { width: number; height: number }): [number, number] {
   v1.setFromMatrixPosition(object.matrixWorld);
   v1.project(camera);
   const widthHalf = size.width / 2;
@@ -175,10 +150,7 @@ function isBehindCamera(object: THREE.Object3D, camera: THREE.Camera): boolean {
   return deltaCamObj.angleTo(camDir) > Math.PI / 2;
 }
 
-function computeObjectScale(
-  object: THREE.Object3D,
-  camera: THREE.Camera
-): number {
+function computeObjectScale(object: THREE.Object3D, camera: THREE.Camera): number {
   if (camera instanceof THREE.OrthographicCamera) {
     return camera.zoom;
   }
@@ -193,15 +165,8 @@ function computeObjectScale(
   return 1;
 }
 
-function computeZIndex(
-  object: THREE.Object3D,
-  camera: THREE.Camera,
-  zIndexRange: [number, number]
-): number | undefined {
-  if (
-    camera instanceof THREE.PerspectiveCamera ||
-    camera instanceof THREE.OrthographicCamera
-  ) {
+function computeZIndex(object: THREE.Object3D, camera: THREE.Camera, zIndexRange: [number, number]): number | undefined {
+  if (camera instanceof THREE.PerspectiveCamera || camera instanceof THREE.OrthographicCamera) {
     const objectPos = v1.setFromMatrixPosition(object.matrixWorld);
     const cameraPos = v2.setFromMatrixPosition(camera.matrixWorld);
     const dist = objectPos.distanceTo(cameraPos);
@@ -225,14 +190,7 @@ export interface SceneHtmlProps {
 
 let nextOverlayId = 0;
 
-export function SceneHtml({
-  position = [0, 0, 0],
-  center = false,
-  distanceFactor,
-  zIndexRange = [20, 0],
-  eps = 0.001,
-  children,
-}: SceneHtmlProps) {
+export function SceneHtml({ position = [0, 0, 0], center = false, distanceFactor, zIndexRange = [20, 0], eps = 0.001, children }: SceneHtmlProps) {
   const store = useContext(HtmlOverlayContext);
   const [id] = useState(() => `scene-html-${++nextOverlayId}`);
   const groupRef = useRef<THREE.Group>(null);
@@ -251,7 +209,7 @@ export function SceneHtml({
     scale: 1,
     zIndex: undefined,
     visible: false,
-    initialized: false,
+    initialized: false
   });
 
   const latestRef = useRef({
@@ -259,7 +217,7 @@ export function SceneHtml({
     size,
     distanceFactor,
     zIndexRange,
-    eps,
+    eps
   });
   latestRef.current = { camera, size, distanceFactor, zIndexRange, eps };
 
@@ -269,32 +227,18 @@ export function SceneHtml({
       const el = store.getElement(id);
       if (!el) return;
 
-      const {
-        camera: cam,
-        size: sz,
-        distanceFactor: df,
-        zIndexRange: zRange,
-        eps: threshold,
-      } = latestRef.current;
+      const { camera: cam, size: sz, distanceFactor: df, zIndexRange: zRange, eps: threshold } = latestRef.current;
 
       cam.updateMatrixWorld();
       groupRef.current.updateWorldMatrix(true, false);
 
       const [x, y] = calculateScreenPosition(groupRef.current, cam, sz);
-      const scale =
-        df === undefined ? 1 : computeObjectScale(groupRef.current, cam) * df;
+      const scale = df === undefined ? 1 : computeObjectScale(groupRef.current, cam) * df;
       const visible = !isBehindCamera(groupRef.current, cam);
       const zIndex = computeZIndex(groupRef.current, cam, zRange);
 
       const prev = lastStateRef.current;
-      const changed =
-        force ||
-        !prev.initialized ||
-        Math.abs(prev.x - x) > threshold ||
-        Math.abs(prev.y - y) > threshold ||
-        Math.abs(prev.scale - scale) > threshold ||
-        prev.visible !== visible ||
-        prev.zIndex !== zIndex;
+      const changed = force || !prev.initialized || Math.abs(prev.x - x) > threshold || Math.abs(prev.y - y) > threshold || Math.abs(prev.scale - scale) > threshold || prev.visible !== visible || prev.zIndex !== zIndex;
 
       if (!changed) return;
 
