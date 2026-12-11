@@ -22,6 +22,7 @@ export type FloorMaterial =
   | "tile_cream"
   | "tile_slate"
   | "tile_white"
+  | "tile_maroon"
   | "terrazzo"
   | "deck_wood"
   | "concrete_warm"
@@ -29,7 +30,17 @@ export type FloorMaterial =
 
 export interface WallOpening {
   side: WallSide;
-  type: "door" | "window" | "archway" | "sliding_glass" | "roster" | "stair_gap";
+  type:
+    | "door"
+    | "door_transom"
+    | "window"
+    | "nako_grille"
+    | "nako_louver"
+    | "green_screen_window"
+    | "archway"
+    | "sliding_glass"
+    | "roster"
+    | "stair_gap";
   /** Offset along the wall from its center in meters */
   offset: number;
   width: number;
@@ -38,6 +49,8 @@ export interface WallOpening {
   frameColor?: string;
   doorColor?: string;
   rosterColor?: string;
+  hasMeshTransom?: boolean;
+  curtainColor?: string;
 }
 
 export type FurnitureKind =
@@ -78,7 +91,23 @@ export type FurnitureKind =
   | "mezzanine_loft"
   | "wall_fan"
   | "drying_rack"
-  | "motorbike";
+  | "motorbike"
+  | "bed_single_floral"
+  | "table_teal_orange"
+  | "builtin_wood_closet"
+  | "ceiling_fan_white"
+  | "dining_set_floral"
+  | "understair_kitchenette"
+  | "kost_kitchen_lpg"
+  | "wood_wardrobe_mirror"
+  | "kwh_meters"
+  | "doormat_striped"
+  | "bed_non_ac_floral"
+  | "wardrobe_non_ac_mirror"
+  | "desk_batik_swivel"
+  | "dining_non_ac_floral"
+  | "kitchen_non_ac_tiled"
+  | "kwh_meters_non_ac";
 
 export interface FurnitureItem {
   kind: FurnitureKind;
@@ -117,7 +146,7 @@ export interface RoomSpec {
   openings: WallOpening[];
   openSides?: WallSide[];
   railingSides?: WallSide[];
-  railingStyle?: "glass" | "white_bars";
+  railingStyle?: "glass" | "white_bars" | "horizontal_bars";
   /** Skip floor slab & badge (used for upper double-height atrium/void wrappers) */
   isVoid?: boolean;
   /** Skip ceiling slab (used for lower double-height rooms & open courtyards) */
@@ -142,7 +171,7 @@ export interface StaircaseSpec {
   width: number;
   depth: number;
   direction: WallSide;
-  style?: "wood" | "white_steel";
+  style?: "wood" | "white_steel" | "kost_concrete_iron" | "l_wrought_iron";
   railingSide?: "left" | "right" | "both" | "none";
 }
 
@@ -151,7 +180,12 @@ export interface BuildingSpec {
   lotDepth: number;
   floorHeight: number;
   floorCount: number;
-  roofStyle: "tropical_gable" | "modern_flat" | "parapet_mono_red";
+  roofStyle:
+    | "tropical_gable"
+    | "modern_flat"
+    | "parapet_mono_red"
+    | "stepped_modern_flat"
+    | "non_ac_stepped_flat";
   roofBounds: {
     x: number;
     z: number;
@@ -167,6 +201,8 @@ export interface BuildingSpec {
     trees?: { x: number; z: number; scale?: number }[];
     paths?: { x: number; z: number; width: number; depth: number }[];
     mezzanineCompound?: boolean;
+    kostAcCompound?: boolean;
+    kostNonAcCompound?: boolean;
   };
   rooms: RoomSpec[];
 }

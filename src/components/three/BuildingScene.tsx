@@ -32,9 +32,10 @@ interface BuildingSceneProps {
 
 const FLOOR_COLORS: Record<FloorMaterial, { color: string; roughness: number }> = {
   oak: { color: "#c49a6c", roughness: 0.65 },
-  tile_cream: { color: "#ebe4d6", roughness: 0.4 },
+  tile_cream: { color: "#e0d7c4", roughness: 0.38 },
   tile_slate: { color: "#767e88", roughness: 0.5 },
   tile_white: { color: "#ecebe7", roughness: 0.35 },
+  tile_maroon: { color: "#7b342b", roughness: 0.34 },
   terrazzo: { color: "#e4ddd1", roughness: 0.45 },
   deck_wood: { color: "#9c6b43", roughness: 0.72 },
   concrete_warm: { color: "#cfc8bc", roughness: 0.85 },
@@ -88,13 +89,28 @@ export function BuildingScene({
           />
         </mesh>
 
-        {/* Property Lot Lawn or Mezzanine Paved Compound */}
+        {/* Property Lot Lawn or Custom Photo-Accurate Compound */}
         {building.exteriorElements.mezzanineCompound ? (
           <MezzanineCompoundExterior
             lotWidth={building.lotWidth}
             lotDepth={building.lotDepth}
             lightingMode={lightingMode}
             showCanopy={viewMode === "walkthrough" || visibleFloor === "all" || visibleFloor === 1}
+          />
+        ) : building.exteriorElements.kostAcCompound ? (
+          <KostAcCompoundExterior
+            lotWidth={building.lotWidth}
+            lotDepth={building.lotDepth}
+            lightingMode={lightingMode}
+            showUpperFacade={viewMode === "walkthrough" || visibleFloor === "all" || visibleFloor === 1}
+          />
+        ) : building.exteriorElements.kostNonAcCompound ? (
+          <KostNonAcCompoundExterior
+            lotWidth={building.lotWidth}
+            lotDepth={building.lotDepth}
+            floorHeight={building.floorHeight}
+            lightingMode={lightingMode}
+            showUpperFacade={viewMode === "walkthrough" || visibleFloor === "all" || visibleFloor === 1}
           />
         ) : (
           <>
@@ -521,7 +537,9 @@ function StaircaseMesh({
 }) {
   if (!visible) return null;
   const isWhiteSteel = stair.style === "white_steel";
-  const steps = isWhiteSteel ? 11 : 12;
+  const isKostConcrete = stair.style === "kost_concrete_iron";
+  const isLWroughtIron = stair.style === "l_wrought_iron";
+  const steps = isWhiteSteel ? 11 : isKostConcrete ? 13 : 12;
   const stepRise = floorHeight / steps;
   const stepRun = stair.depth / steps;
   const baseY = stair.fromFloor * floorHeight;
@@ -533,7 +551,7 @@ function StaircaseMesh({
 
   const slopeAngle = Math.atan2(floorHeight, stair.depth);
   const hyp = Math.hypot(floorHeight, stair.depth);
-  const railSide = stair.railingSide ?? (isWhiteSteel ? "right" : "none");
+  const railSide = stair.railingSide ?? (isWhiteSteel || isKostConcrete ? "right" : "none");
   const railOffsets: number[] =
     railSide === "both"
       ? [-stair.width / 2 - 0.02, stair.width / 2 + 0.02]
@@ -542,6 +560,285 @@ function StaircaseMesh({
         : railSide === "right"
           ? [stair.width / 2 + 0.02]
           : [];
+
+  if (isLWroughtIron) {
+    // Authentic L-shaped concrete & wrought-iron staircase directly from 02-foto.jpg & 01-foto.jpg:
+    // Lower flight climbs North (-Z) along West wall -> mid-landing with tall black iron security grille
+    // -> turns 90 deg East (+X) climbing diagonally across the North wall above the tiled shared kitchen.
+    const lowerSteps = 4;
+    const upperSteps = 10;
+    const landingY = floorHeight * 0.31;
+    const lowerRise = landingY / lowerSteps;
+    const upperRise = (floorHeight - landingY) / upperSteps;
+    const lowerRun = 0.28;
+    const upperRun = 0.28;
+    const flightW = stair.width;
+    const upperLen = upperSteps * upperRun;
+    const upperSlope = Math.atan2(floorHeight - landingY, upperLen);
+    const upperHyp = Math.hypot(floorHeight - landingY, upperLen);
+    const lowerLen = lowerSteps * lowerRun;
+    const lowerSlope = Math.atan2(landingY, lowerLen);
+    const lowerHyp = Math.hypot(landingY, lowerLen);
+
+    return (
+      <group position={[stair.x, baseY, stair.z]}>
+        {/* Lower flight climbing North (-Z) from Z = +1.68 to Z = +0.56 */}
+        {Array.from({ length: lowerSteps }).map((_, i) => {
+          const y = (i + 0.5) * lowerRise;
+          const z = 0.52 + lowerLen - (i + 0.5) * lowerRun;
+          return (
+            <mesh key={`ls-${i}`} position={[0, y, z]} castShadow receiveShadow>
+              <boxGeometry args={[flightW, (i + 1) * lowerRise, lowerRun + 0.02]} />
+              <meshStandardMaterial color="#dfd8c8" roughness={0.5} />
+            </mesh>
+          );
+        })}
+
+        {/* Lower flight black iron handrail on East edge (+X) */}
+        <mesh
+          position={[flightW / 2 - 0.03, landingY / 2 + 0.78, 0.52 + lowerLen / 2]}
+          rotation={[lowerSlope, 0, 0]}
+          castShadow
+        >
+          <boxGeometry args={[0.045, 0.045, lowerHyp + 0.1]} />
+          <meshStandardMaterial color="#22252a" metalness={0.48} roughness={0.45} />
+        </mesh>
+        {Array.from({ length: 5 }).map((_, i) => {
+          const t = i / 4;
+          return (
+            <mesh
+              key={`lb-${i}`}
+              position={[
+                flightW / 2 - 0.03,
+                t * landingY + 0.4,
+                0.52 + lowerLen - t * lowerLen,
+              ]}
+              castShadow
+            >
+              <boxGeometry args={[0.022, 0.82, 0.022]} />
+              <meshStandardMaterial color="#22252a" metalness={0.48} roughness={0.45} />
+            </mesh>
+          );
+        })}
+
+        {/* Corner Mid-Landing Slab at (0, landingY, 0) */}
+        <mesh position={[0, landingY / 2, 0]} castShadow receiveShadow>
+          <boxGeometry args={[flightW + 0.06, landingY, 1.06]} />
+          <meshStandardMaterial color="#e3ddd0" roughness={0.52} />
+        </mesh>
+
+        {/* Tall Black Wrought-Iron Security Grille Gate at Mid-Landing (upper-left of 02-foto.jpg) */}
+        <group position={[0, landingY + 1.02, -0.44]}>
+          <mesh position={[0, 0.96, 0]}>
+            <boxGeometry args={[flightW - 0.04, 0.04, 0.04]} />
+            <meshStandardMaterial color="#1f2228" metalness={0.52} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, -0.96, 0]}>
+            <boxGeometry args={[flightW - 0.04, 0.04, 0.04]} />
+            <meshStandardMaterial color="#1f2228" metalness={0.52} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 0, 0]}>
+            <boxGeometry args={[flightW - 0.04, 0.03, 0.03]} />
+            <meshStandardMaterial color="#1f2228" metalness={0.52} roughness={0.4} />
+          </mesh>
+          {[-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36].map((gx, gi) => (
+            <mesh key={gi} position={[gx, 0, 0]} castShadow>
+              <boxGeometry args={[0.02, 1.92, 0.02]} />
+              <meshStandardMaterial color="#1f2228" metalness={0.52} roughness={0.4} />
+            </mesh>
+          ))}
+        </group>
+
+        {/* White Structural Concrete Corner Pillar & Upper Arch Beam (02-foto.jpg) */}
+        <mesh position={[flightW / 2 + 0.1, floorHeight / 2, 0.48]} castShadow receiveShadow>
+          <boxGeometry args={[0.2, floorHeight, 0.2]} />
+          <meshStandardMaterial color="#f2f3f0" roughness={0.84} />
+        </mesh>
+        <mesh
+          position={[flightW / 2 + upperLen / 2 + 0.1, floorHeight - 0.11, 0.48]}
+          castShadow
+        >
+          <boxGeometry args={[upperLen + 0.2, 0.22, 0.2]} />
+          <meshStandardMaterial color="#f2f3f0" roughness={0.84} />
+        </mesh>
+
+        {/* Small White Dome CCTV Camera on Upper Stair Beam (visible in 02-foto.jpg) */}
+        <group position={[flightW / 2 + upperLen * 0.65, floorHeight - 0.24, 0.48]}>
+          <mesh>
+            <cylinderGeometry args={[0.045, 0.05, 0.04, 12]} />
+            <meshStandardMaterial color="#f5f5f3" roughness={0.4} />
+          </mesh>
+          <mesh position={[0, -0.025, 0.01]}>
+            <sphereGeometry args={[0.032, 10, 10]} />
+            <meshStandardMaterial color="#181b20" roughness={0.2} metalness={0.5} />
+          </mesh>
+        </group>
+
+        {/* Upper Flight climbing East (+X) along North wall above the tiled shared kitchen */}
+        {Array.from({ length: upperSteps }).map((_, i) => {
+          const x = flightW / 2 + (i + 0.5) * upperRun;
+          const y = landingY + (i + 0.5) * upperRise;
+          return (
+            <group key={`us-${i}`} position={[x, y, 0]}>
+              <mesh castShadow receiveShadow>
+                <boxGeometry args={[upperRun + 0.03, upperRise + 0.04, flightW]} />
+                <meshStandardMaterial color="#e5ded0" roughness={0.48} />
+              </mesh>
+              {/* White plastered stepped concrete side stringer facing South (+Z) */}
+              <mesh position={[0, 0, flightW / 2 + 0.018]}>
+                <boxGeometry args={[upperRun + 0.04, upperRise + 0.05, 0.035]} />
+                <meshStandardMaterial color="#f2f3ef" roughness={0.82} />
+              </mesh>
+            </group>
+          );
+        })}
+
+        {/* Sloped White Plastered Concrete Stair Waist Underside (visible in 01 & 02) */}
+        <mesh
+          position={[
+            flightW / 2 + upperLen / 2,
+            (landingY + floorHeight) / 2 - 0.14,
+            0,
+          ]}
+          rotation={[0, 0, upperSlope]}
+          castShadow
+          receiveShadow
+        >
+          <boxGeometry args={[upperHyp, 0.16, flightW + 0.04]} />
+          <meshStandardMaterial color="#efefe9" roughness={0.85} />
+        </mesh>
+
+        {/* Dark Wrought-Iron Handrail & Decorative Balusters along South Edge of Upper Flight */}
+        <group position={[0, 0, flightW / 2 + 0.02]}>
+          <mesh
+            position={[
+              flightW / 2 + upperLen / 2,
+              (landingY + floorHeight) / 2 + 0.86,
+              0,
+            ]}
+            rotation={[0, 0, upperSlope]}
+            castShadow
+          >
+            <boxGeometry args={[upperHyp + 0.08, 0.045, 0.045]} />
+            <meshStandardMaterial color="#252220" metalness={0.48} roughness={0.44} />
+          </mesh>
+          {Array.from({ length: 11 }).map((_, bIdx) => {
+            const t = bIdx / 10;
+            const bx = flightW / 2 + t * upperLen;
+            const by = landingY + t * (floorHeight - landingY);
+            return (
+              <mesh key={`ub-${bIdx}`} position={[bx, by + 0.44, 0]} castShadow>
+                <boxGeometry args={[0.022, 0.86, 0.022]} />
+                <meshStandardMaterial color="#282422" metalness={0.48} roughness={0.44} />
+              </mesh>
+            );
+          })}
+        </group>
+      </group>
+    );
+  }
+
+  if (isKostConcrete) {
+    // Concrete tiled staircase with white stringer/beam, ornate dark-iron railing, upper iron security grille & CCTV (02-foto-bangunan.jpg)
+    return (
+      <group position={[stair.x, baseY, stair.z]} rotation={[0, dirRotY, 0]}>
+        {Array.from({ length: steps }).map((_, i) => {
+          const y = (i + 0.5) * stepRise;
+          const z = stair.depth / 2 - (i + 0.5) * stepRun;
+          return (
+            <group key={i} position={[0, y, z]}>
+              {/* Cream-tiled concrete step riser & tread */}
+              <mesh castShadow receiveShadow>
+                <boxGeometry args={[stair.width, stepRise + 0.04, stepRun + 0.03]} />
+                <meshStandardMaterial color="#e5ded0" roughness={0.48} />
+              </mesh>
+              {/* White stepped concrete side edge */}
+              <mesh position={[stair.width / 2 + 0.015, 0, 0]}>
+                <boxGeometry args={[0.03, stepRise + 0.05, stepRun + 0.04]} />
+                <meshStandardMaterial color="#f1f1ed" roughness={0.8} />
+              </mesh>
+            </group>
+          );
+        })}
+
+        {/* Sloped white plastered concrete stair waist soffit */}
+        <mesh
+          position={[0, floorHeight / 2 - 0.14, 0]}
+          rotation={[slopeAngle, 0, 0]}
+          castShadow
+          receiveShadow
+        >
+          <boxGeometry args={[stair.width + 0.05, 0.16, hyp]} />
+          <meshStandardMaterial color="#eeefeb" roughness={0.85} />
+        </mesh>
+
+        {/* White concrete structural corner pillar & top beam (02-foto-bangunan.jpg) */}
+        <mesh position={[stair.width / 2 + 0.09, floorHeight / 2, stair.depth / 2 - 0.15]} castShadow>
+          <boxGeometry args={[0.16, floorHeight, 0.16]} />
+          <meshStandardMaterial color="#f2f3ef" roughness={0.85} />
+        </mesh>
+        <mesh position={[0, floorHeight - 0.1, stair.depth / 2 - 0.15]} castShadow>
+          <boxGeometry args={[stair.width + 0.34, 0.18, 0.16]} />
+          <meshStandardMaterial color="#f2f3ef" roughness={0.85} />
+        </mesh>
+
+        {/* Small white CCTV security camera mounted on the upper stair beam (02) */}
+        <group position={[0.12, floorHeight - 0.22, stair.depth / 2 - 0.15]}>
+          <mesh>
+            <cylinderGeometry args={[0.045, 0.05, 0.04, 12]} />
+            <meshStandardMaterial color="#f4f5f6" roughness={0.4} />
+          </mesh>
+          <mesh position={[0, -0.025, 0.01]}>
+            <sphereGeometry args={[0.032, 10, 10]} />
+            <meshStandardMaterial color="#1a1d22" roughness={0.2} metalness={0.5} />
+          </mesh>
+        </group>
+
+        {/* Dark-iron ornate staircase handrail & balusters */}
+        {railOffsets.map((rx, rIdx) => (
+          <group key={`krail-${rIdx}`}>
+            <mesh
+              position={[rx, floorHeight / 2 + 0.88, 0]}
+              rotation={[slopeAngle, 0, 0]}
+              castShadow
+            >
+              <boxGeometry args={[0.045, 0.045, hyp + 0.08]} />
+              <meshStandardMaterial color="#2a2422" roughness={0.48} metalness={0.45} />
+            </mesh>
+            {Array.from({ length: 11 }).map((__, bIdx) => {
+              const t = bIdx / 10;
+              const bz = stair.depth / 2 - t * stair.depth;
+              const by = t * floorHeight;
+              return (
+                <mesh key={bIdx} position={[rx, by + 0.45, bz]} castShadow>
+                  <boxGeometry args={[0.022, 0.88, 0.022]} />
+                  <meshStandardMaterial color="#2c2624" roughness={0.48} metalness={0.45} />
+                </mesh>
+              );
+            })}
+          </group>
+        ))}
+
+        {/* Upper landing black iron vertical-bar security grille (left side of 02-foto-bangunan.jpg) */}
+        <group position={[-stair.width / 2 - 0.04, floorHeight - 0.65, -stair.depth / 2 + 0.42]}>
+          <mesh position={[0, 0.52, 0]}>
+            <boxGeometry args={[0.03, 0.035, 0.78]} />
+            <meshStandardMaterial color="#22252a" metalness={0.5} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, -0.52, 0]}>
+            <boxGeometry args={[0.03, 0.035, 0.78]} />
+            <meshStandardMaterial color="#22252a" metalness={0.5} roughness={0.4} />
+          </mesh>
+          {[-0.32, -0.16, 0, 0.16, 0.32].map((gz, gi) => (
+            <mesh key={gi} position={[0, 0, gz]}>
+              <boxGeometry args={[0.022, 1.04, 0.022]} />
+              <meshStandardMaterial color="#22252a" metalness={0.5} roughness={0.4} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+    );
+  }
 
   return (
     <group position={[stair.x, baseY, stair.z]} rotation={[0, dirRotY, 0]}>
@@ -623,7 +920,12 @@ function RoofMesh({
 }: {
   bounds: { x: number; z: number; width: number; depth: number };
   baseY: number;
-  roofStyle: "tropical_gable" | "modern_flat" | "parapet_mono_red";
+  roofStyle:
+    | "tropical_gable"
+    | "modern_flat"
+    | "parapet_mono_red"
+    | "stepped_modern_flat"
+    | "non_ac_stepped_flat";
   roofColor: string;
   accentWoodColor: string;
 }) {
@@ -640,6 +942,76 @@ function RoofMesh({
     shape.closePath();
     return new THREE.ShapeGeometry(shape);
   }, [halfW]);
+
+  if (roofStyle === "stepped_modern_flat" || roofStyle === "non_ac_stepped_flat") {
+    // Multi-stepped white/cool-grey modern flat concrete overhang fascia & TV mast (04-foto-fasilitas-bersama.jpg)
+    return (
+      <group position={[bounds.x, baseY, bounds.z]}>
+        {/* Main flat concrete roof slab */}
+        <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
+          <boxGeometry args={[bounds.width + 0.2, 0.24, bounds.depth + 0.2]} />
+          <meshStandardMaterial color="#dde0dc" roughness={0.85} />
+        </mesh>
+
+        {/* Dark waterproof roof deck membrane slightly recessed inside parapet */}
+        <mesh position={[0, 0.25, -0.05]} receiveShadow>
+          <boxGeometry args={[bounds.width - 0.25, 0.06, bounds.depth - 0.35]} />
+          <meshStandardMaterial color={roofColor} roughness={0.82} />
+        </mesh>
+
+        {/* Left & Center-Front Iconic Stepped Multi-Tier Concrete Cornice Overhang (04) */}
+        <group position={[-0.75, 0, bounds.depth / 2 + 0.32]}>
+          {/* Lower fascia step */}
+          <mesh position={[0, 0.08, -0.06]} castShadow receiveShadow>
+            <boxGeometry args={[bounds.width - 1.4, 0.16, 0.72]} />
+            <meshStandardMaterial color="#e4e6e2" roughness={0.82} />
+          </mesh>
+          {/* Mid stepped cornice molding */}
+          <mesh position={[0, 0.24, 0.04]} castShadow receiveShadow>
+            <boxGeometry args={[bounds.width - 1.15, 0.16, 0.86]} />
+            <meshStandardMaterial color="#eceee9" roughness={0.8} />
+          </mesh>
+          {/* Upper crown lip */}
+          <mesh position={[0, 0.39, 0.12]} castShadow>
+            <boxGeometry args={[bounds.width - 1.0, 0.14, 0.94]} />
+            <meshStandardMaterial color="#f3f4f0" roughness={0.78} />
+          </mesh>
+        </group>
+
+        {/* Right-Side Lower Stepped Wing Fascia Overhang (above AC-201 window bay in 04) */}
+        <group position={[bounds.width / 2 - 0.85, 0, bounds.depth / 2 + 0.22]}>
+          <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.95, 0.22, 0.62]} />
+            <meshStandardMaterial color="#e2e4e0" roughness={0.82} />
+          </mesh>
+          <mesh position={[0, 0.27, 0.06]} castShadow>
+            <boxGeometry args={[2.05, 0.12, 0.7]} />
+            <meshStandardMaterial color="#eef0ec" roughness={0.8} />
+          </mesh>
+        </group>
+
+        {/* Side & Rear Low Parapet Walls */}
+        <mesh position={[-bounds.width / 2 - 0.04, 0.34, 0]} castShadow>
+          <boxGeometry args={[0.16, 0.34, bounds.depth + 0.24]} />
+          <meshStandardMaterial color="#e3e5e1" roughness={0.85} />
+        </mesh>
+        <mesh position={[bounds.width / 2 + 0.04, 0.34, 0]} castShadow>
+          <boxGeometry args={[0.16, 0.34, bounds.depth + 0.24]} />
+          <meshStandardMaterial color="#e3e5e1" roughness={0.85} />
+        </mesh>
+        <mesh position={[0, 0.34, -bounds.depth / 2 - 0.04]} castShadow>
+          <boxGeometry args={[bounds.width + 0.24, 0.34, 0.16]} />
+          <meshStandardMaterial color="#e3e5e1" roughness={0.85} />
+        </mesh>
+
+        {/* Slim Rooftop TV Antenna Mast (visible center-top in 04-foto-fasilitas-bersama.jpg) */}
+        <mesh position={[-0.25, 1.15, 0.4]}>
+          <cylinderGeometry args={[0.018, 0.022, 1.85, 8]} />
+          <meshStandardMaterial color="#8d949e" metalness={0.6} roughness={0.4} />
+        </mesh>
+      </group>
+    );
+  }
 
   if (roofStyle === "parapet_mono_red") {
     const ribCount = Math.max(8, Math.floor(bounds.width / 0.52));
@@ -1021,6 +1393,629 @@ function MezzanineCompoundExterior({
               <meshStandardMaterial color="#1f2329" roughness={0.45} metalness={0.45} />
             </mesh>
           ))}
+        </group>
+      )}
+    </group>
+  );
+}
+
+/**
+ * Photo-accurate exterior compound for Kost Achmad Raihan — Tipe AC (Wonokromo, Surabaya)
+ * Modeled directly from 04-foto-fasilitas-bersama.jpg:
+ * - Concrete driveway apron & carport floor
+ * - Full-width dark-green folding iron gate with X-lattice panels, solid kickplate & pointed pickets
+ * - Flanking white plastered masonry gate pillars
+ * - Outside-gate green water-meter box, potted plants & tall tropical breadfruit (sukun) tree on the left
+ * - Right-side curved translucent smoky-brown polycarbonate carport canopy with steel arch ribs & posts
+ * - 1F/2F horizontal projecting concrete fascia band & side lot boundary walls (corrugated right fence)
+ */
+function KostAcCompoundExterior({
+  lotWidth,
+  lotDepth,
+  lightingMode,
+  showUpperFacade,
+}: {
+  lotWidth: number;
+  lotDepth: number;
+  lightingMode: "day" | "evening";
+  showUpperFacade: boolean;
+}) {
+  const gatePicketCount = 34;
+  const archSegments = 10;
+  const canopyWidth = 4.55; // covers right half X: +0.05 to +4.60
+  const canopyDepth = 3.85; // covers Z: +2.60 to +6.45
+  const canopyCenterX = 2.32;
+  const canopyCenterZ = 4.52;
+  const archRise = 0.62;
+  const baseCanopyY = 2.58;
+
+  return (
+    <group>
+      {/* Base paved concrete lot slab */}
+      <mesh position={[0, -0.02, 0]} receiveShadow>
+        <boxGeometry args={[lotWidth, 0.08, lotDepth]} />
+        <meshStandardMaterial
+          color={lightingMode === "day" ? "#cfcdc6" : "#383d45"}
+          roughness={0.88}
+        />
+      </mesh>
+
+      {/* Street concrete driveway apron in front of green gate (+Z) */}
+      <mesh position={[0, 0.01, 7.65]} receiveShadow>
+        <boxGeometry args={[lotWidth + 0.8, 0.06, 2.15]} />
+        <meshStandardMaterial
+          color={lightingMode === "day" ? "#bab6ad" : "#2d323a"}
+          roughness={0.94}
+        />
+      </mesh>
+
+      {/* Subtle driveway expansion seams */}
+      {[-1.5, 1.5].map((sx, i) => (
+        <mesh key={`ds-${i}`} position={[sx, 0.042, 7.65]}>
+          <boxGeometry args={[0.03, 0.005, 2.1]} />
+          <meshStandardMaterial color="#8f8c84" roughness={0.9} />
+        </mesh>
+      ))}
+
+      {/* ===================== SIDE & BACK LOT PERIMETER WALLS ===================== */}
+      {/* Right (East) tall corrugated metal privacy fence wall (seen right edge of 04) */}
+      <group position={[4.76, 0, 4.55]}>
+        <mesh position={[0, 2.15, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.14, 4.3, 4.15]} />
+          <meshStandardMaterial color="#aeb4bc" roughness={0.62} metalness={0.32} />
+        </mesh>
+        {/* Vertical corrugated metal ribs */}
+        {[-1.6, -1.0, -0.4, 0.2, 0.8, 1.4].map((rz, idx) => (
+          <mesh key={idx} position={[-0.08, 2.15, rz]}>
+            <boxGeometry args={[0.03, 4.2, 0.04]} />
+            <meshStandardMaterial color="#8e959e" roughness={0.55} metalness={0.35} />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Left (West) concrete side yard boundary wall */}
+      <mesh position={[-4.76, 1.15, 4.55]} castShadow receiveShadow>
+        <boxGeometry args={[0.18, 2.3, 4.15]} />
+        <meshStandardMaterial color="#dedfd9" roughness={0.88} />
+      </mesh>
+
+      {/* Rear lot perimeter wall */}
+      <mesh position={[0, 1.25, -7.85]} castShadow receiveShadow>
+        <boxGeometry args={[9.7, 2.5, 0.18]} />
+        <meshStandardMaterial color="#d8d7d0" roughness={0.9} />
+      </mesh>
+
+      {/* ===================== FULL-WIDTH GREEN FOLDING STEEL GATE (04) ===================== */}
+      <group position={[0, 0, 6.55]}>
+        {/* Left & Right White Plastered Gate Pillars */}
+        {[-4.65, 4.65].map((px, i) => (
+          <group key={`gp-${i}`} position={[px, 0, 0]}>
+            <mesh position={[0, 1.0, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.42, 2.0, 0.42]} />
+              <meshStandardMaterial color="#e7e7e2" roughness={0.86} />
+            </mesh>
+            <mesh position={[0, 2.03, 0]} castShadow>
+              <boxGeometry args={[0.48, 0.08, 0.48]} />
+              <meshStandardMaterial color="#d9dad5" roughness={0.85} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* Solid Dark-Green Lower Sheet-Metal Gate Kickplate */}
+        <mesh position={[0, 0.24, 0]} castShadow receiveShadow>
+          <boxGeometry args={[8.88, 0.42, 0.045]} />
+          <meshStandardMaterial color="#1f6d3f" roughness={0.52} metalness={0.28} />
+        </mesh>
+
+        {/* Horizontal Gate Frame Rails (Bottom, Mid, Top) */}
+        {[0.46, 1.28, 1.66].map((ry, i) => (
+          <mesh key={`gr-${i}`} position={[0, ry, 0]} castShadow>
+            <boxGeometry args={[8.88, 0.045, 0.05]} />
+            <meshStandardMaterial color="#195c34" roughness={0.5} metalness={0.3} />
+          </mesh>
+        ))}
+
+        {/* Vertical Pointed Green Steel Pickets across full gate width */}
+        {Array.from({ length: gatePicketCount }).map((_, idx) => {
+          const t = idx / (gatePicketCount - 1);
+          const gx = -4.38 + t * 8.76;
+          const isFoldSeam = idx === 0 || idx === gatePicketCount - 1 || idx % 8 === 0;
+          return (
+            <group key={`pk-${idx}`} position={[gx, 0, 0]}>
+              <mesh position={[0, 1.06, 0]} castShadow>
+                <boxGeometry args={[isFoldSeam ? 0.045 : 0.024, 1.72, isFoldSeam ? 0.05 : 0.026]} />
+                <meshStandardMaterial color="#1d683b" roughness={0.48} metalness={0.32} />
+              </mesh>
+              {/* Pointed spear finial tip */}
+              <mesh position={[0, 1.95, 0]}>
+                <coneGeometry args={[0.02, 0.09, 4]} />
+                <meshStandardMaterial color="#185932" roughness={0.45} metalness={0.35} />
+              </mesh>
+            </group>
+          );
+        })}
+
+        {/* Decorative Green X-Lattice / Diamond Scroll Mid-Panel Accents */}
+        {[-3.6, -2.55, -1.5, -0.45, 0.6, 1.65, 2.7, 3.75].map((dx, i) => (
+          <group key={`xd-${i}`} position={[dx, 0.88, 0]}>
+            <mesh rotation={[0, 0, Math.PI / 4]}>
+              <boxGeometry args={[0.68, 0.02, 0.032]} />
+              <meshStandardMaterial color="#237a47" roughness={0.5} metalness={0.28} />
+            </mesh>
+            <mesh rotation={[0, 0, -Math.PI / 4]}>
+              <boxGeometry args={[0.68, 0.02, 0.032]} />
+              <meshStandardMaterial color="#237a47" roughness={0.5} metalness={0.28} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* ===================== OUTSIDE-GATE GREEN BOX, POTS & TROPICAL TREE (LEFT, 04) ===================== */}
+      {/* Iconic Green Utility / Trash Box outside left gate */}
+      <group position={[-3.25, 0, 7.05]}>
+        <mesh position={[0, 0.36, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.88, 0.72, 0.54]} />
+          <meshStandardMaterial color="#2b9557" roughness={0.62} />
+        </mesh>
+        <mesh position={[0, 0.74, 0]} rotation={[0.08, 0, 0]} castShadow>
+          <boxGeometry args={[0.94, 0.06, 0.58]} />
+          <meshStandardMaterial color="#24824b" roughness={0.58} />
+        </mesh>
+      </group>
+
+      {/* Cluster of Potted Plants along Left Gate */}
+      {[
+        { x: -2.42, z: 7.08, r: 0.16, h: 0.3, fh: 0.55, pot: "#9a958b", leaf: "#336d32" },
+        { x: -1.96, z: 7.12, r: 0.15, h: 0.34, fh: 0.68, pot: "#c8b99e", leaf: "#42853c" },
+        { x: -1.56, z: 7.1, r: 0.14, h: 0.28, fh: 0.52, pot: "#d4c5ab", leaf: "#3a7836" },
+        { x: -1.18, z: 6.96, r: 0.18, h: 0.32, fh: 0.48, pot: "#2b9557", leaf: "#4c9142" },
+      ].map((p, idx) => (
+        <group key={`pot-${idx}`} position={[p.x, 0, p.z]}>
+          <mesh position={[0, p.h / 2, 0]} castShadow>
+            <cylinderGeometry args={[p.r, p.r * 0.8, p.h, 10]} />
+            <meshStandardMaterial color={p.pot} roughness={0.82} />
+          </mesh>
+          <mesh position={[0, p.h + p.fh * 0.42, 0]} castShadow>
+            <dodecahedronGeometry args={[p.fh * 0.45, 0]} />
+            <meshStandardMaterial color={p.leaf} roughness={0.86} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Tall Lush Tropical Breadfruit (Sukun) Tree rising on Left Front (04-foto-fasilitas-bersama.jpg) */}
+      <group position={[-2.35, 0, 5.75]}>
+        {/* Main tree trunk */}
+        <mesh position={[0, 2.35, 0]} castShadow>
+          <cylinderGeometry args={[0.12, 0.22, 4.7, 9]} />
+          <meshStandardMaterial color="#5c4635" roughness={0.92} />
+        </mesh>
+        {/* Multi-tier lush tropical canopy clusters */}
+        <mesh position={[-0.25, 3.65, 0.25]} castShadow>
+          <dodecahedronGeometry args={[1.05, 1]} />
+          <meshStandardMaterial color="#2f6632" roughness={0.86} />
+        </mesh>
+        <mesh position={[0.45, 4.4, -0.1]} castShadow>
+          <dodecahedronGeometry args={[1.18, 1]} />
+          <meshStandardMaterial color="#3c793b" roughness={0.86} />
+        </mesh>
+        <mesh position={[-0.35, 5.15, 0.1]} castShadow>
+          <dodecahedronGeometry args={[1.12, 1]} />
+          <meshStandardMaterial color="#367038" roughness={0.86} />
+        </mesh>
+        <mesh position={[0.2, 5.95, 0.18]} castShadow>
+          <dodecahedronGeometry args={[0.92, 1]} />
+          <meshStandardMaterial color="#468642" roughness={0.85} />
+        </mesh>
+        {/* Secondary slender variegated tree/shrub right next to trunk (center-left of 04) */}
+        <group position={[1.38, 0, 0.35]}>
+          <mesh position={[0, 1.55, 0]} castShadow>
+            <cylinderGeometry args={[0.045, 0.065, 3.1, 7]} />
+            <meshStandardMaterial color="#67543f" roughness={0.9} />
+          </mesh>
+          {[1.3, 2.1, 2.95, 3.65].map((ly, li) => (
+            <mesh key={li} position={[0, ly, 0]} castShadow>
+              <dodecahedronGeometry args={[0.42 - li * 0.03, 0]} />
+              <meshStandardMaterial color={li % 2 === 0 ? "#5a8c32" : "#7ca83e"} roughness={0.85} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+
+      {/* ===================== CURVED TRANSLUCENT BROWN POLYCARBONATE CANOPY (RIGHT, 04) ===================== */}
+      {showUpperFacade && (
+        <group>
+          {/* Horizontal 1F/2F projecting concrete fascia ledge across front facade */}
+          <mesh position={[0, 2.95, 2.78]} castShadow receiveShadow>
+            <boxGeometry args={[9.45, 0.22, 0.56]} />
+            <meshStandardMaterial color="#dfe1dc" roughness={0.84} />
+          </mesh>
+
+          {/* Arched Translucent Smoky-Brown Polycarbonate Carport Canopy */}
+          <group position={[canopyCenterX, baseCanopyY, canopyCenterZ]}>
+            {Array.from({ length: archSegments }).map((_, idx) => {
+              const t0 = idx / archSegments;
+              const t1 = (idx + 1) / archSegments;
+              const x0 = -canopyWidth / 2 + t0 * canopyWidth;
+              const x1 = -canopyWidth / 2 + t1 * canopyWidth;
+              // Smooth parabola peaking at center (t = 0.5)
+              const y0 = archRise * (1 - Math.pow(2 * t0 - 1, 2));
+              const y1 = archRise * (1 - Math.pow(2 * t1 - 1, 2));
+              const midX = (x0 + x1) / 2;
+              const midY = (y0 + y1) / 2;
+              const segLen = Math.hypot(x1 - x0, y1 - y0) + 0.015;
+              const angle = Math.atan2(y1 - y0, x1 - x0);
+              return (
+                <group key={`arch-${idx}`} position={[midX, midY, 0]} rotation={[0, 0, angle]}>
+                  {/* Translucent brown polycarbonate roof sheet */}
+                  <mesh castShadow receiveShadow>
+                    <boxGeometry args={[segLen, 0.03, canopyDepth]} />
+                    <meshStandardMaterial
+                      color="#6b4534"
+                      transparent
+                      opacity={0.74}
+                      roughness={0.22}
+                      metalness={0.18}
+                    />
+                  </mesh>
+                  {/* Curved steel arch ribs (front, mid, back) */}
+                  {[-canopyDepth / 2 + 0.06, 0, canopyDepth / 2 - 0.06].map((rz, rIdx) => (
+                    <mesh key={rIdx} position={[0, -0.028, rz]}>
+                      <boxGeometry args={[segLen, 0.045, 0.045]} />
+                      <meshStandardMaterial color="#3c424a" metalness={0.5} roughness={0.42} />
+                    </mesh>
+                  ))}
+                </group>
+              );
+            })}
+
+            {/* Longitudinal steel purlins running front-to-back along the arch */}
+            {[-0.36, 0, 0.36].map((frac, pIdx) => {
+              const px = frac * canopyWidth;
+              const py = archRise * (1 - Math.pow(frac * 2, 2)) - 0.03;
+              return (
+                <mesh key={`pl-${pIdx}`} position={[px, py, 0]}>
+                  <boxGeometry args={[0.04, 0.04, canopyDepth]} />
+                  <meshStandardMaterial color="#3a4048" metalness={0.5} roughness={0.42} />
+                </mesh>
+              );
+            })}
+
+            {/* Front & Side Slim Steel Support Posts under Curved Canopy */}
+            {[
+              [-canopyWidth / 2 + 0.08, -baseCanopyY / 2, canopyDepth / 2 - 0.12],
+              [canopyWidth / 2 - 0.08, -baseCanopyY / 2, canopyDepth / 2 - 0.12],
+              [-canopyWidth / 2 + 0.08, -baseCanopyY / 2, -canopyDepth / 2 + 0.12],
+            ].map(([sx, sy, sz], i) => (
+              <mesh key={`cp-${i}`} position={[sx, sy, sz]} castShadow>
+                <boxGeometry args={[0.075, baseCanopyY, 0.075]} />
+                <meshStandardMaterial color="#3c424a" metalness={0.5} roughness={0.45} />
+              </mesh>
+            ))}
+          </group>
+        </group>
+      )}
+    </group>
+  );
+}
+
+/**
+ * Photo-accurate exterior compound for Kost Achmad Raihan — Tipe Non-AC (04-foto.jpg):
+ * Full-width forest-green steel folding gate with spear pickets & X-bracing, white gate pillars,
+ * curbside bright-green utility bin & potted tropical plants, tall front-left breadfruit/palm tree,
+ * curved bronze translucent polycarbonate carport canopy, left cantilevered 2F terrace deck,
+ * and 2F facade stepped trim details.
+ */
+function KostNonAcCompoundExterior({
+  lotWidth,
+  lotDepth,
+  floorHeight,
+  lightingMode,
+  showUpperFacade,
+}: {
+  lotWidth: number;
+  lotDepth: number;
+  floorHeight: number;
+  lightingMode: "day" | "evening";
+  showUpperFacade: boolean;
+}) {
+  const gateZ = 6.45;
+  const gateH = 1.92;
+  const canopyWidth = 4.95;
+  const canopyDepth = 2.75;
+  const canopyCenterX = 2.02;
+  const canopyCenterZ = 5.02;
+  const canopyBaseY = 2.72;
+  const canopyArchRise = 0.68;
+  const archSegments = 10;
+
+  return (
+    <group>
+      {/* Base paved concrete lot slab */}
+      <mesh position={[0, -0.02, 0]} receiveShadow>
+        <boxGeometry args={[lotWidth, 0.08, lotDepth]} />
+        <meshStandardMaterial
+          color={lightingMode === "day" ? "#ccc8bf" : "#343942"}
+          roughness={0.88}
+        />
+      </mesh>
+
+      {/* Street concrete apron outside green gate (+Z) */}
+      <mesh position={[0, -0.015, 7.45]} receiveShadow>
+        <boxGeometry args={[lotWidth + 1.4, 0.07, 1.9]} />
+        <meshStandardMaterial
+          color={lightingMode === "day" ? "#bdb7ac" : "#2a2f38"}
+          roughness={0.92}
+        />
+      </mesh>
+
+      {/* Left (West) & Right (East) Front Yard Neighbor Boundary Walls */}
+      <mesh position={[-4.45, 1.38, 5.02]} castShadow receiveShadow>
+        <boxGeometry args={[0.2, 2.76, 2.95]} />
+        <meshStandardMaterial color="#d8dce0" roughness={0.88} />
+      </mesh>
+      <mesh position={[4.62, 1.45, 5.02]} castShadow receiveShadow>
+        <boxGeometry args={[0.22, 2.9, 2.95]} />
+        <meshStandardMaterial color="#c9cdd1" roughness={0.88} />
+      </mesh>
+      {/* Back Lot Perimeter Wall */}
+      <mesh position={[0.15, 1.2, -5.55]} castShadow receiveShadow>
+        <boxGeometry args={[9.2, 2.4, 0.18]} />
+        <meshStandardMaterial color="#dedcd5" roughness={0.9} />
+      </mesh>
+
+      {/* ===================== FOREST-GREEN STEEL FOLDING GATE & WHITE PILLARS (04-foto.jpg) ===================== */}
+      <group position={[0, 0, gateZ]}>
+        {/* Left & Right White Plastered Gate Pillars */}
+        {[-4.42, 4.62].map((px, i) => (
+          <mesh key={`gp-${i}`} position={[px, 1.06, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.38, 2.12, 0.36]} />
+            <meshStandardMaterial color="#e8ebee" roughness={0.82} />
+          </mesh>
+        ))}
+
+        {/* Full-Width Dark Forest-Green Solid Lower Gate Skirt */}
+        <mesh position={[0.1, 0.25, 0]} castShadow receiveShadow>
+          <boxGeometry args={[8.72, 0.5, 0.06]} />
+          <meshStandardMaterial color="#185a34" roughness={0.55} metalness={0.28} />
+        </mesh>
+
+        {/* Horizontal Gate Frame Rails */}
+        {[0.52, 1.56].map((gy, i) => (
+          <mesh key={`gr-${i}`} position={[0.1, gy, 0]} castShadow>
+            <boxGeometry args={[8.72, 0.055, 0.065]} />
+            <meshStandardMaterial color="#154d2c" roughness={0.5} metalness={0.32} />
+          </mesh>
+        ))}
+
+        {/* Left Side Solid Corrugated Green Backing Panel + Vertical Pickets */}
+        <mesh position={[-2.18, 1.04, -0.015]} castShadow>
+          <boxGeometry args={[4.15, 1.02, 0.035]} />
+          <meshStandardMaterial color="#1c643a" roughness={0.58} metalness={0.25} />
+        </mesh>
+
+        {/* Right Side Folding Gate Leaves with X-Lattice Bracing (seen right half of 04-foto.jpg) */}
+        <mesh position={[2.22, 1.04, -0.015]} castShadow>
+          <boxGeometry args={[4.35, 1.02, 0.03]} />
+          <meshStandardMaterial color="#1e6c3f" roughness={0.54} metalness={0.28} />
+        </mesh>
+        {[0.55, 1.65, 2.75, 3.85].map((lx, i) => (
+          <group key={`glat-${i}`} position={[lx, 1.04, 0.025]}>
+            <mesh rotation={[0, 0, 0.65]}>
+              <boxGeometry args={[0.88, 0.03, 0.02]} />
+              <meshStandardMaterial color="#124427" metalness={0.35} roughness={0.5} />
+            </mesh>
+            <mesh rotation={[0, 0, -0.65]}>
+              <boxGeometry args={[0.88, 0.03, 0.02]} />
+              <meshStandardMaterial color="#124427" metalness={0.35} roughness={0.5} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* Vertical Forest-Green Spear Pickets across Full Gate Width */}
+        {Array.from({ length: 42 }).map((_, idx) => {
+          const px = -4.18 + (idx / 41) * 8.56;
+          return (
+            <mesh key={`pk-${idx}`} position={[px, gateH / 2 + 0.06, 0.01]} castShadow>
+              <boxGeometry args={[0.028, gateH - 0.08, 0.028]} />
+              <meshStandardMaterial color="#16532f" metalness={0.35} roughness={0.48} />
+            </mesh>
+          );
+        })}
+
+        {/* Outside Left Curbside Bright-Green Utility / Trash Bin Box (bottom-left of 04-foto.jpg) */}
+        <group position={[-3.08, 0, 0.56]}>
+          <mesh position={[0, 0.36, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.84, 0.72, 0.58]} />
+            <meshStandardMaterial color="#279253" roughness={0.62} />
+          </mesh>
+          <mesh position={[0, 0.74, 0]} rotation={[0.08, 0, 0]} castShadow>
+            <boxGeometry args={[0.9, 0.07, 0.64]} />
+            <meshStandardMaterial color="#2ea45f" roughness={0.55} />
+          </mesh>
+        </group>
+
+        {/* Curbside Green Planter Box & Clay Potted Shrubs next to Green Bin (04-foto.jpg) */}
+        <group position={[-1.42, 0, 0.52]}>
+          <mesh position={[0.45, 0.22, 0]} castShadow>
+            <boxGeometry args={[0.56, 0.44, 0.46]} />
+            <meshStandardMaterial color="#289454" roughness={0.7} />
+          </mesh>
+          <mesh position={[0.45, 0.56, 0]} castShadow>
+            <dodecahedronGeometry args={[0.3, 0]} />
+            <meshStandardMaterial color="#3c7d3c" roughness={0.86} />
+          </mesh>
+          {[-0.65, -0.22, 0.1].map((px, i) => (
+            <group key={`cpot-${i}`} position={[px, 0, 0.08]}>
+              <mesh position={[0, 0.16, 0]} castShadow>
+                <cylinderGeometry args={[0.14, 0.11, 0.32, 10]} />
+                <meshStandardMaterial color="#c8b99e" roughness={0.85} />
+              </mesh>
+              <mesh position={[0, 0.44, 0]} castShadow>
+                <dodecahedronGeometry args={[0.24, 0]} />
+                <meshStandardMaterial color={i % 2 === 0 ? "#387539" : "#4b8c43"} roughness={0.86} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      </group>
+
+      {/* ===================== TALL FRONT-LEFT BREADFRUIT / TROPICAL TREES (04-foto.jpg) ===================== */}
+      <group position={[-2.45, 0, 5.75]}>
+        <mesh position={[0, 2.2, 0]} castShadow>
+          <cylinderGeometry args={[0.12, 0.19, 4.4, 8]} />
+          <meshStandardMaterial color="#5e4635" roughness={0.92} />
+        </mesh>
+        <mesh position={[0, 4.5, 0]} castShadow>
+          <dodecahedronGeometry args={[1.38, 0]} />
+          <meshStandardMaterial color="#366939" roughness={0.86} />
+        </mesh>
+        <mesh position={[-0.75, 5.1, 0.25]} castShadow>
+          <dodecahedronGeometry args={[0.92, 0]} />
+          <meshStandardMaterial color="#457d46" roughness={0.86} />
+        </mesh>
+        <mesh position={[0.7, 4.15, 0.35]} castShadow>
+          <dodecahedronGeometry args={[0.85, 0]} />
+          <meshStandardMaterial color="#2f5e32" roughness={0.86} />
+        </mesh>
+      </group>
+      {/* Slender bright-green ornamental tree right beside center-left gate */}
+      <group position={[-0.65, 0, 5.88]}>
+        <mesh position={[0, 1.55, 0]} castShadow>
+          <cylinderGeometry args={[0.06, 0.08, 3.1, 8]} />
+          <meshStandardMaterial color="#67503b" roughness={0.9} />
+        </mesh>
+        <mesh position={[0, 3.1, 0]} castShadow>
+          <dodecahedronGeometry args={[0.62, 0]} />
+          <meshStandardMaterial color="#649c42" roughness={0.85} />
+        </mesh>
+        <mesh position={[0.12, 2.45, 0.1]} castShadow>
+          <dodecahedronGeometry args={[0.48, 0]} />
+          <meshStandardMaterial color="#558a38" roughness={0.85} />
+        </mesh>
+      </group>
+
+      {/* ===================== CURVED BRONZE POLYCARBONATE CANOPY & 2F FACADE DETAILS (04-foto.jpg) ===================== */}
+      {showUpperFacade && (
+        <group>
+          {/* Horizontal White Concrete Floor-Band Cornice between 1F and 2F */}
+          <mesh position={[0.15, floorHeight - 0.08, 3.74]} castShadow receiveShadow>
+            <boxGeometry args={[8.95, 0.24, 0.34]} />
+            <meshStandardMaterial color="#e6e9ec" roughness={0.84} />
+          </mesh>
+
+          {/* Left Cantilevered 2F Concrete Balcony Extension with Horizontal Pipe Railings (far-left of 04-foto.jpg) */}
+          <group position={[-3.05, floorHeight, 4.22]}>
+            <mesh position={[0, -0.06, 0]} castShadow receiveShadow>
+              <boxGeometry args={[2.35, 0.16, 1.15]} />
+              <meshStandardMaterial color="#dde1e5" roughness={0.84} />
+            </mesh>
+            {/* Front & West Low Plaster Curb */}
+            <mesh position={[0, 0.14, 0.52]} castShadow>
+              <boxGeometry args={[2.35, 0.26, 0.12]} />
+              <meshStandardMaterial color="#e5e8eb" roughness={0.85} />
+            </mesh>
+            <mesh position={[-1.12, 0.14, 0]} castShadow>
+              <boxGeometry args={[0.12, 0.26, 1.15]} />
+              <meshStandardMaterial color="#e5e8eb" roughness={0.85} />
+            </mesh>
+            {/* 3 Horizontal Metal Pipe Rails */}
+            {[0.44, 0.68, 0.92].map((ry, i) => (
+              <React.Fragment key={`lb-r-${i}`}>
+                <mesh position={[0, ry, 0.52]} castShadow>
+                  <boxGeometry args={[2.32, 0.028, 0.028]} />
+                  <meshStandardMaterial color="#6d747d" metalness={0.45} roughness={0.42} />
+                </mesh>
+                <mesh position={[-1.12, ry, 0]} castShadow>
+                  <boxGeometry args={[0.028, 0.028, 1.12]} />
+                  <meshStandardMaterial color="#6d747d" metalness={0.45} roughness={0.42} />
+                </mesh>
+              </React.Fragment>
+            ))}
+            {/* Support pillar underneath far-left corner */}
+            <mesh position={[-1.08, -floorHeight / 2, 0.48]} castShadow>
+              <boxGeometry args={[0.16, floorHeight, 0.16]} />
+              <meshStandardMaterial color="#dce0e4" roughness={0.85} />
+            </mesh>
+          </group>
+
+          {/* 2F Center-Right White Horizontal Louver Privacy Band & Geometric Accent Frame (04-foto.jpg) */}
+          <group position={[1.15, floorHeight + 1.52, 3.68]}>
+            {[-0.45, -0.22, 0.0, 0.22, 0.45].map((ly, i) => (
+              <mesh key={`fl-${i}`} position={[0, ly, 0]} castShadow>
+                <boxGeometry args={[1.65, 0.06, 0.06]} />
+                <meshStandardMaterial color="#e6e9ec" roughness={0.78} />
+              </mesh>
+            ))}
+          </group>
+
+          {/* Curved Bronze-Tinted Translucent Polycarbonate Carport Canopy (signature feature of 04-foto.jpg!) */}
+          <group position={[canopyCenterX, canopyBaseY, canopyCenterZ]}>
+            {Array.from({ length: archSegments }).map((_, idx) => {
+              const t0 = idx / archSegments;
+              const t1 = (idx + 1) / archSegments;
+              const x0 = (t0 - 0.5) * canopyWidth;
+              const x1 = (t1 - 0.5) * canopyWidth;
+              const y0 = Math.sin(t0 * Math.PI) * canopyArchRise;
+              const y1 = Math.sin(t1 * Math.PI) * canopyArchRise;
+              const segW = Math.hypot(x1 - x0, y1 - y0) + 0.02;
+              const angle = Math.atan2(y1 - y0, x1 - x0);
+              return (
+                <mesh
+                  key={`cseg-${idx}`}
+                  position={[(x0 + x1) / 2, (y0 + y1) / 2, 0]}
+                  rotation={[0, 0, angle]}
+                  castShadow
+                >
+                  <boxGeometry args={[segW, 0.032, canopyDepth]} />
+                  <meshStandardMaterial
+                    color="#6e4634"
+                    transparent
+                    opacity={0.74}
+                    roughness={0.22}
+                    metalness={0.18}
+                  />
+                </mesh>
+              );
+            })}
+
+            {/* Arched Dark Steel Structural Ribs (Front, Mid, Back) */}
+            {[-canopyDepth / 2 + 0.08, 0, canopyDepth / 2 - 0.08].map((rz, rIdx) => (
+              <group key={`crib-${rIdx}`} position={[0, -0.025, rz]}>
+                {Array.from({ length: archSegments }).map((__, idx) => {
+                  const t0 = idx / archSegments;
+                  const t1 = (idx + 1) / archSegments;
+                  const x0 = (t0 - 0.5) * canopyWidth;
+                  const x1 = (t1 - 0.5) * canopyWidth;
+                  const y0 = Math.sin(t0 * Math.PI) * canopyArchRise;
+                  const y1 = Math.sin(t1 * Math.PI) * canopyArchRise;
+                  const segW = Math.hypot(x1 - x0, y1 - y0) + 0.015;
+                  const angle = Math.atan2(y1 - y0, x1 - x0);
+                  return (
+                    <mesh
+                      key={`cr-${idx}`}
+                      position={[(x0 + x1) / 2, (y0 + y1) / 2, 0]}
+                      rotation={[0, 0, angle]}
+                    >
+                      <boxGeometry args={[segW, 0.04, 0.045]} />
+                      <meshStandardMaterial color="#34383f" metalness={0.5} roughness={0.45} />
+                    </mesh>
+                  );
+                })}
+              </group>
+            ))}
+
+            {/* Slim Dark Steel Carport Support Columns */}
+            {[
+              [-canopyWidth / 2 + 0.08, -canopyBaseY / 2, canopyDepth / 2 - 0.1],
+              [canopyWidth / 2 - 0.08, -canopyBaseY / 2, canopyDepth / 2 - 0.1],
+              [-canopyWidth / 2 + 0.08, -canopyBaseY / 2, -canopyDepth / 2 + 0.1],
+            ].map(([sx, sy, sz], i) => (
+              <mesh key={`cpost-${i}`} position={[sx, sy, sz]} castShadow>
+                <boxGeometry args={[0.075, canopyBaseY, 0.075]} />
+                <meshStandardMaterial color="#34383f" metalness={0.5} roughness={0.45} />
+              </mesh>
+            ))}
+          </group>
         </group>
       )}
     </group>
