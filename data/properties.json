@@ -1,0 +1,2017 @@
+[
+  {
+    "id": "prop-bambang-residence",
+    "slug": "bambang-residence",
+    "name": "Bambang Residence",
+    "type": "boarding_house",
+    "tagline": "Modern 2-Story Exclusive Boarding House with Private En-Suite Rooms",
+    "summary": "A sunlit, thoughtfully planned two-story boarding house featuring 7 private furnished suites, en-suite bathrooms, high-speed fiber Wi-Fi, shared pantry, covered parking, and a breezy second-floor sky balcony.",
+    "address": "Jl. Kemang Melati No. 18, South Jakarta",
+    "district": "Kemang, South Jakarta",
+    "mapEmbedQuery": "Kemang, South Jakarta",
+    "whatsappNumber": "6281234567890",
+    "currency": "IDR",
+    "coverImage": "/images/boarding-exterior.jpg",
+    "gallery": [
+      "/images/boarding-exterior.jpg",
+      "/images/boarding-room.jpg",
+      "/images/boarding-room.jpg"
+    ],
+    "highlights": [
+      "7 Private En-Suite Furnished Suites",
+      "100 Mbps Fiber Wi-Fi & Workspace in Every Room",
+      "24/7 CCTV, Smart Key Gate & Covered Parking",
+      "Shared Pantry, Laundry Corner & 2F Sky Balcony"
+    ],
+    "rules": [
+      "Minimum lease 1 month (discounts available for 6+ months)",
+      "Quiet hours from 22:00 – 06:00 for all residents",
+      "Electricity token per room; water & high-speed Wi-Fi included",
+      "No smoking inside rooms (designated balcony & porch areas)"
+    ],
+    "updatedAt": "2026-12-11T10:00:00.000Z",
+    "building": {
+      "lotWidth": 18,
+      "lotDepth": 19,
+      "floorHeight": 3,
+      "floorCount": 2,
+      "roofStyle": "tropical_gable",
+      "roofBounds": {
+        "x": 0,
+        "z": -0.5,
+        "width": 12.2,
+        "depth": 11.4
+      },
+      "exteriorWallColor": "#f2ede4",
+      "accentWoodColor": "#9c6644",
+      "roofColor": "#3a3f47",
+      "stairs": [
+        {
+          "fromFloor": 0,
+          "toFloor": 1,
+          "x": 0,
+          "z": -4,
+          "width": 1.5,
+          "depth": 2.6,
+          "direction": "north"
+        }
+      ],
+      "exteriorElements": {
+        "carportPos": {
+          "x": 0,
+          "z": 7.4,
+          "width": 8.6,
+          "depth": 2.6
+        },
+        "paths": [
+          {
+            "x": 0,
+            "z": 6.4,
+            "width": 2.4,
+            "depth": 3.4
+          }
+        ],
+        "trees": [
+          {
+            "x": -6.8,
+            "z": 5.2,
+            "scale": 1.15
+          },
+          {
+            "x": 6.8,
+            "z": 5,
+            "scale": 1
+          },
+          {
+            "x": -6.9,
+            "z": -4.2,
+            "scale": 1.2
+          },
+          {
+            "x": 6.8,
+            "z": -4.5,
+            "scale": 0.95
+          }
+        ]
+      },
+      "rooms": [
+        {
+          "id": "br-porch",
+          "code": "PORCH",
+          "name": "Front Porch & Entrance",
+          "floor": 0,
+          "category": "terrace",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Shaded teak-decked front porch with shoe bench, waiting area, and direct access to the main lobby.",
+          "facilities": [
+            "Covered Entrance",
+            "Shoe Bench",
+            "Smart Gate Access"
+          ],
+          "photos": [
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": 5.5,
+            "width": 6,
+            "depth": 2
+          },
+          "floorMaterial": "deck_wood",
+          "openSides": [
+            "south",
+            "east",
+            "west",
+            "north"
+          ],
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "patio_set",
+              "x": -1.8,
+              "z": 0.1,
+              "rotationY": 0.2
+            },
+            {
+              "kind": "shoe_rack",
+              "x": 1.8,
+              "z": -0.5,
+              "rotationY": 0
+            },
+            {
+              "kind": "plant",
+              "x": -2.6,
+              "z": 0.6
+            },
+            {
+              "kind": "plant",
+              "x": 2.6,
+              "z": 0.6
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": 5.6,
+            "lookAtX": 0,
+            "lookAtZ": 0
+          },
+          "connectedRoomIds": [
+            "br-corridor-1f"
+          ]
+        },
+        {
+          "id": "br-corridor-1f",
+          "code": "HALL-1F",
+          "name": "Ground Floor Lobby & Hallway",
+          "floor": 0,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 22,
+          "description": "Bright central hallway connecting all ground-floor suites, the shared pantry, and the staircase up to the second floor.",
+          "facilities": [
+            "CCTV Monitored",
+            "Warm LED Lighting",
+            "Staircase to 2F"
+          ],
+          "photos": [
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": -0.5,
+            "width": 2.2,
+            "depth": 10
+          },
+          "floorMaterial": "terrazzo",
+          "openSides": [],
+          "openings": [
+            {
+              "side": "south",
+              "type": "door",
+              "offset": 0,
+              "width": 1.4
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "east",
+              "type": "archway",
+              "offset": -2.2,
+              "width": 1.8
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "plant",
+              "x": -0.75,
+              "z": 4.2
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": 1.4,
+            "lookAtX": 0,
+            "lookAtZ": -3.5
+          },
+          "connectedRoomIds": [
+            "br-porch",
+            "br-101",
+            "br-102",
+            "br-103",
+            "br-kitchen",
+            "br-corridor-2f"
+          ]
+        },
+        {
+          "id": "br-101",
+          "code": "101",
+          "name": "Room 101 — Standard Suite",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 1950000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "Bright ground-floor corner suite with wide south-facing window, queen bed, study desk, wardrobe, AC, and private en-suite shower nook.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Study Desk",
+            "Wardrobe",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg",
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": -3.3,
+            "z": 2,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.8
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": 0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": -1.05,
+              "z": 0.8,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": 0.1,
+              "z": 0.8
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.95,
+              "z": 1.85,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1.25,
+              "z": -2,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": -2.02,
+              "z": 0.8,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": -1.55,
+              "z": -1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": -0.25,
+              "z": -2.1,
+              "rotationY": 0
+            },
+            {
+              "kind": "toilet",
+              "x": -1.65,
+              "z": -0.75,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "plant",
+              "x": 1.75,
+              "z": 1.95
+            }
+          ],
+          "walkPoint": {
+            "x": -2.3,
+            "z": 1.1,
+            "lookAtX": -4.2,
+            "lookAtZ": 2.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-1f"
+          ]
+        },
+        {
+          "id": "br-102",
+          "code": "102",
+          "name": "Room 102 — Garden View Suite",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 1850000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "Peaceful ground-floor rear suite overlooking the shaded side garden. Fully furnished with dedicated workspace and en-suite bathroom.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Study Desk",
+            "Wardrobe",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3.3,
+            "z": -3,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.6
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": -0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": -1.05,
+              "z": -0.7,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": 0.1,
+              "z": -0.7
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.85,
+              "z": -1.85,
+              "rotationY": 0
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1.25,
+              "z": 2,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "ac_unit",
+              "x": -2.02,
+              "z": -0.7,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": -1.55,
+              "z": 1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": -0.25,
+              "z": 2.1,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "toilet",
+              "x": -1.65,
+              "z": 0.75,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.3,
+            "z": -2.2,
+            "lookAtX": -4.2,
+            "lookAtZ": -3.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-1f"
+          ]
+        },
+        {
+          "id": "br-103",
+          "code": "103",
+          "name": "Room 103 — Morning Sun Suite",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 2050000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "East-facing ground-floor suite bathed in warm morning light. Features full oak flooring, ergonomic desk, split AC, and en-suite bathroom.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Morning Sun Window",
+            "Study Desk",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg",
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 3.3,
+            "z": 2,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.8
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": 0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": 1.05,
+              "z": 0.8,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": -0.1,
+              "z": 0.8
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.95,
+              "z": 1.85,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "wardrobe",
+              "x": -1.25,
+              "z": -2,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": 2.02,
+              "z": 0.8,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": 1.55,
+              "z": -1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": 0.25,
+              "z": -2.1,
+              "rotationY": 0
+            },
+            {
+              "kind": "toilet",
+              "x": 1.65,
+              "z": -0.75,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "plant",
+              "x": -1.75,
+              "z": 1.95
+            }
+          ],
+          "walkPoint": {
+            "x": 2.3,
+            "z": 1.1,
+            "lookAtX": 4.2,
+            "lookAtZ": 2.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-1f"
+          ]
+        },
+        {
+          "id": "br-kitchen",
+          "code": "PANTRY",
+          "name": "Shared Pantry & Dining Lounge",
+          "floor": 0,
+          "category": "kitchen",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 20,
+          "description": "Communal kitchen and dining lounge open to all residents—equipped with refrigerator, induction hob, sink, filtered water dispenser, and 4-seat dining table.",
+          "facilities": [
+            "Shared Refrigerator",
+            "Induction Stove",
+            "Dining Table",
+            "Filtered Water"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3.3,
+            "z": -3,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#f5f2eb",
+          "openings": [
+            {
+              "side": "west",
+              "type": "archway",
+              "offset": 0.3,
+              "width": 1.8
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.8
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": 0,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "kitchen_counter",
+              "x": 0.3,
+              "z": -2.05,
+              "rotationY": 0
+            },
+            {
+              "kind": "fridge",
+              "x": -1.6,
+              "z": -2,
+              "rotationY": 0
+            },
+            {
+              "kind": "dining_set",
+              "x": 0.3,
+              "z": 0.65,
+              "rotationY": 0
+            },
+            {
+              "kind": "washing_machine",
+              "x": 1.65,
+              "z": 1.9,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "plant",
+              "x": 1.75,
+              "z": -0.5
+            }
+          ],
+          "walkPoint": {
+            "x": 2.3,
+            "z": -2.7,
+            "lookAtX": 3.8,
+            "lookAtZ": -4.4
+          },
+          "connectedRoomIds": [
+            "br-corridor-1f"
+          ]
+        },
+        {
+          "id": "br-corridor-2f",
+          "code": "HALL-2F",
+          "name": "Second Floor Hallway",
+          "floor": 1,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 22,
+          "description": "Upper residential corridor opening onto the breezy front sky balcony and four upper-level private suites.",
+          "facilities": [
+            "Balcony Access",
+            "Staircase to 1F",
+            "CCTV Monitored"
+          ],
+          "photos": [
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": -0.5,
+            "width": 2.2,
+            "depth": 10
+          },
+          "floorMaterial": "terrazzo",
+          "openings": [
+            {
+              "side": "south",
+              "type": "sliding_glass",
+              "offset": 0,
+              "width": 1.6
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "plant",
+              "x": 0.75,
+              "z": 4.1
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": 1.5,
+            "lookAtX": 0,
+            "lookAtZ": 5.5
+          },
+          "connectedRoomIds": [
+            "br-corridor-1f",
+            "br-balcony-2f",
+            "br-201",
+            "br-202",
+            "br-203",
+            "br-204"
+          ]
+        },
+        {
+          "id": "br-balcony-2f",
+          "code": "BALCONY",
+          "name": "2F Sky Balcony Lounge",
+          "floor": 1,
+          "category": "balcony",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Open-air teak terrace overlooking the neighborhood canopy—ideal for morning coffee or evening breeze.",
+          "facilities": [
+            "Outdoor Seating",
+            "Neighborhood View",
+            "Wood Decking"
+          ],
+          "photos": [
+            "/images/boarding-exterior.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": 5.5,
+            "width": 6,
+            "depth": 2
+          },
+          "floorMaterial": "deck_wood",
+          "openSides": [
+            "south",
+            "east",
+            "west",
+            "north"
+          ],
+          "railingSides": [
+            "south",
+            "east",
+            "west"
+          ],
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "patio_set",
+              "x": 1.6,
+              "z": 0.1,
+              "rotationY": -0.3
+            },
+            {
+              "kind": "plant",
+              "x": -2.4,
+              "z": 0.5
+            },
+            {
+              "kind": "plant",
+              "x": 2.5,
+              "z": 0.5
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": 5.5,
+            "lookAtX": 0,
+            "lookAtZ": 8.5
+          },
+          "connectedRoomIds": [
+            "br-corridor-2f"
+          ]
+        },
+        {
+          "id": "br-201",
+          "code": "201",
+          "name": "Room 201 — Sky View Suite",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 2150000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "Elevated front suite with panoramic street-tree views, steps away from the 2F balcony. Quiet, airy, and move-in ready.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Near Sky Balcony",
+            "Study Desk",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3.3,
+            "z": 2,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 2
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": 0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": -1.05,
+              "z": 0.8,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": 0.1,
+              "z": 0.8
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.95,
+              "z": 1.85,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1.25,
+              "z": -2,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": -2.02,
+              "z": 0.8,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": -1.55,
+              "z": -1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": -0.25,
+              "z": -2.1,
+              "rotationY": 0
+            },
+            {
+              "kind": "toilet",
+              "x": -1.65,
+              "z": -0.75,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "plant",
+              "x": 1.75,
+              "z": 1.95
+            }
+          ],
+          "walkPoint": {
+            "x": -2.3,
+            "z": 1.1,
+            "lookAtX": -4.2,
+            "lookAtZ": 2.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-2f"
+          ]
+        },
+        {
+          "id": "br-202",
+          "code": "202",
+          "name": "Room 202 — Quiet Study Suite",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "available",
+          "monthlyRent": 2050000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "Our quietest upper-rear suite—favored by remote workers and graduate students looking for zero street noise.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Quiet Rear Orientation",
+            "Study Desk",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3.3,
+            "z": -3,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.6
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": -0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": -1.05,
+              "z": -0.7,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": 0.1,
+              "z": -0.7
+            },
+            {
+              "kind": "desk_set",
+              "x": 0.85,
+              "z": -1.85,
+              "rotationY": 0
+            },
+            {
+              "kind": "wardrobe",
+              "x": 1.25,
+              "z": 2,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "ac_unit",
+              "x": -2.02,
+              "z": -0.7,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": -1.55,
+              "z": 1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": -0.25,
+              "z": 2.1,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "toilet",
+              "x": -1.65,
+              "z": 0.75,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -2.3,
+            "z": -2.2,
+            "lookAtX": -4.2,
+            "lookAtZ": -3.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-2f"
+          ]
+        },
+        {
+          "id": "br-203",
+          "code": "203",
+          "name": "Room 203 — Deluxe Corner Suite",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 2350000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "Premium east-south corner suite with abundant cross-ventilation, warm morning light, and upgraded furnishings.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Cross Ventilation",
+            "Study Desk",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3.3,
+            "z": 2,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -1.3,
+              "width": 0.9
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 2
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": 0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": 1.05,
+              "z": 0.8,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": -0.1,
+              "z": 0.8
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.95,
+              "z": 1.85,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "wardrobe",
+              "x": -1.25,
+              "z": -2,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": 2.02,
+              "z": 0.8,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": 1.55,
+              "z": -1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": 0.25,
+              "z": -2.1,
+              "rotationY": 0
+            },
+            {
+              "kind": "toilet",
+              "x": 1.65,
+              "z": -0.75,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.3,
+            "z": 1.1,
+            "lookAtX": 4.2,
+            "lookAtZ": 2.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-2f"
+          ]
+        },
+        {
+          "id": "br-204",
+          "code": "204",
+          "name": "Room 204 — Executive Suite",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "maintenance",
+          "monthlyRent": 2450000,
+          "deposit": 500000,
+          "areaSqm": 20,
+          "description": "Upgraded executive corner room currently receiving fresh paint and new smart-lock hardware. Opening next month.",
+          "facilities": [
+            "Queen Bed",
+            "Private En-Suite",
+            "Split AC",
+            "Upgraded Desk",
+            "Smart Lock",
+            "Fiber Wi-Fi"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3.3,
+            "z": -3,
+            "width": 4.4,
+            "depth": 5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f7f4ef",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 1.2,
+              "width": 0.9
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.6
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": -0.4,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": 1.05,
+              "z": -0.7,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": -0.1,
+              "z": -0.7
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.85,
+              "z": -1.85,
+              "rotationY": 0
+            },
+            {
+              "kind": "wardrobe",
+              "x": -1.25,
+              "z": 2,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "ac_unit",
+              "x": 2.02,
+              "z": -0.7,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": 1.55,
+              "z": 1.85
+            },
+            {
+              "kind": "vanity_sink",
+              "x": 0.25,
+              "z": 2.1,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "toilet",
+              "x": 1.65,
+              "z": 0.75,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.3,
+            "z": -2.2,
+            "lookAtX": 4.2,
+            "lookAtZ": -3.6
+          },
+          "connectedRoomIds": [
+            "br-corridor-2f"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop-villa-bambang",
+    "slug": "villa-bambang",
+    "name": "Villa Bambang",
+    "type": "rented_house",
+    "tagline": "Single-Story Tropical 2-Bedroom Rented House with Private Garden",
+    "summary": "A warm, move-in ready single-story family home featuring an open-plan living & dining room, modern kitchen, two bright bedrooms, covered carport, front terrace, and private backyard patio.",
+    "address": "Jl. Cendana Asri No. 7, Bintaro Jaya",
+    "district": "Bintaro, South Tangerang",
+    "mapEmbedQuery": "Bintaro Jaya, South Tangerang",
+    "whatsappNumber": "6281234567890",
+    "currency": "IDR",
+    "wholePropertyRent": 5200000,
+    "wholePropertyDeposit": 3000000,
+    "wholePropertyStatus": "available",
+    "coverImage": "/images/rented-exterior.jpg",
+    "gallery": [
+      "/images/rented-exterior.jpg",
+      "/images/boarding-room.jpg",
+      "/images/boarding-room.jpg"
+    ],
+    "highlights": [
+      "110 m² Living Space on 180 m² Private Lot",
+      "2 Spacious Bedrooms + Open-Plan Living & Kitchen",
+      "Private Carport, Front Terrace & Backyard Garden Patio",
+      "Semi-Furnished with Split ACs & High-Speed Fiber Ready"
+    ],
+    "rules": [
+      "Available for monthly (min. 6 months) or yearly lease",
+      "Small house-trained pets considered with owner approval",
+      "Utilities (PLN electricity & PDAM water) paid by tenant",
+      "24-hour residential cluster security included"
+    ],
+    "updatedAt": "2026-12-11T10:00:00.000Z",
+    "building": {
+      "lotWidth": 16,
+      "lotDepth": 20,
+      "floorHeight": 3.2,
+      "floorCount": 1,
+      "roofStyle": "tropical_gable",
+      "roofBounds": {
+        "x": 0,
+        "z": 0,
+        "width": 11.4,
+        "depth": 12.4
+      },
+      "exteriorWallColor": "#f4efe6",
+      "accentWoodColor": "#8f5d3c",
+      "roofColor": "#4a433d",
+      "stairs": [],
+      "exteriorElements": {
+        "carportPos": {
+          "x": 3,
+          "z": 7.2,
+          "width": 3.8,
+          "depth": 3.4
+        },
+        "paths": [
+          {
+            "x": -2,
+            "z": 8.2,
+            "width": 2,
+            "depth": 2.4
+          }
+        ],
+        "trees": [
+          {
+            "x": -6.4,
+            "z": 7.4,
+            "scale": 1.25
+          },
+          {
+            "x": -6.3,
+            "z": -6.8,
+            "scale": 1.1
+          },
+          {
+            "x": 6.2,
+            "z": -6.2,
+            "scale": 1.05
+          }
+        ]
+      },
+      "rooms": [
+        {
+          "id": "vb-terrace",
+          "code": "TERRACE",
+          "name": "Front Garden Terrace",
+          "floor": 0,
+          "category": "terrace",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Covered front veranda shaded by deep tropical roof eaves, leading directly to the living room glass doors.",
+          "facilities": [
+            "Covered Porch",
+            "Teak Deck",
+            "Garden View"
+          ],
+          "photos": [
+            "/images/rented-exterior.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": 6.5,
+            "width": 5.6,
+            "depth": 2
+          },
+          "floorMaterial": "deck_wood",
+          "openSides": [
+            "south",
+            "east",
+            "west",
+            "north"
+          ],
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "patio_set",
+              "x": -1.4,
+              "z": 0.1,
+              "rotationY": 0.3
+            },
+            {
+              "kind": "plant",
+              "x": -2.4,
+              "z": 0.6
+            },
+            {
+              "kind": "plant",
+              "x": 2.3,
+              "z": 0.6
+            }
+          ],
+          "walkPoint": {
+            "x": -2,
+            "z": 6.6,
+            "lookAtX": -2,
+            "lookAtZ": 2.5
+          },
+          "connectedRoomIds": [
+            "vb-living"
+          ]
+        },
+        {
+          "id": "vb-living",
+          "code": "LIVING",
+          "name": "Open-Plan Living & Dining",
+          "floor": 0,
+          "category": "living",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 36,
+          "description": "Sun-filled central living and dining space with terrazzo flooring, wide sliding glass entry, split AC, and seamless flow to the kitchen and bedrooms.",
+          "facilities": [
+            "3-Seat Sofa",
+            "4-Seat Dining Table",
+            "TV Console",
+            "Split AC",
+            "Sliding Glass Entry"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg",
+            "/images/rented-exterior.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": 2.5,
+            "width": 6,
+            "depth": 6
+          },
+          "floorMaterial": "terrazzo",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "south",
+              "type": "sliding_glass",
+              "offset": 0,
+              "width": 2.4
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": 0.5,
+              "width": 2
+            },
+            {
+              "side": "north",
+              "type": "archway",
+              "offset": -1,
+              "width": 2.8
+            },
+            {
+              "side": "north",
+              "type": "archway",
+              "offset": 2,
+              "width": 1.5
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 0.5,
+              "width": 0.9
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "sofa",
+              "x": -2,
+              "z": 0.4,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "coffee_table",
+              "x": -0.75,
+              "z": 0.4,
+              "rotationY": 0
+            },
+            {
+              "kind": "rug",
+              "x": -1.1,
+              "z": 0.4,
+              "scale": 1.35
+            },
+            {
+              "kind": "tv_console",
+              "x": 2.55,
+              "z": 0.4,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "dining_set",
+              "x": -0.8,
+              "z": -2,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": -2.82,
+              "z": 0.4,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "plant",
+              "x": 2.35,
+              "z": 2.35
+            }
+          ],
+          "walkPoint": {
+            "x": -1.5,
+            "z": 3.4,
+            "lookAtX": -2.2,
+            "lookAtZ": -1
+          },
+          "connectedRoomIds": [
+            "vb-terrace",
+            "vb-kitchen",
+            "vb-master",
+            "vb-hall"
+          ]
+        },
+        {
+          "id": "vb-kitchen",
+          "code": "KITCHEN",
+          "name": "Modern Kitchen",
+          "floor": 0,
+          "category": "kitchen",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 20,
+          "description": "Bright modern kitchen with stone countertop, double sink, gas stove, full refrigerator, and rear door opening onto the backyard garden patio.",
+          "facilities": [
+            "Stone Countertop",
+            "2-Burner Hob & Sink",
+            "Full Refrigerator",
+            "Backyard Access"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": -3,
+            "z": -3,
+            "width": 4,
+            "depth": 5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "south",
+              "type": "archway",
+              "offset": 0,
+              "width": 2.8
+            },
+            {
+              "side": "north",
+              "type": "door",
+              "offset": 0.6,
+              "width": 0.95
+            },
+            {
+              "side": "west",
+              "type": "window",
+              "offset": -0.5,
+              "width": 1.6
+            },
+            {
+              "side": "east",
+              "type": "archway",
+              "offset": 1.5,
+              "width": 1.4
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "kitchen_counter",
+              "x": -1.55,
+              "z": -0.5,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "fridge",
+              "x": -1.45,
+              "z": -1.95,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "plant",
+              "x": 1.4,
+              "z": -1.9
+            }
+          ],
+          "walkPoint": {
+            "x": -2.6,
+            "z": -2.4,
+            "lookAtX": -4.2,
+            "lookAtZ": -3.5
+          },
+          "connectedRoomIds": [
+            "vb-living",
+            "vb-hall",
+            "vb-backyard"
+          ]
+        },
+        {
+          "id": "vb-hall",
+          "code": "UTILITY",
+          "name": "Inner Hall & Laundry Nook",
+          "floor": 0,
+          "category": "utility",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 4,
+          "description": "Compact circulation hall connecting the living area, kitchen, bathroom, and second bedroom, with a tucked-in front-load washing machine.",
+          "facilities": [
+            "Washing Machine",
+            "Central Access"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": -1.5,
+            "width": 2,
+            "depth": 2
+          },
+          "floorMaterial": "terrazzo",
+          "wallColor": "#faf7f2",
+          "openings": [
+            {
+              "side": "south",
+              "type": "archway",
+              "offset": 0,
+              "width": 1.5
+            },
+            {
+              "side": "west",
+              "type": "archway",
+              "offset": 0,
+              "width": 1.4
+            },
+            {
+              "side": "north",
+              "type": "door",
+              "offset": 0,
+              "width": 0.85
+            },
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 0,
+              "width": 0.9
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "washing_machine",
+              "x": -0.55,
+              "z": -0.6,
+              "rotationY": 1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": -1.5,
+            "lookAtX": 2.5,
+            "lookAtZ": -2.2
+          },
+          "connectedRoomIds": [
+            "vb-living",
+            "vb-kitchen",
+            "vb-bath",
+            "vb-bed2"
+          ]
+        },
+        {
+          "id": "vb-bath",
+          "code": "BATH",
+          "name": "Main Bathroom",
+          "floor": 0,
+          "category": "bathroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 6,
+          "description": "Clean tiled bathroom featuring glass walk-in rain shower, floating vanity sink, modern toilet, and high frosted ventilation window.",
+          "facilities": [
+            "Walk-In Shower",
+            "Water Heater",
+            "Vanity Mirror"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 0,
+            "z": -4,
+            "width": 2,
+            "depth": 3
+          },
+          "floorMaterial": "tile_slate",
+          "wallColor": "#f1efe9",
+          "openings": [
+            {
+              "side": "south",
+              "type": "door",
+              "offset": 0,
+              "width": 0.85
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 0.9,
+              "sillHeight": 1.7,
+              "height": 0.6
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "shower",
+              "x": 0,
+              "z": -0.95
+            },
+            {
+              "kind": "vanity_sink",
+              "x": -0.6,
+              "z": 0.45,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "toilet",
+              "x": 0.55,
+              "z": 0.45,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 0,
+            "z": -3.2,
+            "lookAtX": 0,
+            "lookAtZ": -5
+          },
+          "connectedRoomIds": [
+            "vb-hall"
+          ]
+        },
+        {
+          "id": "vb-master",
+          "code": "MASTER",
+          "name": "Master Bedroom",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 22,
+          "description": "Generous primary bedroom with warm oak flooring, queen bed, wide wardrobe, study corner, split AC, and corner windows facing the front garden.",
+          "facilities": [
+            "Queen Bed",
+            "Large Wardrobe",
+            "Split AC",
+            "Study Desk"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": 2.75,
+            "width": 4,
+            "depth": 5.5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f8f5ef",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 0.25,
+              "width": 0.9
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0,
+              "width": 1.8
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": 0,
+              "width": 1.6
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_queen",
+              "x": 0.85,
+              "z": 0.2,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": -0.2,
+              "z": 0.2
+            },
+            {
+              "kind": "wardrobe",
+              "x": 0.2,
+              "z": -2.2,
+              "rotationY": 0
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.6,
+              "z": 2.05,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "ac_unit",
+              "x": 1.82,
+              "z": 0.2,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "plant",
+              "x": 1.4,
+              "z": 2.15
+            }
+          ],
+          "walkPoint": {
+            "x": 2.1,
+            "z": 2.4,
+            "lookAtX": 4,
+            "lookAtZ": 3
+          },
+          "connectedRoomIds": [
+            "vb-living"
+          ]
+        },
+        {
+          "id": "vb-bed2",
+          "code": "BED-2",
+          "name": "Second Bedroom / Home Office",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 22,
+          "description": "Flexible second bedroom overlooking the quiet backyard—configured with a comfortable bed, closet, and workspace for family or work-from-home setups.",
+          "facilities": [
+            "Single/Full Bed",
+            "Wardrobe",
+            "Split AC",
+            "Quiet Rear View"
+          ],
+          "photos": [
+            "/images/boarding-room.jpg"
+          ],
+          "bounds": {
+            "x": 3,
+            "z": -2.75,
+            "width": 4,
+            "depth": 5.5
+          },
+          "floorMaterial": "oak",
+          "wallColor": "#f8f5ef",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 1.25,
+              "width": 0.9
+            },
+            {
+              "side": "north",
+              "type": "window",
+              "offset": 0,
+              "width": 1.8
+            },
+            {
+              "side": "east",
+              "type": "window",
+              "offset": 0,
+              "width": 1.6
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single",
+              "x": 0.85,
+              "z": -0.6,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "rug",
+              "x": -0.2,
+              "z": -0.6
+            },
+            {
+              "kind": "wardrobe",
+              "x": 0.2,
+              "z": 2.2,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_set",
+              "x": -0.5,
+              "z": -2.05,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": 1.82,
+              "z": -0.6,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": 2.1,
+            "z": -2,
+            "lookAtX": 4,
+            "lookAtZ": -3.2
+          },
+          "connectedRoomIds": [
+            "vb-hall"
+          ]
+        },
+        {
+          "id": "vb-backyard",
+          "code": "PATIO",
+          "name": "Backyard Garden Patio",
+          "floor": 0,
+          "category": "terrace",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 15,
+          "description": "Private sunlit rear patio off the kitchen—great for weekend barbecues, drying laundry, or container gardening.",
+          "facilities": [
+            "Private Backyard",
+            "Outdoor Seating",
+            "Natural Breeze"
+          ],
+          "photos": [
+            "/images/rented-exterior.jpg"
+          ],
+          "bounds": {
+            "x": -2,
+            "z": -6.75,
+            "width": 6,
+            "depth": 2.5
+          },
+          "floorMaterial": "concrete_warm",
+          "openSides": [
+            "north",
+            "east",
+            "west",
+            "south"
+          ],
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "patio_set",
+              "x": 0.8,
+              "z": -0.2,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "plant",
+              "x": -2.4,
+              "z": -0.7
+            },
+            {
+              "kind": "plant",
+              "x": 2.4,
+              "z": -0.7
+            }
+          ],
+          "walkPoint": {
+            "x": -2,
+            "z": -6.6,
+            "lookAtX": -2,
+            "lookAtZ": -3
+          },
+          "connectedRoomIds": [
+            "vb-kitchen"
+          ]
+        }
+      ]
+    }
+  }
+]
