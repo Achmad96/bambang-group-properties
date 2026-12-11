@@ -64,39 +64,39 @@ const PROPERTY_COPY: Record<string, Record<Locale, LocalizedPropertyCopy>> = {
     id: {
       name: "Kost Achmad Raihan — Tipe AC",
       tagline:
-        "Kost putri 2 lantai ber-AC dengan dapur bersama, ruang makan, dan kamar mandi dalam di Wonokromo.",
+        "Kamar kost putri Tipe AC di lantai 2 Kost Achmad Raihan dengan dapur keramik marun, balkon depan, dan kamar mandi dalam di Wonokromo.",
       summary:
-        "Kost khusus putri dua lantai di Wonokromo, Surabaya Selatan. Dilengkapi pagar besi penuh dan kanopi parkir motor yang teduh, ruang makan bersama lantai satu, dua area dapur lengkap dengan kompor gas, pengawasan CCTV di area tangga, serta tujuh kamar ber-AC dengan meteran listrik masing-masing dan kamar mandi dalam.",
+        "Menempati lantai 2 bangunan dua lantai Kost Achmad Raihan di Wonokromo, Surabaya Selatan (satu gedung dengan Tipe Non-AC di lantai 1). Dilengkapi akses pagar besi hijau dan kanopi parkir motor bersama, ruang makan & dapur bawah tangga lantai 1, tangga besi tempa berteralis pengaman & CCTV, balkon depan, dapur bersama lantai 2 dengan dua kompor gas, serta tiga kamar ber-AC berlantai keramik marun dengan meteran listrik mandiri dan kamar mandi dalam.",
       district: "Wonokromo, Surabaya Selatan",
       highlights: [
-        "AC split, kipas angin plafon, dan meteran listrik mandiri di tiap kamar",
-        "Bangunan 2 lantai berpagar penuh dengan parkir motor berkanopi dan CCTV",
-        "Ruang makan bersama, pantry bawah tangga, dan dapur belakang dengan dua kompor gas",
+        "Lantai 2 (Tipe AC) · AC split, kipas angin plafon, dan meteran listrik mandiri",
+        "Satu gedung 2 lantai dengan Tipe Non-AC (Lantai 1) · tangga berteralis & CCTV",
+        "Dapur bersama lantai 2 (2 kompor gas), balkon depan, dan ruang makan lantai 1",
         "Lantai keramik marun, lemari kayu tanam, serta kamar mandi dalam",
       ],
       rules: [
-        "Khusus penghuni putri; tamu pria tidak diperkenankan masuk ke area kamar",
-        "Menjaga kebersihan dapur bersama, kompor, dan meja makan setelah digunakan",
+        "Khusus penghuni putri di area lantai 2; tamu pria tidak diperkenankan masuk ke area kamar",
+        "Menjaga kebersihan dapur bersama lantai 2, ruang makan lantai 1, dan kompor",
         "Sepeda motor diparkir rapi di dalam pagar berkanopi",
         "Pembayaran sewa bulanan dilakukan pada awal periode sewa",
       ],
     },
     en: {
-      name: "Kost Achmad Raihan — AC Wing",
+      name: "Kost Achmad Raihan — AC Wing (2F)",
       tagline:
-        "Two-story women's boarding house with air-conditioned en-suite rooms and shared kitchen in Wonokromo.",
+        "Second-floor women's AC rooms at Kost Achmad Raihan with maroon-tiled 2F shared kitchen, balcony, and en-suite bathrooms in Wonokromo.",
       summary:
-        "A two-story women-only boarding house in Wonokromo, South Surabaya. The building includes a full-width steel gate with covered motorbike parking, a ground-floor dining room, an under-stair kitchenette plus a rear dual-burner shared kitchen, stairwell CCTV, and seven private air-conditioned rooms with individual electric sub-meters and en-suite bathrooms.",
+        "Occupies the 2nd floor of the two-story Kost Achmad Raihan residence in Wonokromo, South Surabaya (sharing the same house with the Non-AC wing on the 1st floor). Includes shared gated motorbike parking under the curved canopy, ground-floor dining hall and under-stair kitchen, wrought-iron stairwell with security grille and CCTV, a front 2F balcony, a maroon-tiled 2F shared kitchen with dual gas stoves, and three air-conditioned en-suite rooms with individual electric sub-meters.",
       district: "Wonokromo, South Surabaya",
       highlights: [
-        "Split AC, ceiling fan, and individual electricity sub-meter in every room",
-        "Gated two-story residence with covered motorbike parking and CCTV",
-        "Shared dining room, under-stair kitchenette, and rear kitchen with dual gas stoves",
+        "2nd Floor (AC Type) · Split AC, ceiling fan, and individual electric sub-meter",
+        "Same 2-story house as Non-AC (1st Floor) · gated stairwell with CCTV",
+        "2F maroon-tiled shared kitchen (2 gas stoves), front balcony & 1F dining hall",
         "Maroon tile flooring, built-in wood wardrobe, and private en-suite bathroom",
       ],
       rules: [
-        "Women residents only; male visitors are not permitted inside rooms",
-        "Keep the shared kitchen, gas stoves, and dining table clean after use",
+        "Women residents only on the 2nd floor; male visitors are not permitted inside rooms",
+        "Keep the 2F shared kitchen, gas stoves, and 1F dining table clean after use",
         "Park motorbikes neatly inside the covered courtyard gate",
         "Monthly rent is due at the start of each rental period",
       ],
@@ -107,41 +107,41 @@ const PROPERTY_COPY: Record<string, Record<Locale, LocalizedPropertyCopy>> = {
     id: {
       name: "Kost Achmad Raihan — Tipe Non-AC",
       tagline:
-        "Kost putra 2 lantai terjangkau dengan ruang makan bersama, dapur bawah tangga, dan kamar berventilasi baik di Wonokromo.",
+        "Kamar kost putra Tipe Non-AC di lantai 1 Kost Achmad Raihan dengan ruang makan bersama, dapur bawah tangga, dan parkir berkanopi di Wonokromo.",
       summary:
-        "Kost khusus putra dua lantai di Wonokromo, Surabaya Selatan yang rapi dan terang. Tersedia halaman parkir motor berkanopi, ruang makan bersama di lantai dasar, dapur keramik bawah tangga lengkap dengan kompor dan bak cuci, meteran listrik per kamar, serta kamar berperabot lengkap dengan jendela nako berteralis dan kipas angin.",
+        "Menempati lantai 1 bangunan dua lantai Kost Achmad Raihan di Wonokromo, Surabaya Selatan (satu gedung dengan Tipe AC di lantai 2). Tersedia halaman parkir motor berkanopi di balik pagar besi hijau, ruang makan bersama lantai 1, dapur keramik bawah tangga lengkap dengan kompor 2 tungku dan bak cuci, kamar mandi bersama dan area cuci belakang, meteran listrik per kamar, serta tiga kamar berperabot lengkap dengan jendela nako berteralis dan kipas angin.",
       district: "Wonokromo, Surabaya Selatan",
       highlights: [
-        "Lengkap dengan spring bed, lemari cermin, meja belajar, kursi putar, dan kipas angin",
-        "Bangunan 2 lantai berpagar penuh, parkir motor berkanopi, dan balkon atas",
-        "Ruang makan bersama, dapur bawah tangga lengkap dengan kompor dan Wi-Fi",
+        "Lantai 1 (Tipe Non-AC) · spring bed, lemari cermin, meja belajar, dan kipas angin",
+        "Satu gedung 2 lantai dengan Tipe AC (Lantai 2) · pagar hijau & kanopi lengkung",
+        "Ruang makan bersama, dapur bawah tangga lengkap dengan kompor, dan area cuci",
         "Jendela nako berteralis dengan ventilasi kasa serta meteran listrik per kamar",
       ],
       rules: [
         "Parkir sepeda motor rapi di area berkanopi (maksimal 1 motor per kamar)",
-        "Menjaga kebersihan dapur bersama, meja makan, kamar mandi, dan area jemuran",
+        "Menjaga kebersihan dapur bawah tangga, meja makan, kamar mandi, dan area cuci",
         "Pemakaian listrik dihitung terpisah sesuai meteran sub-kWh masing-masing kamar",
-        "Menjaga ketenangan lingkungan kost dan memperhatikan jam bertamu yang wajar",
+        "Menjaga ketenangan lingkungan kost dan menghormati area Tipe AC di lantai 2",
       ],
     },
     en: {
-      name: "Kost Achmad Raihan — Non-AC Wing",
+      name: "Kost Achmad Raihan — Non-AC Wing (1F)",
       tagline:
-        "Practical two-story men's boarding house with shared dining, kitchen, and well-ventilated furnished rooms in Wonokromo.",
+        "First-floor men's Non-AC rooms at Kost Achmad Raihan with shared dining, under-stair kitchen, and covered parking in Wonokromo.",
       summary:
-        "A clean, well-ventilated two-story men's boarding house in Wonokromo, South Surabaya. Features covered motorbike parking behind a full steel gate, a ground-floor dining area, an under-stair tiled kitchen with gas stove and sink, individual electric sub-meters, and furnished rooms with grilled louver windows and wall fans.",
+        "Occupies the 1st floor of the two-story Kost Achmad Raihan residence in Wonokromo, South Surabaya (sharing the exact same house with the AC wing on the 2nd floor). Features covered motorbike parking behind the full forest-green steel gate, a ground-floor dining hall, an under-stair tiled kitchen with two-burner stove and sink, shared 1F bathroom and rear laundry area, individual electric sub-meters, and three furnished rooms with grilled louver windows and wall fans.",
       district: "Wonokromo, South Surabaya",
       highlights: [
-        "Furnished with spring bed, mirrored wardrobe, study desk, swivel chair, and fan",
-        "Gated two-story residence with covered motorbike parking and upper balcony",
-        "Shared dining room, under-stair kitchen with gas stove, and Wi-Fi",
+        "1st Floor (Non-AC Type) · Spring bed, mirrored wardrobe, study desk & wall fan",
+        "Same 2-story house as AC Type (2nd Floor) · gated parking & curved canopy",
+        "Shared dining hall, under-stair kitchen with gas stove & rear laundry area",
         "Grilled louver windows with mesh vents and individual room sub-meters",
       ],
       rules: [
         "Park motorbikes neatly under the front canopy (max 1 bike per room)",
-        "Keep the shared kitchen, dining table, bathrooms, and drying terrace clean",
+        "Keep the under-stair kitchen, dining table, 1F bathroom, and laundry area clean",
         "Electricity is billed separately per room via individual sub-kWh meters",
-        "Observe quiet hours and respectful visiting times for all residents",
+        "Observe quiet hours and respect the 2nd-floor AC wing privacy",
       ],
     },
   },
@@ -422,244 +422,274 @@ const ROOM_COPY: Record<string, Record<Locale, LocalizedRoomCopy>> = {
     },
   },
 
-  // ---- Kost Achmad Raihan — Tipe AC ----
-  "ar-ac-porch": {
+  // ---- Kost Achmad Raihan (Unified 2-Story House: 1F Non-AC + 2F AC) ----
+  "ar-parkir": {
     id: {
-      name: "Halaman Parkir Berkanopi & Pagar Hijau",
+      name: "Halaman Depan, Pagar Hijau & Parkir Berkanopi",
       description:
-        "Area parkir beton berpagar besi lipat hijau penuh dengan kanopi polikarbonat lengkung di sisi kanan dan pohon peneduh di sisi kiri, menjaga sepeda motor tetap teduh dan aman.",
+        "Halaman carport beton berpagar besi lipat hijau tua dengan kanopi polikarbonat lengkung cokelat transparan di sisi kanan untuk parkir motor teduh, pohon sukun rindang di sisi kiri, serta akses pintu utama bersama untuk lantai 1 (Non-AC) dan lantai 2 (AC).",
       facilities: [
         "Pagar Besi Lipat Hijau",
         "Kanopi Polikarbonat Lengkung",
         "Parkir Motor Teduh",
-        "Pohon Peneduh",
+        "Pohon Peneduh & Rak Sepatu",
       ],
     },
     en: {
-      name: "Covered Courtyard Parking & Green Gate",
+      name: "Front Yard, Green Gate & Covered Parking",
       description:
-        "Concrete front yard enclosed by a full-width green steel folding gate, with a curved polycarbonate canopy on the right and shade tree on the left for secure motorbike parking.",
+        "Concrete carport courtyard enclosed by a full-width forest-green folding steel gate, featuring a curved translucent polycarbonate canopy on the right, shade trees on the left, and shared main entrance to 1F (Non-AC) and 2F (AC).",
       facilities: [
-        "Full-Width Steel Gate",
+        "Green Steel Folding Gate",
         "Curved Polycarbonate Canopy",
         "Shaded Motorbike Parking",
-        "Courtyard Shade Tree",
+        "Shade Tree & Shoe Rack",
       ],
     },
   },
-  "ar-ac-hall-1f": {
+  "ar-hall-1f": {
     id: {
-      name: "Ruang Makan Bersama, Tangga & Pantry",
+      name: "Ruang Makan Bersama, Dapur Bawah Tangga & Tangga 2F",
       description:
-        "Ruang bersama lantai satu berkeramik krem dengan meja makan kayu 4 kursi, deretan meteran listrik per kamar, tangga beton berpagar besi tempa dengan CCTV, serta pantry kompak di bawah tangga.",
+        "Ruang bersama lantai 1 berkeramik krem dengan meja makan kayu 4 kursi bertaplak floral lapis kaca, dapur keramik putih bawah tangga lengkap dengan kompor 2 tungku, tabung LPG, sink bertirai marun, lemari piring gantung, deretan meteran sub-kWh di dinding koridor kamar Non-AC, serta tangga beton berpagar besi tempa dengan teralis pengaman dan CCTV menuju lantai 2 (Tipe AC).",
       facilities: [
         "Meja Makan 4 Kursi",
-        "Pantry Bawah Tangga",
-        "CCTV Area Tangga",
-        "Meteran kWh per Kamar",
+        "Dapur Keramik Bawah Tangga",
+        "Tangga Besi Tempa & CCTV",
+        "Teralis Pengaman Lantai 2",
+        "Meteran kWh Per Kamar",
       ],
     },
     en: {
-      name: "Shared Dining Hall, Stairs & Kitchenette",
+      name: "Shared Dining Hall, Under-Stair Kitchen & 2F Stairs",
       description:
-        "Cream-tiled ground-floor common area with a 4-seat wooden dining table, individual room electric meters along the corridor, wrought-iron staircase monitored by CCTV, and a compact under-stair kitchenette.",
+        "Cream-tiled ground-floor common hall with a 4-seat floral dining set, white-tiled under-stair kitchen (2-burner gas stove, LPG, sink, hanging dish rack), per-room electric sub-meters along the 1F Non-AC corridor, and an L-shaped wrought-iron staircase with mid-landing security gate and CCTV leading to the 2nd-floor AC wing.",
       facilities: [
         "4-Seat Dining Table",
-        "Under-Stair Kitchenette",
-        "Stairwell CCTV",
+        "Tiled Under-Stair Kitchen",
+        "Wrought-Iron Stairs & CCTV",
+        "2F Staircase Security Gate",
         "Per-Room Electric Meters",
       ],
     },
   },
-  "ar-ac-kitchen": {
+  "ar-n-101": {
     id: {
-      name: "Dapur Bersama & Kompor Gas",
+      name: "Kamar N-101 · Tipe Non-AC (Lantai 1 Depan)",
       description:
-        "Dapur belakang berkeramik merah marun dilengkapi meja dapur keramik putih dengan dua kompor gas, penyimpanan tabung LPG di bawah meja, rak piring, peralatan masak, lemari penyimpanan, dan kipas plafon.",
+        "Kamar Tipe Non-AC di lantai 1 dekat ruang makan depan dengan pintu kayu cokelat gelap, jendela nako kaca berteralis dan gorden krem, ventilasi kasa atas, spring bed sandaran tufted, lemari kayu madu 2 pintu bercermin, meja belajar bertaplak batik lengkap dengan kursi putar hitam, dan kipas angin dinding.",
       facilities: [
-        "2 Kompor Gas & LPG",
-        "Meja Dapur Keramik",
-        "Rak Piring & Peralatan Masak",
-        "Lemari & Kipas Plafon",
+        "Tipe Non-AC (Lantai 1)",
+        "Spring Bed & Dipan",
+        "Lemari Kayu 2 Pintu + Cermin",
+        "Meja Belajar & Kursi Putar",
+        "Jendela Nako Berteralis",
+        "Kipas Angin & Wi-Fi",
       ],
     },
     en: {
-      name: "Rear Shared Kitchen & Gas Stoves",
+      name: "Room N-101 · Non-AC Type (1F Front)",
       description:
-        "Maroon-tiled rear shared kitchen with white ceramic countertops, twin gas stoves with LPG storage below, dish racks, cooking ware, storage cabinet, ceiling fan, and grilled garden window.",
+        "First-floor Non-AC room near the dining hall featuring a dark-wood door, grilled glass louver window with cream curtains, upper mesh vents, upholstered spring bed, 2-door mirrored wardrobe, batik-cloth study desk with black swivel chair, and wall fan.",
       facilities: [
-        "Dual Gas Stoves & LPG",
-        "Tiled Kitchen Counter",
-        "Dish Rack & Cookware",
-        "Storage & Ceiling Fan",
+        "Non-AC Type (1st Floor)",
+        "Spring Bed & Frame",
+        "2-Door Mirrored Wardrobe",
+        "Study Desk & Swivel Chair",
+        "Grilled Louver Window",
+        "Wall Fan & Wi-Fi",
       ],
     },
   },
-  "ar-ac-101": {
+  "ar-n-102": {
     id: {
-      name: "Kamar AC-101 · Putri (Lantai 1 Depan)",
+      name: "Kamar N-102 · Tipe Non-AC (Lantai 1 Tengah)",
       description:
-        "Kamar putri lantai satu dekat ruang makan dengan lantai keramik merah marun, AC split, kipas plafon, ranjang kayu single, meja samping, lemari kayu tanam, jendela nako berteralis, dan kamar mandi dalam.",
+        "Kamar Tipe Non-AC lantai 1 menghadap ruang makan dan dapur bawah tangga. Dilengkapi spring bed dengan sandaran empuk, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, jendela nako bergorden krem, ventilasi kasa, dan kipas angin dinding.",
       facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
-        "Ranjang Single",
-        "Lemari Kayu Tanam",
-        "Kamar Mandi Dalam",
-        "Wi-Fi",
+        "Tipe Non-AC (Lantai 1)",
+        "Spring Bed & Dipan",
+        "Lemari Kayu 2 Pintu + Cermin",
+        "Meja Belajar & Kursi Putar",
+        "Jendela Nako & Gorden",
+        "Kipas Angin & Wi-Fi",
       ],
     },
     en: {
-      name: "Room AC-101 · Women's AC (1F Front)",
+      name: "Room N-102 · Non-AC Type (1F Middle)",
       description:
-        "First-floor room near the dining hall with maroon ceramic tiles, split AC, ceiling fan, wooden single bed, side table, built-in wood wardrobe, grilled louver window, and en-suite bathroom.",
+        "Ground-floor Non-AC room facing the shared dining area and under-stair kitchen. Furnished with an upholstered spring bed, 2-door mirrored wardrobe, study desk with swivel chair, curtained grilled louver window, mesh transoms, and wall fan.",
       facilities: [
-        "Split AC",
-        "Ceiling Fan",
-        "Single Bed",
-        "Built-in Wood Wardrobe",
-        "En-Suite Bathroom",
-        "Wi-Fi",
+        "Non-AC Type (1st Floor)",
+        "Spring Bed & Frame",
+        "2-Door Mirrored Wardrobe",
+        "Study Desk & Swivel Chair",
+        "Curtained Louver Window",
+        "Wall Fan & Wi-Fi",
       ],
     },
   },
-  "ar-ac-102": {
+  "ar-n-103": {
     id: {
-      name: "Kamar AC-102 · Putri (Lantai 1 Tengah)",
+      name: "Kamar N-103 · Tipe Non-AC (Lantai 1 Belakang)",
       description:
-        "Kamar putri lantai satu di posisi tengah yang tenang, berlantai keramik merah marun dengan AC split, kipas plafon, ranjang single, meja samping, lemari kayu tanam, dan kamar mandi dalam.",
+        "Kamar Tipe Non-AC lantai 1 di sisi belakang yang tenang dengan akses dekat ke kamar mandi bersama dan area cuci lantai 1. Dilengkapi spring bed, lemari kayu 2 pintu bercermin, meja belajar dengan kursi putar, jendela nako berteralis, dan kipas angin dinding.",
       facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
-        "Ranjang Single",
-        "Lemari Kayu Tanam",
-        "Kamar Mandi Dalam",
-        "Wi-Fi",
+        "Tipe Non-AC (Lantai 1)",
+        "Spring Bed & Dipan",
+        "Lemari Kayu 2 Pintu + Cermin",
+        "Meja Belajar & Kursi Putar",
+        "Dekat KM & Area Cuci 1F",
+        "Kipas Angin & Wi-Fi",
       ],
     },
     en: {
-      name: "Room AC-102 · Women's AC (1F Middle)",
+      name: "Room N-103 · Non-AC Type (1F Rear)",
       description:
-        "Quiet mid-corridor first-floor room with maroon tiles, split AC, ceiling fan, single bed, side table, built-in wood closet, and en-suite bathroom.",
+        "Quiet rear ground-floor Non-AC room close to the 1F shared bathroom and laundry area. Furnished with a spring bed, 2-door mirrored wardrobe, study desk with swivel chair, grilled louver windows, and wall fan.",
       facilities: [
-        "Split AC",
-        "Ceiling Fan",
-        "Single Bed",
-        "Built-in Wood Wardrobe",
-        "En-Suite Bathroom",
-        "Wi-Fi",
+        "Non-AC Type (1st Floor)",
+        "Spring Bed & Frame",
+        "2-Door Mirrored Wardrobe",
+        "Study Desk & Swivel Chair",
+        "Near 1F Bath & Laundry",
+        "Wall Fan & Wi-Fi",
       ],
     },
   },
-  "ar-ac-103": {
+  "ar-blkg-1f": {
     id: {
-      name: "Kamar AC-103 · Putri (Lantai 1 Belakang)",
+      name: "Lorong Belakang & Akses KM Lantai 1",
       description:
-        "Kamar lantai satu sisi belakang dengan akses dekat ke dapur bersama. Dilengkapi pintu kayu berventilasi kaca atas, lemari kayu tanam bertirai, meja samping, ranjang single, AC split, kipas plafon, jendela tinggi berkasa, dan kamar mandi dalam.",
-      facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
-        "Lemari Kayu Tanam",
-        "Ranjang Single",
-        "Dekat Dapur Bersama",
-        "Kamar Mandi Dalam",
-      ],
+        "Lorong penghubung di belakang dapur lantai 1 menuju kamar N-103, kamar mandi bersama lantai 1, dan area cuci belakang.",
+      facilities: ["Wastafel Bersama", "Akses KM Lantai 1", "Akses Area Cuci"],
     },
     en: {
-      name: "Room AC-103 · Women's AC (1F Rear)",
+      name: "1F Rear Passage & Bath Access",
       description:
-        "Rear ground-floor room with quick access to the shared kitchen. Features a transom wood door, curtained built-in wood wardrobe, side table, single bed, split AC, ceiling fan, tall screened window, and en-suite bathroom.",
-      facilities: [
-        "Split AC",
-        "Ceiling Fan",
-        "Built-in Wood Wardrobe",
-        "Single Bed",
-        "Direct Kitchen Access",
-        "En-Suite Bathroom",
-      ],
+        "Rear corridor off the ground-floor kitchen linking room N-103, the shared 1F bathroom, and the rear laundry area.",
+      facilities: ["Shared Wall Sink", "1F Bathroom Access", "Laundry Yard Access"],
     },
   },
-  "ar-ac-balcony-2f": {
+  "ar-km-1f": {
+    id: {
+      name: "Kamar Mandi Bersama Lantai 1",
+      description:
+        "Kamar mandi bersama lantai 1 berkeramik terang dengan kloset duduk, shower, wastafel, dan sirkulasi udara lancar untuk penghuni lantai 1.",
+      facilities: ["Kloset Duduk", "Shower", "Keramik Antiselip"],
+    },
+    en: {
+      name: "First-Floor Shared Bathroom",
+      description:
+        "Clean ground-floor shared bathroom with bright ceramic tiles, seated toilet, shower, vanity sink, and good ventilation for 1F residents.",
+      facilities: ["Seated Toilet", "Shower", "Non-Slip Floor Tiles"],
+    },
+  },
+  "ar-cuci-1f": {
+    id: {
+      name: "Area Cuci & Utilitas Belakang Lantai 1",
+      description:
+        "Area cuci dan utilitas belakang di lantai 1 lengkap dengan mesin cuci bersama dan rak jemur lipat.",
+      facilities: ["Mesin Cuci Bersama", "Rak Jemur Lipat", "Ventilasi Nako"],
+    },
+    en: {
+      name: "1F Rear Laundry & Utility Area",
+      description:
+        "Ground-floor rear utility space equipped with a shared washing machine, folding drying rack, and grilled ventilation window.",
+      facilities: ["Shared Washing Machine", "Folding Drying Rack", "Louver Vent"],
+    },
+  },
+  "ar-balkon-2f": {
     id: {
       name: "Balkon Depan Lantai 2",
       description:
-        "Balkon teduh lantai dua dengan pagar besi horizontal dan tanaman pot yang menghadap halaman depan.",
+        "Balkon teduh lantai 2 dengan railing besi pipa horizontal dan tanaman pot hijau menghadap halaman depan, pohon sukun, dan kanopi carport.",
       facilities: [
-        "Pagar Besi Horizontal",
-        "Tanaman Pot",
+        "Railing Besi Horizontal",
+        "Tanaman Pot Balkon",
         "Sirkulasi Udara Terbuka",
       ],
     },
     en: {
       name: "Second-Floor Front Balcony",
       description:
-        "Shaded second-floor balcony with horizontal steel railings and potted plants overlooking the front courtyard.",
+        "Shaded second-floor balcony with horizontal metal pipe railings and potted greenery overlooking the front courtyard, breadfruit tree, and curved canopy.",
       facilities: [
         "Horizontal Steel Railing",
-        "Potted Plants",
+        "Balcony Potted Plants",
         "Open-Air Ventilation",
       ],
     },
   },
-  "ar-ac-hall-2f": {
+  "ar-hall-2f": {
     id: {
-      name: "Koridor & Ruang Santai Lantai 2",
+      name: "Koridor & Ruang Santai Lantai 2 (Area Tipe AC)",
       description:
-        "Koridor lantai dua berkeramik krem yang menghubungkan tangga, pintu kaca menuju balkon depan, panel meteran listrik, serta akses ke kamar-kamar lantai atas.",
+        "Koridor dan ruang santai lantai 2 di ujung tangga beton dari lantai 1, menghubungkan balkon depan, panel meteran sub-kWh kamar AC, dapur bersama lantai 2 berkeramik marun, dan seluruh kamar Tipe AC.",
       facilities: [
         "Akses Balkon Depan",
         "Tangga ke Lantai 1",
         "Wi-Fi Repeater",
-        "Meteran kWh Mandiri",
+        "Meteran kWh Mandiri 2F",
       ],
     },
     en: {
-      name: "Second-Floor Corridor & Lounge",
+      name: "2F Corridor & Lounge (AC Wing)",
       description:
-        "Cream-tiled upper hallway connecting the main staircase, glass door to the front balcony, electric sub-meters, and all second-floor rooms.",
+        "Upper hallway at the top of the concrete stairs connecting the front balcony, 2F individual electric meters, the maroon-tiled 2F shared kitchen, and all second-floor AC rooms.",
       facilities: [
         "Front Balcony Access",
         "Stairs to 1F",
         "Wi-Fi Repeater",
-        "Individual Electric Meters",
+        "2F Electric Sub-Meters",
       ],
     },
   },
-  "ar-ac-hall-2f-back": {
+  "ar-dapur-2f": {
     id: {
-      name: "Lorong Belakang & Area Cuci Lantai 2",
+      name: "Dapur Bersama Lantai 2 (Keramik Marun & Kompor Gas)",
       description:
-        "Lorong belakang lantai dua dilengkapi tempat jemuran praktis yang menghubungkan kamar AC-203 dan AC-204.",
-      facilities: ["Area Jemuran", "Akses AC-203 & AC-204"],
+        "Dapur bersama dan ruang transisi lantai 2 berkeramik merah marun dilengkapi meja beton keramik putih dengan dua kompor gas, tiga tabung LPG 3kg di kolong meja, rak piring hijau 3 susun, rak lipat pink, wajan gantung, lemari kayu cermin, kipas angin plafon, rak jemur, serta jendela nako berteralis.",
+      facilities: [
+        "2 Kompor Gas & Tabung LPG",
+        "Meja Dapur Keramik Putih",
+        "Rak Piring & Peralatan Masak",
+        "Lemari Penyimpanan & Kipas Plafon",
+      ],
     },
     en: {
-      name: "2F Rear Corridor & Drying Corner",
+      name: "2F Shared Kitchen (Maroon Tile & Gas Stoves)",
       description:
-        "Upper rear passage with a convenient clothes-drying rack serving rooms AC-203 and AC-204.",
-      facilities: ["Drying Area", "Access to AC-203 & AC-204"],
+        "Maroon-tiled second-floor shared kitchen featuring a white-tiled concrete counter with twin gas stoves, three 3kg LPG cylinders below, dish racks, cookware, mirrored wood storage cabinet, ceiling fan, drying rack, and grilled louver window.",
+      facilities: [
+        "Dual Gas Stoves & LPG",
+        "White-Tiled Kitchen Counter",
+        "Dish Rack & Cookware",
+        "Storage & Ceiling Fan",
+      ],
     },
   },
   "ar-ac-201": {
     id: {
-      name: "Kamar AC-201 · Putri (Lantai 2 Depan)",
+      name: "Kamar AC-201 · Tipe AC (Lantai 2 Depan)",
       description:
-        "Kamar lantai dua hadap depan dengan jendela tinggi yang terang, lantai keramik merah marun, AC split, kipas plafon, ranjang single, meja samping, lemari tanam, dan kamar mandi dalam.",
+        "Kamar Tipe AC di lantai 2 hadap depan dengan jendela kaca tinggi di atas kanopi carport, lantai keramik merah marun, AC Split, kipas angin plafon, ranjang kayu sprei floral, meja samping toska, lemari kayu built-in bertirai, dan kamar mandi dalam.",
       facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
+        "Tipe AC (Lantai 2)",
+        "AC Split & Kipas Plafon",
         "Jendela Depan Terang",
-        "Lemari Kayu Tanam",
+        "Lemari Kayu Built-in",
         "Kamar Mandi Dalam",
         "Wi-Fi",
       ],
     },
     en: {
-      name: "Room AC-201 · Women's AC (2F Front)",
+      name: "Room AC-201 · AC Type (2F Front)",
       description:
-        "Front-facing second-floor room with tall daylight windows above the canopy, maroon tiles, split AC, ceiling fan, single bed, side table, built-in wardrobe, and en-suite bathroom.",
+        "Front-facing second-floor AC room with tall daylight window above the curved canopy, maroon ceramic tiles, split AC, ceiling fan, floral single bed, teal side table, built-in wood wardrobe, and private en-suite bathroom.",
       facilities: [
-        "Split AC",
-        "Ceiling Fan",
+        "AC Type (2nd Floor)",
+        "Split AC & Ceiling Fan",
         "Bright Front Window",
         "Built-in Wood Wardrobe",
         "En-Suite Bathroom",
@@ -669,26 +699,26 @@ const ROOM_COPY: Record<string, Record<Locale, LocalizedRoomCopy>> = {
   },
   "ar-ac-202": {
     id: {
-      name: "Kamar AC-202 · Putri (Lantai 2 Tengah)",
+      name: "Kamar AC-202 · Tipe AC (Lantai 2 Tengah)",
       description:
-        "Kamar lantai dua posisi tengah yang sejuk dan privat dengan AC split, kipas plafon, ranjang single, meja samping, lemari tanam, dan kamar mandi dalam.",
+        "Kamar Tipe AC lantai 2 posisi tengah yang sejuk dan privat dengan lantai keramik merah marun, AC Split, kipas angin plafon, ranjang single sprei floral, meja samping toska, lemari kayu built-in, jendela berkasa hijau tua, dan kamar mandi dalam.",
       facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
-        "Ranjang Single",
-        "Lemari Kayu Tanam",
+        "Tipe AC (Lantai 2)",
+        "AC Split & Kipas Plafon",
+        "Ranjang Single Floral",
+        "Lemari Kayu Built-in",
         "Kamar Mandi Dalam",
         "Wi-Fi",
       ],
     },
     en: {
-      name: "Room AC-202 · Women's AC (2F Middle)",
+      name: "Room AC-202 · AC Type (2F Middle)",
       description:
-        "Private mid-floor room on the second level with split AC, ceiling fan, single bed, side table, built-in wardrobe, and en-suite bathroom.",
+        "Private mid-corridor second-floor AC room featuring maroon ceramic tiles, split AC, ceiling fan, floral single bed, side table, built-in wood closet, screened window, and en-suite bathroom.",
       facilities: [
-        "Split AC",
-        "Ceiling Fan",
-        "Single Bed",
+        "AC Type (2nd Floor)",
+        "Split AC & Ceiling Fan",
+        "Floral Single Bed",
         "Built-in Wood Wardrobe",
         "En-Suite Bathroom",
         "Wi-Fi",
@@ -697,336 +727,30 @@ const ROOM_COPY: Record<string, Record<Locale, LocalizedRoomCopy>> = {
   },
   "ar-ac-203": {
     id: {
-      name: "Kamar AC-203 · Putri (Lantai 2 Belakang Timur)",
+      name: "Kamar AC-203 · Tipe AC (Lantai 2 Belakang)",
       description:
-        "Kamar lantai dua sisi belakang timur yang tenang, dilengkapi AC split, kipas plafon, jendela berkasa, ranjang single, lemari kayu tanam, dan kamar mandi dalam.",
+        "Kamar Tipe AC lantai 2 sisi belakang dengan akses langsung ke dapur bersama keramik marun lantai 2. Dilengkapi pintu kayu berventilasi kaca atas, lemari kayu built-in bertirai putih, meja samping toska, ranjang single sprei floral, AC Split, kipas plafon, jendela tinggi berkasa hijau tua, dan kamar mandi dalam.",
       facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
-        "Lemari Kayu Tanam",
+        "Tipe AC (Lantai 2)",
+        "AC Split & Kipas Plafon",
+        "Lemari Kayu Built-in & Tirai",
+        "Akses Langsung Dapur 2F",
         "Kamar Mandi Dalam",
         "Wi-Fi",
       ],
     },
     en: {
-      name: "Room AC-203 · Women's AC (2F Rear East)",
+      name: "Room AC-203 · AC Type (2F Rear)",
       description:
-        "Quiet rear-east second-floor room with split AC, ceiling fan, screened window, single bed, built-in wood wardrobe, and en-suite bathroom.",
+        "Rear second-floor AC room opening directly onto the maroon-tiled 2F shared kitchen. Features a wood transom door, curtained built-in wood wardrobe, teal side table, floral single bed, split AC, ceiling fan, tall screened window, and en-suite bathroom.",
       facilities: [
-        "Split AC",
-        "Ceiling Fan",
+        "AC Type (2nd Floor)",
+        "Split AC & Ceiling Fan",
         "Built-in Wood Wardrobe",
+        "Direct 2F Kitchen Access",
         "En-Suite Bathroom",
         "Wi-Fi",
       ],
-    },
-  },
-  "ar-ac-204": {
-    id: {
-      name: "Kamar AC-204 · Putri (Lantai 2 Belakang Barat)",
-      description:
-        "Kamar lantai dua sisi belakang barat berukuran lebih lega (13 m²) dengan keramik marun, AC split, kipas plafon, ranjang single, meja samping, lemari tanam, jendela berkasa, dan kamar mandi dalam.",
-      facilities: [
-        "AC Split",
-        "Kipas Angin Plafon",
-        "Ukuran Lebih Lega (13 m²)",
-        "Lemari Kayu Tanam",
-        "Kamar Mandi Dalam",
-        "Wi-Fi",
-      ],
-    },
-    en: {
-      name: "Room AC-204 · Women's AC (2F Rear West)",
-      description:
-        "Larger rear-west room (13 m²) on the second floor featuring maroon tile flooring, split AC, ceiling fan, single bed, side table, built-in wardrobe, screened window, and en-suite bathroom.",
-      facilities: [
-        "Split AC",
-        "Ceiling Fan",
-        "Larger Floorplan (13 m²)",
-        "Built-in Wood Wardrobe",
-        "En-Suite Bathroom",
-        "Wi-Fi",
-      ],
-    },
-  },
-
-  // ---- Kost Achmad Raihan — Tipe Non-AC ----
-  "ar-nac-parkir": {
-    id: {
-      name: "Halaman Depan, Pagar Hijau & Parkir Berkanopi",
-      description:
-        "Halaman depan berpagar besi lipat hijau tua dengan kanopi polikarbonat lengkung untuk parkir motor teduh, pepohonan di sisi kiri, serta akses langsung ke pintu utama.",
-      facilities: [
-        "Pagar Besi Lipat Hijau",
-        "Kanopi Lengkung Polikarbonat",
-        "Parkir Sepeda Motor",
-        "Rak Sepatu",
-      ],
-    },
-    en: {
-      name: "Front Yard, Green Gate & Covered Parking",
-      description:
-        "Front courtyard secured by a dark-green steel folding gate with a curved polycarbonate canopy for shaded motorbike parking, mature trees on the left, and main entrance access.",
-      facilities: [
-        "Green Steel Folding Gate",
-        "Curved Polycarbonate Canopy",
-        "Motorbike Parking",
-        "Shoe Rack",
-      ],
-    },
-  },
-  "ar-nac-hall-1f": {
-    id: {
-      name: "Ruang Makan Bersama, Dapur Bawah Tangga & Tangga 2F",
-      description:
-        "Ruang bersama berkeramik krem dengan meja makan kayu 4 kursi, dapur keramik putih di bawah tangga lengkap dengan kompor 2 tungku, tabung LPG, bak cuci piring, lemari piring gantung, tangga beton menuju lantai dua, serta meteran listrik di dinding koridor.",
-      facilities: [
-        "Meja Makan 4 Kursi",
-        "Dapur Keramik & Kompor",
-        "Bak Cuci & Lemari Piring",
-        "Tangga Besi Tempa & CCTV",
-        "Meteran kWh per Kamar",
-      ],
-    },
-    en: {
-      name: "Shared Dining Hall, Under-Stair Kitchen & Stairs",
-      description:
-        "Cream-tiled common hall with a 4-seat dining set, white-tiled under-stair kitchen featuring a two-burner stove, LPG cylinder, sink, overhead dish cabinet, concrete stairs with iron railing to 2F, and per-room electric sub-meters.",
-      facilities: [
-        "4-Seat Dining Table",
-        "Tiled Kitchen & Gas Stove",
-        "Sink & Dish Cabinet",
-        "Wrought-Iron Stairs & CCTV",
-        "Per-Room Electric Meters",
-      ],
-    },
-  },
-  "ar-nac-101": {
-    id: {
-      name: "Kamar N-101 · Putra Non-AC (Lantai 1 Depan)",
-      description:
-        "Kamar lantai satu dekat ruang makan depan dengan pintu kayu, jendela nako kaca berteralis dan gorden krem, ventilasi kasa atas, spring bed, lemari kayu 2 pintu bercermin, meja belajar dengan kursi putar, gantungan baju dinding, dan kipas angin.",
-      facilities: [
-        "Spring Bed & Dipan",
-        "Lemari Kayu 2 Pintu + Cermin",
-        "Meja Belajar & Kursi Putar",
-        "Jendela Nako Berteralis",
-        "Kipas Angin & Wi-Fi",
-      ],
-    },
-    en: {
-      name: "Room N-101 · Men's Non-AC (1F Front)",
-      description:
-        "First-floor room near the front dining area with a dark-wood door, grilled glass louver windows with cream curtains, upper mesh vents, spring bed, 2-door mirrored wardrobe, study desk with swivel chair, wall hooks, and fan.",
-      facilities: [
-        "Spring Bed & Frame",
-        "2-Door Mirrored Wardrobe",
-        "Study Desk & Swivel Chair",
-        "Grilled Louver Window",
-        "Fan & Wi-Fi",
-      ],
-    },
-  },
-  "ar-nac-102": {
-    id: {
-      name: "Kamar N-102 · Putra Non-AC (Lantai 1 Tengah)",
-      description:
-        "Kamar lantai satu menghadap ruang makan dan dapur bawah tangga. Dilengkapi spring bed dengan sandaran empuk, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, gantungan baju dinding, jendela nako bergorden, dan kipas angin dinding.",
-      facilities: [
-        "Spring Bed Lengkap",
-        "Lemari Kayu 2 Pintu + Cermin",
-        "Meja Belajar & Kursi Putar",
-        "Jendela Nako & Gorden",
-        "Kipas Angin & Wi-Fi",
-      ],
-    },
-    en: {
-      name: "Room N-102 · Men's Non-AC (1F Middle)",
-      description:
-        "Ground-floor room facing the shared dining area and under-stair kitchen. Furnished with an upholstered spring bed, honey-brown 2-door mirrored wardrobe, study desk with black swivel chair, wall coat hooks, curtained louver windows, and a wall fan.",
-      facilities: [
-        "Furnished Spring Bed",
-        "2-Door Mirrored Wardrobe",
-        "Study Desk & Swivel Chair",
-        "Curtained Louver Window",
-        "Wall Fan & Wi-Fi",
-      ],
-    },
-  },
-  "ar-nac-back-1f": {
-    id: {
-      name: "Lorong Belakang & Akses KM Lantai 1",
-      description:
-        "Lorong di sudut belakang dapur menuju kamar mandi bersama lantai satu dan area cuci belakang.",
-      facilities: ["Akses KM Lantai 1", "Akses Area Cuci"],
-    },
-    en: {
-      name: "1F Rear Passage & Bath Access",
-      description:
-        "Rear corridor off the kitchen leading to the ground-floor shared bathroom and laundry area.",
-      facilities: ["1F Bathroom Access", "Laundry Yard Access"],
-    },
-  },
-  "ar-nac-bath-1f": {
-    id: {
-      name: "Kamar Mandi Bersama Lantai 1",
-      description:
-        "Kamar mandi bersama lantai satu berkeramik terang dengan kloset duduk, shower, dan sirkulasi udara yang lancar.",
-      facilities: ["Kloset Duduk", "Shower", "Keramik Antiselip"],
-    },
-    en: {
-      name: "First-Floor Shared Bathroom",
-      description:
-        "Clean ground-floor shared bathroom with bright wall tiles, seated toilet, shower, and good ventilation.",
-      facilities: ["Seated Toilet", "Shower", "Non-Slip Floor Tiles"],
-    },
-  },
-  "ar-nac-laundry-1f": {
-    id: {
-      name: "Area Cuci & Utilitas Belakang",
-      description:
-        "Area cuci belakang lantai satu yang dilengkapi mesin cuci bersama dan rak jemur lipat.",
-      facilities: ["Mesin Cuci Bersama", "Area Cuci"],
-    },
-    en: {
-      name: "Rear Laundry & Utility Area",
-      description:
-        "Ground-floor rear utility area equipped with a shared washing machine and folding drying rack.",
-      facilities: ["Shared Washing Machine", "Laundry Area"],
-    },
-  },
-  "ar-nac-hall-2f": {
-    id: {
-      name: "Koridor & Ruang Santai Lantai 2",
-      description:
-        "Koridor lantai dua di ujung tangga beton yang menghubungkan kamar lantai atas, balkon depan, kamar mandi lantai dua, dan area jemuran belakang.",
-      facilities: [
-        "Akses Balkon Depan",
-        "Tangga ke Lantai 1",
-        "Wi-Fi Repeater",
-        "Meteran kWh Lantai 2",
-      ],
-    },
-    en: {
-      name: "Second-Floor Corridor & Lounge",
-      description:
-        "Upper hallway at the top of the concrete stairs linking second-floor rooms, the front balcony, 2F bathroom, and rear drying terrace.",
-      facilities: [
-        "Front Balcony Access",
-        "Stairs to 1F",
-        "Wi-Fi Repeater",
-        "2F Electric Meters",
-      ],
-    },
-  },
-  "ar-nac-balcony-2f": {
-    id: {
-      name: "Balkon Depan Lantai 2",
-      description:
-        "Balkon teduh lantai dua menghadap jalan depan dengan pagar besi horizontal putih dan tanaman pot.",
-      facilities: [
-        "Pagar Besi Horizontal",
-        "Teras Teduh Lantai 2",
-        "Tanaman Pot",
-      ],
-    },
-    en: {
-      name: "Second-Floor Front Balcony",
-      description:
-        "Shaded upper balcony facing the front street and canopy with white horizontal steel railings and potted plants.",
-      facilities: [
-        "Horizontal Steel Railing",
-        "Shaded 2F Terrace",
-        "Potted Plants",
-      ],
-    },
-  },
-  "ar-nac-201": {
-    id: {
-      name: "Kamar N-201 · Putra Non-AC (Lantai 2 Depan)",
-      description:
-        "Kamar lantai dua menghadap depan dengan pencahayaan alami yang baik, pintu kayu, jendela nako, spring bed, lemari cermin 2 pintu, meja belajar, dan kipas angin.",
-      facilities: [
-        "Spring Bed & Dipan",
-        "Lemari Kayu 2 Pintu + Cermin",
-        "Meja Belajar & Kursi Putar",
-        "Jendela Depan & Nako",
-        "Kipas Angin & Wi-Fi",
-      ],
-    },
-    en: {
-      name: "Room N-201 · Men's Non-AC (2F Front)",
-      description:
-        "Bright front-facing second-floor room with wood door, louver windows, spring bed, 2-door mirrored wardrobe, study desk with swivel chair, and fan.",
-      facilities: [
-        "Spring Bed & Frame",
-        "2-Door Mirrored Wardrobe",
-        "Study Desk & Swivel Chair",
-        "Front Louver Window",
-        "Fan & Wi-Fi",
-      ],
-    },
-  },
-  "ar-nac-202": {
-    id: {
-      name: "Kamar N-202 · Putra Non-AC (Lantai 2 Belakang)",
-      description:
-        "Kamar lantai dua di posisi tenang dekat area jemuran atas, lengkap dengan spring bed, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, jendela nako berteralis, dan kipas angin.",
-      facilities: [
-        "Spring Bed & Dipan",
-        "Lemari Kayu 2 Pintu + Cermin",
-        "Meja Belajar & Kursi Putar",
-        "Jendela Nako Berteralis",
-        "Kipas Angin & Wi-Fi",
-      ],
-    },
-    en: {
-      name: "Room N-202 · Men's Non-AC (2F Rear)",
-      description:
-        "Quiet rear second-floor room near the upper drying terrace, equipped with a spring bed, 2-door mirrored wardrobe, study desk with swivel chair, grilled louver window, and fan.",
-      facilities: [
-        "Spring Bed & Frame",
-        "2-Door Mirrored Wardrobe",
-        "Study Desk & Swivel Chair",
-        "Grilled Louver Window",
-        "Fan & Wi-Fi",
-      ],
-    },
-  },
-  "ar-nac-jemuran-2f": {
-    id: {
-      name: "Area Jemuran Lantai 2",
-      description:
-        "Teras jemuran terbuka di bagian belakang lantai dua dengan paparan sinar matahari dan aliran angin langsung.",
-      facilities: [
-        "Jemuran Pakaian",
-        "Sinar Matahari Langsung",
-        "Dekat KM Lantai 2",
-      ],
-    },
-    en: {
-      name: "Second-Floor Drying Terrace",
-      description:
-        "Open-air drying terrace at the back of the second floor with direct sunlight and natural airflow.",
-      facilities: [
-        "Clothes Drying Space",
-        "Direct Sunlight",
-        "Near 2F Bathroom",
-      ],
-    },
-  },
-  "ar-nac-bath-2f": {
-    id: {
-      name: "Kamar Mandi Bersama Lantai 2",
-      description:
-        "Kamar mandi bersama lantai dua dilengkapi kloset duduk, shower, dan keramik lantai antiselip.",
-      facilities: ["Kloset Duduk", "Shower", "Keramik Antiselip"],
-    },
-    en: {
-      name: "Second-Floor Shared Bathroom",
-      description:
-        "Upper-level shared bathroom fitted with a seated toilet, shower, and non-slip ceramic flooring.",
-      facilities: ["Seated Toilet", "Shower", "Non-Slip Floor Tiles"],
     },
   },
 };

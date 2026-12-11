@@ -1224,8 +1224,8 @@
     "name": "Kost Achmad Raihan — Tipe AC",
     "type": "boarding_house",
     "genderTag": "putri",
-    "tagline": "Kost putri 2 lantai ber-AC dengan dapur bersama, ruang makan, dan kamar mandi dalam di Wonokromo.",
-    "summary": "Kost khusus putri dua lantai di Wonokromo, Surabaya Selatan. Dilengkapi pagar besi penuh dan kanopi parkir motor yang teduh, ruang makan bersama lantai satu, dua area dapur lengkap dengan kompor gas, pengawasan CCTV di area tangga, serta tujuh kamar ber-AC dengan meteran listrik masing-masing dan kamar mandi dalam.",
+    "tagline": "Kamar kost putri Tipe AC di lantai 2 Kost Achmad Raihan dengan dapur keramik marun, balkon depan, dan kamar mandi dalam di Wonokromo.",
+    "summary": "Menempati lantai 2 bangunan dua lantai Kost Achmad Raihan di Wonokromo, Surabaya Selatan (satu gedung dengan Tipe Non-AC di lantai 1). Dilengkapi akses pagar besi hijau dan kanopi parkir motor bersama, ruang makan & dapur bawah tangga lantai 1, tangga besi tempa berteralis pengaman & CCTV, balkon depan, dapur bersama lantai 2 dengan dua kompor gas, serta tiga kamar ber-AC dengan lantai keramik marun, meteran listrik mandiri, dan kamar mandi dalam.",
     "address": "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
     "district": "Wonokromo, Surabaya",
     "mapEmbedQuery": "Wonokromo, Surabaya, Jawa Timur",
@@ -1235,83 +1235,96 @@
     "coverImage": "/kost-ac/04-foto-fasilitas-bersama.jpg",
     "gallery": [
       "/kost-ac/04-foto-fasilitas-bersama.jpg",
-      "/kost-ac/02-foto-bangunan.jpg",
-      "/kost-ac/01-foto-bangunan.jpg",
       "/kost-ac/03-foto-kamar.jpg",
       "/kost-ac/05-foto-lainnya.jpg",
-      "/kost-ac/06-foto-lainnya.jpg"
+      "/kost-ac/01-foto-bangunan.jpg",
+      "/kost-ac/06-foto-lainnya.jpg",
+      "/kost-ac/02-foto-bangunan.jpg"
     ],
     "highlights": [
-      "Rp 1.000.000 / Bulan · Split AC, Kipas Plafon & Meteran KWh Mandiri",
-      "Bangunan 2 Lantai · Pagar Besi Hijau, Kanopi Lengkung & CCTV Tangga",
-      "Ruang Makan Bersama, Dapur Bawah Tangga & Dapur Kompor Keramik",
+      "Lantai 2 (Tipe AC) · Split AC, Kipas Plafon & Meteran kWh Mandiri",
+      "Satu Rumah 2 Lantai dengan Tipe Non-AC (Lantai 1) · Tangga Berteralis & CCTV",
+      "Dapur Bersama Lantai 2 (2 Kompor Gas), Balkon Depan & Ruang Makan 1F",
       "Kamar Keramik Marun, Lemari Kayu Built-in & Kamar Mandi Dalam"
     ],
     "rules": [
-      "Khusus penghuni putri (tamu pria dilarang masuk kamar)",
-      "Menjaga kebersihan dapur bersama, kompor, dan ruang makan",
-      "Parkir sepeda motor rapi di dalam pagar hijau berkanopi",
+      "Khusus penghuni putri di area Lantai 2 (tamu pria dilarang masuk kamar)",
+      "Menjaga kebersihan dapur bersama lantai 2, ruang makan lantai 1, dan kompor",
+      "Parkir sepeda motor rapi di halaman depan berkanopi di dalam pagar hijau",
       "Pembayaran bulanan tepat waktu setiap awal periode"
     ],
-    "updatedAt": "2026-12-12T00:40:00.000Z",
+    "updatedAt": "2026-12-12T01:55:00.000Z",
     "building": {
       "lotWidth": 11,
-      "lotDepth": 17.6,
+      "lotDepth": 17.2,
       "floorHeight": 2.95,
       "floorCount": 2,
       "roofStyle": "stepped_modern_flat",
       "roofBounds": {
         "x": 0,
-        "z": -2.2,
-        "width": 9.2,
+        "z": -1.8,
+        "width": 9,
         "depth": 9.6
       },
       "exteriorWallColor": "#eceee9",
-      "accentWoodColor": "#6d3f28",
+      "accentWoodColor": "#5c3721",
       "roofColor": "#4b5159",
       "stairs": [
         {
           "fromFloor": 0,
           "toFloor": 1,
-          "x": -3.82,
-          "z": -2.05,
-          "width": 1.12,
-          "depth": 3.1,
-          "direction": "north",
-          "style": "kost_concrete_iron",
+          "x": -3.92,
+          "z": -2.85,
+          "width": 0.96,
+          "depth": 2.8,
+          "direction": "east",
+          "style": "l_wrought_iron",
           "railingSide": "right"
         }
       ],
       "exteriorElements": {
-        "kostAcCompound": true
+        "kostAchmadRaihanCompound": true,
+        "trees": [
+          {
+            "x": -4.1,
+            "z": -7.1,
+            "scale": 0.95
+          },
+          {
+            "x": 4.1,
+            "z": -7.2,
+            "scale": 0.9
+          }
+        ]
       },
       "rooms": [
         {
-          "id": "ar-ac-porch",
-          "code": "TERAS",
-          "name": "Carport Berkanopi Lengkung & Pagar Hijau",
+          "id": "ar-parkir",
+          "code": "PARKIR",
+          "name": "Halaman Depan, Pagar Hijau & Parkir Berkanopi",
           "floor": 0,
           "category": "terrace",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 35,
-          "description": "Halaman carport beton berpagar besi lipat hijau penuh, dilengkapi kanopi polikarbonat coklat melengkung di sisi kanan, pohon sukun rindang di sisi kiri, serta area parkir motor yang teduh dan aman.",
+          "areaSqm": 32,
+          "description": "Halaman carport beton berpagar besi lipat hijau tua dengan kanopi polikarbonat lengkung cokelat transparan di sisi kanan untuk parkir motor teduh, pohon sukun rindang di sisi kiri, serta akses pintu utama bersama untuk lantai 1 (Non-AC) dan lantai 2 (AC).",
           "facilities": [
             "Pagar Besi Lipat Hijau",
             "Kanopi Polikarbonat Lengkung",
             "Parkir Motor Teduh",
-            "Pohon Teduh & Pot Tanaman"
+            "Pohon Peneduh & Rak Sepatu"
           ],
           "photos": [
-            "/kost-ac/04-foto-fasilitas-bersama.jpg"
+            "/kost-ac/04-foto-fasilitas-bersama.jpg",
+            "/kost-non-ac/04-foto.jpg"
           ],
           "bounds": {
             "x": 0,
-            "z": 4.5,
-            "width": 9.2,
-            "depth": 3.8
+            "z": 4.8,
+            "width": 9,
+            "depth": 3.6
           },
           "floorMaterial": "concrete_paver",
           "openSides": [
@@ -1325,180 +1338,817 @@
           "furniture": [
             {
               "kind": "motorbike",
-              "x": 1.85,
-              "z": -0.15,
-              "rotationY": 0.12,
-              "color": "#1f2937"
+              "x": 1.65,
+              "z": -0.1,
+              "rotationY": 0.1,
+              "color": "#1e3a5f"
             },
             {
               "kind": "motorbike",
-              "x": 3.25,
-              "z": 0.1,
-              "rotationY": -0.15,
-              "color": "#7c2d12"
+              "x": 3.05,
+              "z": 0.05,
+              "rotationY": -0.14,
+              "color": "#991b1b"
             },
             {
               "kind": "shoe_rack",
-              "x": -0.3,
-              "z": -1.45,
+              "x": -0.45,
+              "z": -1.35,
               "rotationY": 0
             },
             {
               "kind": "plant",
-              "x": -3.95,
-              "z": -1.35
+              "x": -3.7,
+              "z": -1.1
             }
           ],
           "walkPoint": {
             "x": 0.6,
-            "z": 5.1,
+            "z": 5.2,
             "lookAtX": -1.2,
-            "lookAtZ": 0.2
+            "lookAtZ": 0.5
           },
           "connectedRoomIds": [
-            "ar-ac-hall-1f"
+            "ar-hall-1f"
           ]
         },
         {
-          "id": "ar-ac-hall-1f",
+          "id": "ar-hall-1f",
           "code": "RUANG-1F",
-          "name": "Ruang Makan Bersama, Tangga & Kitchenette",
+          "name": "Ruang Makan Bersama, Dapur Bawah Tangga & Tangga 2F",
           "floor": 0,
           "category": "dining",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 36,
-          "description": "Ruang bersama lantai 1 berkeramik krem dengan meja makan kayu 4 kursi bertaplak floral & kaca, deretan pintu kayu dan jendela nako berteralis beserta meteran KWh mandiri, tangga beton ber-railing besi tempa dengan CCTV, serta kitchenette kompak di bawah tangga.",
+          "areaSqm": 35,
+          "description": "Ruang bersama lantai 1 berkeramik krem dengan meja makan kayu 4 kursi bertaplak floral lapis kaca, dapur keramik putih bawah tangga lengkap dengan kompor 2 tungku, tabung LPG, sink bertirai marun, lemari piring gantung, deretan meteran sub-kWh di dinding koridor kamar Non-AC, serta tangga beton berpagar besi tempa dengan teralis pengaman dan CCTV menuju lantai 2 (Tipe AC).",
           "facilities": [
             "Meja Makan 4 Kursi",
-            "Kitchenette Bawah Tangga",
-            "CCTV Area Tangga",
-            "Meteran KWh per Kamar"
+            "Dapur Keramik Bawah Tangga",
+            "Tangga Besi Tempa & CCTV",
+            "Teralis Pengaman Lantai 2",
+            "Meteran kWh Per Kamar"
           ],
           "photos": [
-            "/kost-ac/02-foto-bangunan.jpg",
-            "/kost-ac/04-foto-fasilitas-bersama.jpg"
+            "/kost-non-ac/02-foto.jpg",
+            "/kost-ac/02-foto-bangunan.jpg"
           ],
           "bounds": {
             "x": -1.8,
-            "z": -0.6,
-            "width": 5.6,
+            "z": -0.2,
+            "width": 5.4,
             "depth": 6.4
           },
           "floorMaterial": "tile_cream",
-          "wallColor": "#eff1ed",
+          "wallColor": "#f0f2ef",
+          "openSides": [
+            "east"
+          ],
           "openings": [
             {
               "side": "south",
-              "type": "door_transom",
-              "offset": 0.6,
-              "width": 1.05,
-              "height": 2.15,
-              "frameColor": "#5c3420",
-              "doorColor": "#6d3f28"
+              "type": "door",
+              "offset": 0.65,
+              "width": 1.15,
+              "height": 2.12,
+              "frameColor": "#5c3721",
+              "doorColor": "#5a3520",
+              "hasMeshTransom": true
             },
             {
               "side": "south",
               "type": "nako_grille",
-              "offset": -1.15,
-              "width": 1.55,
+              "offset": -1.2,
+              "width": 1.5,
               "height": 1.32,
-              "sillHeight": 0.88,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": -1.15,
-              "width": 0.86,
-              "height": 2.12,
-              "frameColor": "#5c3420",
-              "doorColor": "#6d3f28"
-            },
-            {
-              "side": "east",
-              "type": "nako_grille",
-              "offset": -2.25,
-              "width": 1.02,
-              "height": 1.24,
-              "sillHeight": 0.92,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": 2.05,
-              "width": 0.86,
-              "height": 2.12,
-              "frameColor": "#5c3420",
-              "doorColor": "#6d3f28"
-            },
-            {
-              "side": "east",
-              "type": "nako_grille",
-              "offset": 0.95,
-              "width": 1.02,
-              "height": 1.24,
-              "sillHeight": 0.92,
-              "frameColor": "#5c3420"
+              "sillHeight": 0.85,
+              "frameColor": "#5c3721"
             },
             {
               "side": "north",
               "type": "archway",
-              "offset": 2.15,
-              "width": 1,
-              "height": 2.18,
+              "offset": 2.05,
+              "width": 0.9,
+              "height": 2.15,
+              "frameColor": "#e8eae6"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "dining_non_ac_floral",
+              "x": 0.15,
+              "z": 0.25,
+              "rotationY": 0
+            },
+            {
+              "kind": "kitchen_non_ac_tiled",
+              "x": -0.05,
+              "z": -2.68,
+              "rotationY": 0
+            },
+            {
+              "kind": "kwh_meters_non_ac",
+              "x": 2.58,
+              "z": -0.05,
+              "rotationY": -1.5707963267948966
+            }
+          ],
+          "walkPoint": {
+            "x": -0.65,
+            "z": 1.65,
+            "lookAtX": -1.95,
+            "lookAtZ": -2.8
+          },
+          "connectedRoomIds": [
+            "ar-parkir",
+            "ar-n-101",
+            "ar-n-102",
+            "ar-blkg-1f",
+            "ar-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-n-101",
+          "code": "N-101",
+          "name": "Kamar N-101 · Tipe Non-AC (Lantai 1 Depan)",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Kamar Tipe Non-AC di lantai 1 dekat ruang makan depan dengan pintu kayu cokelat gelap, jendela nako kaca berteralis dan gorden krem, ventilasi kasa atas, spring bed sandaran tufted, lemari kayu madu 2 pintu bercermin, meja belajar bertaplak batik lengkap dengan kursi putar hitam, dan kipas angin dinding.",
+          "facilities": [
+            "Tipe Non-AC (Lantai 1)",
+            "Spring Bed & Dipan",
+            "Lemari Kayu 2 Pintu + Cermin",
+            "Meja Belajar & Kursi Putar",
+            "Jendela Nako Berteralis",
+            "Kipas Angin & Wi-Fi"
+          ],
+          "photos": [
+            "/kost-non-ac/03-foto.jpg",
+            "/kost-non-ac/01-foto.jpg"
+          ],
+          "bounds": {
+            "x": 2.7,
+            "z": 1.4,
+            "width": 3.6,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#eef0ee",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 0.75,
+              "width": 0.88,
+              "height": 2.1,
+              "frameColor": "#5c3721",
+              "doorColor": "#5a3520",
+              "hasMeshTransom": true
+            },
+            {
+              "side": "west",
+              "type": "nako_louver",
+              "offset": -0.3,
+              "width": 1.02,
+              "sillHeight": 0.72,
+              "height": 1.38,
+              "frameColor": "#5c3721",
+              "hasMeshTransom": true,
+              "curtainColor": "#e6e1cf"
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": 0.15,
+              "width": 1.25,
+              "sillHeight": 0.88,
+              "height": 1.25,
+              "frameColor": "#5c3721"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_non_ac_floral",
+              "x": 0.72,
+              "z": 1,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe_non_ac_mirror",
+              "x": -1.06,
+              "z": 1.26,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_batik_swivel",
+              "x": 1.46,
+              "z": -0.35,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_fan",
+              "x": 0.25,
+              "z": -1.52,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 1.6,
+            "z": 0.7,
+            "lookAtX": 3.5,
+            "lookAtZ": 2
+          },
+          "connectedRoomIds": [
+            "ar-hall-1f"
+          ]
+        },
+        {
+          "id": "ar-n-102",
+          "code": "N-102",
+          "name": "Kamar N-102 · Tipe Non-AC (Lantai 1 Tengah)",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Kamar Tipe Non-AC lantai 1 menghadap ruang makan dan dapur bawah tangga. Dilengkapi spring bed dengan sandaran empuk, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, jendela nako bergorden krem, ventilasi kasa, dan kipas angin dinding.",
+          "facilities": [
+            "Tipe Non-AC (Lantai 1)",
+            "Spring Bed & Dipan",
+            "Lemari Kayu 2 Pintu + Cermin",
+            "Meja Belajar & Kursi Putar",
+            "Jendela Nako & Gorden",
+            "Kipas Angin & Wi-Fi"
+          ],
+          "photos": [
+            "/kost-non-ac/03-foto.jpg",
+            "/kost-non-ac/01-foto.jpg"
+          ],
+          "bounds": {
+            "x": 2.7,
+            "z": -1.8,
+            "width": 3.6,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#eef0ee",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": 0.75,
+              "width": 0.88,
+              "height": 2.1,
+              "frameColor": "#5c3721",
+              "doorColor": "#5a3520",
+              "hasMeshTransom": true
+            },
+            {
+              "side": "west",
+              "type": "nako_louver",
+              "offset": -0.3,
+              "width": 1.02,
+              "sillHeight": 0.72,
+              "height": 1.38,
+              "frameColor": "#5c3721",
+              "hasMeshTransom": true,
+              "curtainColor": "#e6e1cf"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_non_ac_floral",
+              "x": 0.72,
+              "z": 1,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe_non_ac_mirror",
+              "x": -1.06,
+              "z": 1.26,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_batik_swivel",
+              "x": 1.46,
+              "z": -0.35,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_fan",
+              "x": 0.25,
+              "z": -1.52,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 1.6,
+            "z": -2.5,
+            "lookAtX": 3.5,
+            "lookAtZ": -1.2
+          },
+          "connectedRoomIds": [
+            "ar-hall-1f"
+          ]
+        },
+        {
+          "id": "ar-n-103",
+          "code": "N-103",
+          "name": "Kamar N-103 · Tipe Non-AC (Lantai 1 Belakang)",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "occupied",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Kamar Tipe Non-AC lantai 1 di sisi belakang yang tenang dengan akses dekat ke kamar mandi bersama dan area cuci lantai 1. Dilengkapi spring bed, lemari kayu 2 pintu bercermin, meja belajar dengan kursi putar, jendela nako berteralis, dan kipas angin dinding.",
+          "facilities": [
+            "Tipe Non-AC (Lantai 1)",
+            "Spring Bed & Dipan",
+            "Lemari Kayu 2 Pintu + Cermin",
+            "Meja Belajar & Kursi Putar",
+            "Dekat KM & Area Cuci 1F",
+            "Kipas Angin & Wi-Fi"
+          ],
+          "photos": [
+            "/kost-non-ac/03-foto.jpg",
+            "/kost-non-ac/01-foto.jpg"
+          ],
+          "bounds": {
+            "x": 2.7,
+            "z": -5,
+            "width": 3.6,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#eef0ee",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -0.4,
+              "width": 0.88,
+              "height": 2.1,
+              "frameColor": "#5c3721",
+              "doorColor": "#5a3520",
+              "hasMeshTransom": true
+            },
+            {
+              "side": "west",
+              "type": "nako_louver",
+              "offset": 0.65,
+              "width": 0.96,
+              "sillHeight": 0.72,
+              "height": 1.38,
+              "frameColor": "#5c3721",
+              "hasMeshTransom": true,
+              "curtainColor": "#e6e1cf"
+            },
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": 0.55,
+              "width": 1.05,
+              "sillHeight": 0.9,
+              "height": 1.2,
+              "frameColor": "#5c3721"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_non_ac_floral",
+              "x": 0.72,
+              "z": 1,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe_non_ac_mirror",
+              "x": -1.06,
+              "z": 1.26,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_batik_swivel",
+              "x": 1.46,
+              "z": -0.35,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_fan",
+              "x": 0.25,
+              "z": -1.52,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 1.6,
+            "z": -4.7,
+            "lookAtX": 3.5,
+            "lookAtZ": -5.5
+          },
+          "connectedRoomIds": [
+            "ar-blkg-1f"
+          ]
+        },
+        {
+          "id": "ar-blkg-1f",
+          "code": "BLKG-1F",
+          "name": "Lorong Belakang & Akses KM Lantai 1",
+          "floor": 0,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 6,
+          "description": "Lorong penghubung di belakang dapur lantai 1 menuju kamar N-103, kamar mandi bersama lantai 1, dan area cuci belakang.",
+          "facilities": [
+            "Wastafel Bersama",
+            "Akses KM Lantai 1",
+            "Akses Area Cuci"
+          ],
+          "photos": [
+            "/kost-non-ac/02-foto.jpg"
+          ],
+          "bounds": {
+            "x": -0.1,
+            "z": -5,
+            "width": 2,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#eef0ee",
+          "openSides": [
+            "south",
+            "east",
+            "west"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": 0,
+              "width": 0.9,
+              "sillHeight": 1,
+              "height": 1.1,
+              "frameColor": "#5c3721"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "wastafel_wall",
+              "x": 0,
+              "z": -1.48,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 0.05,
+            "z": -4.65,
+            "lookAtX": -1.8,
+            "lookAtZ": -4.65
+          },
+          "connectedRoomIds": [
+            "ar-hall-1f",
+            "ar-n-103",
+            "ar-km-1f",
+            "ar-cuci-1f"
+          ]
+        },
+        {
+          "id": "ar-km-1f",
+          "code": "KM-1F",
+          "name": "Kamar Mandi Bersama Lantai 1",
+          "floor": 0,
+          "category": "bathroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 5,
+          "description": "Kamar mandi bersama lantai 1 berkeramik terang dengan kloset duduk, shower, wastafel, dan sirkulasi udara lancar untuk penghuni lantai 1.",
+          "facilities": [
+            "Kloset Duduk",
+            "Shower",
+            "Keramik Antiselip"
+          ],
+          "photos": [
+            "/kost-non-ac/02-foto.jpg"
+          ],
+          "bounds": {
+            "x": -2.8,
+            "z": -4.2,
+            "width": 3.4,
+            "depth": 1.6
+          },
+          "floorMaterial": "tile_slate",
+          "wallColor": "#e8eae8",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "east",
+              "type": "door",
+              "offset": 0,
+              "width": 0.78,
+              "height": 2.02,
+              "frameColor": "#eceee9",
+              "doorColor": "#e6e8e4"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "toilet",
+              "x": -1.15,
+              "z": -0.32,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": -0.2,
+              "z": -0.35
+            },
+            {
+              "kind": "vanity_sink",
+              "x": 0.85,
+              "z": -0.52,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": -1.75,
+            "z": -4.2,
+            "lookAtX": -3.6,
+            "lookAtZ": -4.3
+          },
+          "connectedRoomIds": [
+            "ar-blkg-1f"
+          ]
+        },
+        {
+          "id": "ar-cuci-1f",
+          "code": "CUCI-1F",
+          "name": "Area Cuci & Utilitas Belakang Lantai 1",
+          "floor": 0,
+          "category": "utility",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 5,
+          "description": "Area cuci dan utilitas belakang di lantai 1 lengkap dengan mesin cuci bersama dan rak jemur lipat.",
+          "facilities": [
+            "Mesin Cuci Bersama",
+            "Rak Jemur Lipat",
+            "Ventilasi Nako"
+          ],
+          "photos": [
+            "/kost-non-ac/02-foto.jpg"
+          ],
+          "bounds": {
+            "x": -2.8,
+            "z": -5.8,
+            "width": 3.4,
+            "depth": 1.6
+          },
+          "floorMaterial": "concrete_warm",
+          "wallColor": "#e8eae8",
+          "openSides": [
+            "south",
+            "east"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": -0.2,
+              "width": 1.3,
+              "sillHeight": 0.95,
+              "height": 1.15,
+              "frameColor": "#5c3721"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "washing_machine",
+              "x": -1.1,
+              "z": -0.35,
+              "rotationY": 0
+            },
+            {
+              "kind": "drying_rack",
+              "x": 0.45,
+              "z": -0.15,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": -1.75,
+            "z": -5.8,
+            "lookAtX": -3.6,
+            "lookAtZ": -5.8
+          },
+          "connectedRoomIds": [
+            "ar-blkg-1f"
+          ]
+        },
+        {
+          "id": "ar-balkon-2f",
+          "code": "BALKON-2F",
+          "name": "Balkon Depan Lantai 2",
+          "floor": 1,
+          "category": "balcony",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 8,
+          "description": "Balkon teduh lantai 2 dengan railing besi pipa horizontal dan tanaman pot hijau menghadap halaman depan, pohon sukun, dan kanopi carport.",
+          "facilities": [
+            "Railing Besi Horizontal",
+            "Tanaman Pot Balkon",
+            "Sirkulasi Udara Terbuka"
+          ],
+          "photos": [
+            "/kost-ac/04-foto-fasilitas-bersama.jpg",
+            "/kost-non-ac/04-foto.jpg"
+          ],
+          "bounds": {
+            "x": -1.8,
+            "z": 2.3,
+            "width": 5.4,
+            "depth": 1.4
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#e6e8e4",
+          "openSides": [
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "railingSides": [
+            "south",
+            "west"
+          ],
+          "railingStyle": "horizontal_bars",
+          "openings": [],
+          "furniture": [
+            {
+              "kind": "plant",
+              "x": -2.15,
+              "z": 0.36
+            },
+            {
+              "kind": "plant",
+              "x": -0.65,
+              "z": 0.36
+            },
+            {
+              "kind": "plant",
+              "x": 0.8,
+              "z": 0.36
+            },
+            {
+              "kind": "patio_set",
+              "x": 1.75,
+              "z": 0.05,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": -1.6,
+            "z": 2.3,
+            "lookAtX": -1.6,
+            "lookAtZ": 5.8
+          },
+          "connectedRoomIds": [
+            "ar-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-hall-2f",
+          "code": "HALL-2F",
+          "name": "Koridor & Ruang Santai Lantai 2 (Area Tipe AC)",
+          "floor": 1,
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 27,
+          "description": "Koridor dan ruang santai lantai 2 di ujung tangga beton dari lantai 1, menghubungkan balkon depan, panel meteran sub-kWh kamar AC, dapur bersama lantai 2 berkeramik marun, dan seluruh kamar Tipe AC.",
+          "facilities": [
+            "Akses Balkon Depan",
+            "Tangga ke Lantai 1",
+            "Wi-Fi Repeater",
+            "Meteran kWh Mandiri 2F"
+          ],
+          "photos": [
+            "/kost-ac/04-foto-fasilitas-bersama.jpg",
+            "/kost-ac/02-foto-bangunan.jpg"
+          ],
+          "bounds": {
+            "x": -1.8,
+            "z": -0.9,
+            "width": 5.4,
+            "depth": 5
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#eff1ed",
+          "openSides": [
+            "east"
+          ],
+          "openings": [
+            {
+              "side": "south",
+              "type": "sliding_glass",
+              "offset": 0.65,
+              "width": 1.9,
+              "height": 2.15,
+              "frameColor": "#2b3038"
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": -1.3,
+              "width": 1.5,
+              "height": 1.38,
+              "sillHeight": 0.78
+            },
+            {
+              "side": "north",
+              "type": "archway",
+              "offset": 1.8,
+              "width": 1.3,
+              "height": 2.2,
               "frameColor": "#e6e5e0"
             }
           ],
           "furniture": [
             {
-              "kind": "dining_set_floral",
-              "x": 0.25,
-              "z": 0.45,
+              "kind": "sofa",
+              "x": -1.25,
+              "z": 0.35,
+              "rotationY": 1.5707963267948966,
+              "color": "#9c8d7a"
+            },
+            {
+              "kind": "coffee_table",
+              "x": -0.2,
+              "z": 0.35,
               "rotationY": 1.5707963267948966
             },
             {
-              "kind": "understair_kitchenette",
-              "x": -0.25,
-              "z": -2.86,
-              "rotationY": 0
-            },
-            {
               "kind": "kwh_meters",
-              "x": 2.71,
-              "z": -0.1,
+              "x": 2.58,
+              "z": 0.55,
               "rotationY": -1.5707963267948966
             }
           ],
           "walkPoint": {
-            "x": -0.6,
-            "z": 1.5,
-            "lookAtX": -2.1,
-            "lookAtZ": -2.8
+            "x": -0.35,
+            "z": -0.5,
+            "lookAtX": -0.6,
+            "lookAtZ": 2.6
           },
           "connectedRoomIds": [
-            "ar-ac-porch",
-            "ar-ac-101",
-            "ar-ac-102",
-            "ar-ac-kitchen",
-            "ar-ac-hall-2f"
+            "ar-hall-1f",
+            "ar-balkon-2f",
+            "ar-ac-201",
+            "ar-ac-202",
+            "ar-dapur-2f"
           ]
         },
         {
-          "id": "ar-ac-kitchen",
-          "code": "DAPUR",
-          "name": "Dapur Bersama Keramik Marun & Kompor Gas",
-          "floor": 0,
+          "id": "ar-dapur-2f",
+          "code": "DAPUR-2F",
+          "name": "Dapur Bersama Lantai 2 (Keramik Marun & Kompor Gas)",
+          "floor": 1,
           "category": "kitchen",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 18,
-          "description": "Dapur belakang dan ruang transisi berkeramik merah marun dilengkapi meja beton keramik putih dengan dua kompor gas, tiga tabung LPG 3kg di kolong meja, rak piring plastik 3 susun hijau, rak lipat pink, wajan gantung, lemari kayu cermin, kipas angin plafon, serta jendela teralis menghadap taman.",
+          "areaSqm": 17,
+          "description": "Dapur bersama dan ruang transisi lantai 2 berkeramik merah marun dilengkapi meja beton keramik putih dengan dua kompor gas, tiga tabung LPG 3kg di kolong meja, rak piring hijau 3 susun, rak lipat pink, wajan gantung, lemari kayu cermin, kipas angin plafon, rak jemur, serta jendela nako berteralis.",
           "facilities": [
             "2 Kompor Gas & Tabung LPG",
             "Meja Dapur Keramik Putih",
@@ -1511,30 +2161,17 @@
           ],
           "bounds": {
             "x": -1.8,
-            "z": -5.4,
-            "width": 5.6,
+            "z": -5,
+            "width": 5.4,
             "depth": 3.2
           },
           "floorMaterial": "tile_maroon",
           "wallColor": "#edf0ec",
+          "openSides": [
+            "south",
+            "east"
+          ],
           "openings": [
-            {
-              "side": "south",
-              "type": "archway",
-              "offset": 2.15,
-              "width": 1,
-              "height": 2.18,
-              "frameColor": "#e6e5e0"
-            },
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": -0.4,
-              "width": 0.92,
-              "height": 2.12,
-              "frameColor": "#5f3921",
-              "doorColor": "#7a4a2b"
-            },
             {
               "side": "west",
               "type": "nako_grille",
@@ -1543,19 +2180,28 @@
               "height": 1.3,
               "sillHeight": 0.86,
               "frameColor": "#252930"
+            },
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": 1.5,
+              "width": 0.9,
+              "height": 1.1,
+              "sillHeight": 1,
+              "frameColor": "#5c3420"
             }
           ],
           "furniture": [
             {
               "kind": "kost_kitchen_lpg",
-              "x": -1.15,
-              "z": -1.24,
+              "x": -1.1,
+              "z": -1.22,
               "rotationY": 0
             },
             {
               "kind": "wood_wardrobe_mirror",
               "x": 0.72,
-              "z": -1.24,
+              "z": -1.22,
               "rotationY": 0
             },
             {
@@ -1565,8 +2211,14 @@
             },
             {
               "kind": "doormat_striped",
-              "x": 2.38,
+              "x": 2.32,
               "z": 0.4,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "drying_rack",
+              "x": -1.7,
+              "z": 0.95,
               "rotationY": 1.5707963267948966
             }
           ],
@@ -1574,649 +2226,17 @@
             "x": 0.35,
             "z": -4.85,
             "lookAtX": -2.4,
-            "lookAtZ": -6.3
+            "lookAtZ": -6.1
           },
           "connectedRoomIds": [
-            "ar-ac-hall-1f",
-            "ar-ac-103"
-          ]
-        },
-        {
-          "id": "ar-ac-101",
-          "code": "AC-101",
-          "name": "Kamar AC-101 — Tipe AC Putri (Depan 1F)",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "available",
-          "monthlyRent": 1000000,
-          "deposit": 250000,
-          "areaSqm": 12,
-          "description": "Kamar putri lantai 1 dekat ruang makan dengan lantai keramik merah marun, AC Split, kipas angin plafon, ranjang kayu sprei floral, meja samping toska, lemari kayu built-in, jendela nako berteralis, dan kamar mandi dalam.",
-          "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
-            "Ranjang Single & Bantal Guling",
-            "Lemari Kayu Built-in",
-            "Kamar Mandi Dalam",
-            "Wi-Fi"
-          ],
-          "photos": [
-            "/kost-ac/03-foto-kamar.jpg",
-            "/kost-ac/05-foto-lainnya.jpg",
-            "/kost-ac/01-foto-bangunan.jpg"
-          ],
-          "bounds": {
-            "x": 2.8,
-            "z": 1,
-            "width": 3.6,
-            "depth": 3.2
-          },
-          "floorMaterial": "tile_maroon",
-          "wallColor": "#f2f4f0",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door_transom",
-              "offset": 0.45,
-              "width": 0.86,
-              "height": 2.12,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "west",
-              "type": "nako_grille",
-              "offset": -0.65,
-              "width": 1.02,
-              "height": 1.24,
-              "sillHeight": 0.92,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "south",
-              "type": "green_screen_window",
-              "offset": -0.35,
-              "width": 1.15,
-              "height": 1.12,
-              "sillHeight": 1.32
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_single_floral",
-              "x": 0.72,
-              "z": -0.95,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "table_teal_orange",
-              "x": -0.65,
-              "z": -1.26,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": -0.65,
-              "z": -1.44,
-              "rotationY": 0
-            },
-            {
-              "kind": "ceiling_fan_white",
-              "x": 0.1,
-              "z": -0.15
-            },
-            {
-              "kind": "builtin_wood_closet",
-              "x": 0.15,
-              "z": 1.26,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "toilet",
-              "x": 1.35,
-              "z": 0.85,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": 1.22,
-              "z": 0.15
-            }
-          ],
-          "walkPoint": {
-            "x": 1.85,
-            "z": 0.85,
-            "lookAtX": 3.6,
-            "lookAtZ": 0.1
-          },
-          "connectedRoomIds": [
-            "ar-ac-hall-1f"
-          ]
-        },
-        {
-          "id": "ar-ac-102",
-          "code": "AC-102",
-          "name": "Kamar AC-102 — Tipe AC Putri (Tengah 1F)",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "occupied",
-          "monthlyRent": 1000000,
-          "deposit": 250000,
-          "areaSqm": 12,
-          "description": "Kamar putri lantai 1 posisi tengah yang tenang dengan lantai keramik merah marun, AC Split, kipas plafon, ranjang single, meja toska, lemari kayu built-in, dan kamar mandi dalam.",
-          "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
-            "Ranjang Single & Bantal Guling",
-            "Lemari Kayu Built-in",
-            "Kamar Mandi Dalam",
-            "Wi-Fi"
-          ],
-          "photos": [
-            "/kost-ac/03-foto-kamar.jpg",
-            "/kost-ac/05-foto-lainnya.jpg",
-            "/kost-ac/02-foto-bangunan.jpg"
-          ],
-          "bounds": {
-            "x": 2.8,
-            "z": -2.2,
-            "width": 3.6,
-            "depth": 3.2
-          },
-          "floorMaterial": "tile_maroon",
-          "wallColor": "#f2f4f0",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door_transom",
-              "offset": 0.45,
-              "width": 0.86,
-              "height": 2.12,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "west",
-              "type": "nako_grille",
-              "offset": -0.65,
-              "width": 1.02,
-              "height": 1.24,
-              "sillHeight": 0.92,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "east",
-              "type": "green_screen_window",
-              "offset": 0.35,
-              "width": 1.05,
-              "height": 1.12,
-              "sillHeight": 1.32
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_single_floral",
-              "x": 0.72,
-              "z": -0.95,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "table_teal_orange",
-              "x": -0.65,
-              "z": -1.26,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": -0.65,
-              "z": -1.44,
-              "rotationY": 0
-            },
-            {
-              "kind": "ceiling_fan_white",
-              "x": 0.1,
-              "z": -0.15
-            },
-            {
-              "kind": "builtin_wood_closet",
-              "x": 0.15,
-              "z": 1.26,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "toilet",
-              "x": 1.35,
-              "z": 0.85,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": 1.22,
-              "z": 0.15
-            }
-          ],
-          "walkPoint": {
-            "x": 1.85,
-            "z": -2.35,
-            "lookAtX": 3.6,
-            "lookAtZ": -3.1
-          },
-          "connectedRoomIds": [
-            "ar-ac-hall-1f"
-          ]
-        },
-        {
-          "id": "ar-ac-103",
-          "code": "AC-103",
-          "name": "Kamar AC-103 — Tipe AC Putri (Belakang 1F)",
-          "floor": 0,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "available",
-          "monthlyRent": 1000000,
-          "deposit": 250000,
-          "areaSqm": 12,
-          "description": "Kamar lantai satu sisi belakang dengan akses dekat ke dapur bersama. Dilengkapi pintu kayu berventilasi kaca atas, lemari kayu tanam bertirai, meja samping, ranjang single, AC split, kipas plafon, jendela tinggi berkasa, dan kamar mandi dalam.",
-          "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
-            "Lemari Kayu Built-in & Tirai",
-            "Ranjang Single Sprei Floral",
-            "Akses Langsung Dapur",
-            "Kamar Mandi Dalam"
-          ],
-          "photos": [
-            "/kost-ac/01-foto-bangunan.jpg",
-            "/kost-ac/03-foto-kamar.jpg",
-            "/kost-ac/05-foto-lainnya.jpg"
-          ],
-          "bounds": {
-            "x": 2.8,
-            "z": -5.4,
-            "width": 3.6,
-            "depth": 3.2
-          },
-          "floorMaterial": "tile_maroon",
-          "wallColor": "#f2f4f0",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door_transom",
-              "offset": -0.4,
-              "width": 0.92,
-              "height": 2.12,
-              "frameColor": "#5f3921"
-            },
-            {
-              "side": "north",
-              "type": "green_screen_window",
-              "offset": 0.72,
-              "width": 1.08,
-              "height": 1.15,
-              "sillHeight": 1.32
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "builtin_wood_closet",
-              "x": -0.45,
-              "z": 1.24,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "table_teal_orange",
-              "x": -0.68,
-              "z": -1.24,
-              "rotationY": 0
-            },
-            {
-              "kind": "bed_single_floral",
-              "x": 0.75,
-              "z": -0.95,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "ac_unit",
-              "x": -0.68,
-              "z": -1.44,
-              "rotationY": 0
-            },
-            {
-              "kind": "ceiling_fan_white",
-              "x": 0.15,
-              "z": -0.35
-            },
-            {
-              "kind": "doormat_striped",
-              "x": -1.35,
-              "z": 0.4,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "toilet",
-              "x": 1.35,
-              "z": 0.9,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": 1.22,
-              "z": 0.15
-            }
-          ],
-          "walkPoint": {
-            "x": 3.15,
-            "z": -5.25,
-            "lookAtX": 0.6,
-            "lookAtZ": -5.05
-          },
-          "connectedRoomIds": [
-            "ar-ac-kitchen"
-          ]
-        },
-        {
-          "id": "ar-ac-balcony-2f",
-          "code": "BALKON-2F",
-          "name": "Balkon Depan Lantai 2",
-          "floor": 1,
-          "category": "balcony",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 8,
-          "description": "Balkon depan lantai 2 dengan railing besi pipa horizontal dan pot tanaman hijau yang menghadap langsung ke halaman depan dan pohon sukun.",
-          "facilities": [
-            "Railing Besi Horizontal",
-            "Tanaman Pot Balkon",
-            "Sirkulasi Udara Terbuka"
-          ],
-          "photos": [
-            "/kost-ac/04-foto-fasilitas-bersama.jpg"
-          ],
-          "bounds": {
-            "x": -1.8,
-            "z": 1.9,
-            "width": 5.6,
-            "depth": 1.4
-          },
-          "floorMaterial": "tile_cream",
-          "wallColor": "#e6e8e4",
-          "openSides": [
-            "south",
-            "west"
-          ],
-          "railingSides": [
-            "south",
-            "west"
-          ],
-          "railingStyle": "horizontal_bars",
-          "openings": [
-            {
-              "side": "north",
-              "type": "sliding_glass",
-              "offset": 0.65,
-              "width": 1.9,
-              "height": 2.15,
-              "frameColor": "#2b3038"
-            },
-            {
-              "side": "north",
-              "type": "window",
-              "offset": -1.35,
-              "width": 1.5,
-              "height": 1.38,
-              "sillHeight": 0.78
-            },
-            {
-              "side": "east",
-              "type": "nako_grille",
-              "offset": 0,
-              "width": 0.92,
-              "height": 1.2,
-              "sillHeight": 0.92,
-              "frameColor": "#5c3420"
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "plant",
-              "x": -2.2,
-              "z": 0.38
-            },
-            {
-              "kind": "plant",
-              "x": -0.6,
-              "z": 0.38
-            },
-            {
-              "kind": "plant",
-              "x": 0.85,
-              "z": 0.38
-            },
-            {
-              "kind": "patio_set",
-              "x": 1.85,
-              "z": 0.05,
-              "rotationY": 0
-            }
-          ],
-          "walkPoint": {
-            "x": -1.6,
-            "z": 1.95,
-            "lookAtX": -1.6,
-            "lookAtZ": 5.5
-          },
-          "connectedRoomIds": [
-            "ar-ac-hall-2f"
-          ]
-        },
-        {
-          "id": "ar-ac-hall-2f",
-          "code": "HALL-2F",
-          "name": "Koridor & Ruang Santai Lantai 2",
-          "floor": 1,
-          "category": "corridor",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 28,
-          "description": "Koridor dan ruang santai lantai 2 berkeramik krem dengan akses tangga dari lantai 1, pintu kaca ke balkon depan, meteran KWh per kamar, serta akses ke seluruh kamar AC lantai atas.",
-          "facilities": [
-            "Akses Balkon Depan",
-            "Tangga ke 1F",
-            "Wi-Fi Repeater",
-            "Meteran KWh Mandiri"
-          ],
-          "photos": [
-            "/kost-ac/02-foto-bangunan.jpg",
-            "/kost-ac/04-foto-fasilitas-bersama.jpg"
-          ],
-          "bounds": {
-            "x": -1.8,
-            "z": -1.3,
-            "width": 5.6,
-            "depth": 5
-          },
-          "floorMaterial": "tile_cream",
-          "wallColor": "#eff1ed",
-          "openings": [
-            {
-              "side": "south",
-              "type": "sliding_glass",
-              "offset": 0.65,
-              "width": 1.9,
-              "height": 2.15,
-              "frameColor": "#2b3038"
-            },
-            {
-              "side": "south",
-              "type": "window",
-              "offset": -1.35,
-              "width": 1.5,
-              "height": 1.38,
-              "sillHeight": 0.78
-            },
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": -1.85,
-              "width": 0.86,
-              "height": 2.12,
-              "frameColor": "#5c3420",
-              "doorColor": "#6d3f28"
-            },
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": 1.35,
-              "width": 0.86,
-              "height": 2.12,
-              "frameColor": "#5c3420",
-              "doorColor": "#6d3f28"
-            },
-            {
-              "side": "east",
-              "type": "nako_grille",
-              "offset": 0.25,
-              "width": 1.02,
-              "height": 1.24,
-              "sillHeight": 0.92,
-              "frameColor": "#5c3420"
-            },
-            {
-              "side": "north",
-              "type": "archway",
-              "offset": 2,
-              "width": 1.2,
-              "height": 2.2,
-              "frameColor": "#e6e5e0"
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "kwh_meters",
-              "x": 2.71,
-              "z": 0.65,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "sofa",
-              "x": -0.2,
-              "z": -1.9,
-              "rotationY": 0,
-              "color": "#9c8d7a"
-            },
-            {
-              "kind": "coffee_table",
-              "x": -0.2,
-              "z": -0.85,
-              "rotationY": 0
-            }
-          ],
-          "walkPoint": {
-            "x": -0.6,
-            "z": -0.6,
-            "lookAtX": -0.6,
-            "lookAtZ": 2.4
-          },
-          "connectedRoomIds": [
-            "ar-ac-hall-1f",
-            "ar-ac-balcony-2f",
-            "ar-ac-201",
-            "ar-ac-202",
-            "ar-ac-hall-2f-back"
-          ]
-        },
-        {
-          "id": "ar-ac-hall-2f-back",
-          "code": "LORONG-2F",
-          "name": "Lorong Belakang & Area Cuci 2F",
-          "floor": 1,
-          "category": "utility",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 5,
-          "description": "Lorong belakang lantai 2 dengan jemuran praktis yang menghubungkan kamar AC-203 dan AC-204.",
-          "facilities": [
-            "Area Jemuran",
-            "Akses AC-203 & AC-204"
-          ],
-          "photos": [
-            "/kost-ac/01-foto-bangunan.jpg"
-          ],
-          "bounds": {
-            "x": 0.2,
-            "z": -5.4,
-            "width": 1.6,
-            "depth": 3.2
-          },
-          "floorMaterial": "tile_maroon",
-          "wallColor": "#eff1ed",
-          "openings": [
-            {
-              "side": "south",
-              "type": "archway",
-              "offset": 0,
-              "width": 1.2,
-              "height": 2.2,
-              "frameColor": "#e6e5e0"
-            },
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": -0.4,
-              "width": 0.88,
-              "height": 2.12,
-              "frameColor": "#5f3921",
-              "doorColor": "#7a4a2b"
-            },
-            {
-              "side": "west",
-              "type": "door_transom",
-              "offset": -0.4,
-              "width": 0.88,
-              "height": 2.12,
-              "frameColor": "#5f3921",
-              "doorColor": "#7a4a2b"
-            },
-            {
-              "side": "north",
-              "type": "nako_grille",
-              "offset": 0,
-              "width": 1,
-              "height": 1.25,
-              "sillHeight": 0.9,
-              "frameColor": "#5c3420"
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "drying_rack",
-              "x": 0,
-              "z": -0.85,
-              "rotationY": 0
-            }
-          ],
-          "walkPoint": {
-            "x": 0.2,
-            "z": -5,
-            "lookAtX": 0.2,
-            "lookAtZ": -6.5
-          },
-          "connectedRoomIds": [
-            "ar-ac-hall-2f",
-            "ar-ac-203",
-            "ar-ac-204"
+            "ar-hall-2f",
+            "ar-ac-203"
           ]
         },
         {
           "id": "ar-ac-201",
           "code": "AC-201",
-          "name": "Kamar AC-201 — Tipe AC Putri (Depan 2F)",
+          "name": "Kamar AC-201 · Tipe AC (Lantai 2 Depan)",
           "floor": 1,
           "category": "bedroom",
           "rentable": true,
@@ -2224,10 +2244,10 @@
           "monthlyRent": 1000000,
           "deposit": 250000,
           "areaSqm": 12,
-          "description": "Kamar putri lantai 2 hadap depan dengan jendela kaca tinggi di atas kanopi carport, lantai keramik marun, AC Split, kipas plafon, ranjang single, meja toska, lemari built-in, dan kamar mandi dalam.",
+          "description": "Kamar Tipe AC di lantai 2 hadap depan dengan jendela kaca tinggi di atas kanopi carport, lantai keramik merah marun, AC Split, kipas angin plafon, ranjang kayu sprei floral, meja samping toska, lemari kayu built-in bertirai, dan kamar mandi dalam.",
           "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
+            "Tipe AC (Lantai 2)",
+            "AC Split & Kipas Plafon",
             "Jendela Depan Terang",
             "Lemari Kayu Built-in",
             "Kamar Mandi Dalam",
@@ -2239,8 +2259,8 @@
             "/kost-ac/04-foto-fasilitas-bersama.jpg"
           ],
           "bounds": {
-            "x": 2.8,
-            "z": 1,
+            "x": 2.7,
+            "z": 1.4,
             "width": 3.6,
             "depth": 3.2
           },
@@ -2253,7 +2273,8 @@
               "offset": 0.45,
               "width": 0.86,
               "height": 2.12,
-              "frameColor": "#5c3420"
+              "frameColor": "#5c3420",
+              "doorColor": "#6d3f28"
             },
             {
               "side": "west",
@@ -2316,19 +2337,19 @@
             }
           ],
           "walkPoint": {
-            "x": 1.85,
-            "z": 0.85,
-            "lookAtX": 3.6,
-            "lookAtZ": 0.1
+            "x": 1.75,
+            "z": 1.25,
+            "lookAtX": 3.5,
+            "lookAtZ": 0.5
           },
           "connectedRoomIds": [
-            "ar-ac-hall-2f"
+            "ar-hall-2f"
           ]
         },
         {
           "id": "ar-ac-202",
           "code": "AC-202",
-          "name": "Kamar AC-202 — Tipe AC Putri (Tengah 2F)",
+          "name": "Kamar AC-202 · Tipe AC (Lantai 2 Tengah)",
           "floor": 1,
           "category": "bedroom",
           "rentable": true,
@@ -2336,11 +2357,11 @@
           "monthlyRent": 1000000,
           "deposit": 250000,
           "areaSqm": 12,
-          "description": "Kamar putri lantai 2 posisi tengah, sejuk dan privat dengan AC Split, kipas plafon, ranjang single, meja toska, lemari kayu built-in, dan kamar mandi dalam.",
+          "description": "Kamar Tipe AC lantai 2 posisi tengah yang sejuk dan privat dengan lantai keramik merah marun, AC Split, kipas angin plafon, ranjang single sprei floral, meja samping toska, lemari kayu built-in, jendela berkasa hijau tua, dan kamar mandi dalam.",
           "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
-            "Ranjang Single",
+            "Tipe AC (Lantai 2)",
+            "AC Split & Kipas Plafon",
+            "Ranjang Single Floral",
             "Lemari Kayu Built-in",
             "Kamar Mandi Dalam",
             "Wi-Fi"
@@ -2350,13 +2371,16 @@
             "/kost-ac/05-foto-lainnya.jpg"
           ],
           "bounds": {
-            "x": 2.8,
-            "z": -2.2,
+            "x": 2.7,
+            "z": -1.8,
             "width": 3.6,
             "depth": 3.2
           },
           "floorMaterial": "tile_maroon",
           "wallColor": "#f2f4f0",
+          "openSides": [
+            "south"
+          ],
           "openings": [
             {
               "side": "west",
@@ -2364,7 +2388,8 @@
               "offset": 0.45,
               "width": 0.86,
               "height": 2.12,
-              "frameColor": "#5c3420"
+              "frameColor": "#5c3420",
+              "doorColor": "#6d3f28"
             },
             {
               "side": "west",
@@ -2411,7 +2436,7 @@
             {
               "kind": "builtin_wood_closet",
               "x": 0.15,
-              "z": 1.26,
+              "z": 1.24,
               "rotationY": 3.141592653589793
             },
             {
@@ -2427,19 +2452,19 @@
             }
           ],
           "walkPoint": {
-            "x": 1.85,
-            "z": -2.35,
-            "lookAtX": 3.6,
-            "lookAtZ": -3.1
+            "x": 1.75,
+            "z": -1.95,
+            "lookAtX": 3.5,
+            "lookAtZ": -2.7
           },
           "connectedRoomIds": [
-            "ar-ac-hall-2f"
+            "ar-hall-2f"
           ]
         },
         {
           "id": "ar-ac-203",
           "code": "AC-203",
-          "name": "Kamar AC-203 — Tipe AC Putri (Belakang Timur 2F)",
+          "name": "Kamar AC-203 · Tipe AC (Lantai 2 Belakang)",
           "floor": 1,
           "category": "bedroom",
           "rentable": true,
@@ -2447,11 +2472,12 @@
           "monthlyRent": 1000000,
           "deposit": 250000,
           "areaSqm": 12,
-          "description": "Kamar putri lantai 2 sisi belakang timur yang tenang, dilengkapi AC Split, kipas plafon, jendela kasa hijau tua, ranjang floral, lemari kayu built-in, dan kamar mandi dalam.",
+          "description": "Kamar Tipe AC lantai 2 sisi belakang dengan akses langsung ke dapur bersama keramik marun lantai 2. Dilengkapi pintu kayu berventilasi kaca atas, lemari kayu built-in bertirai putih, meja samping toska, ranjang single sprei floral, AC Split, kipas plafon, jendela tinggi berkasa hijau tua, dan kamar mandi dalam.",
           "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
-            "Lemari Kayu Built-in",
+            "Tipe AC (Lantai 2)",
+            "AC Split & Kipas Plafon",
+            "Lemari Kayu Built-in & Tirai",
+            "Akses Langsung Dapur 2F",
             "Kamar Mandi Dalam",
             "Wi-Fi"
           ],
@@ -2461,21 +2487,25 @@
             "/kost-ac/05-foto-lainnya.jpg"
           ],
           "bounds": {
-            "x": 2.8,
-            "z": -5.4,
+            "x": 2.7,
+            "z": -5,
             "width": 3.6,
             "depth": 3.2
           },
           "floorMaterial": "tile_maroon",
           "wallColor": "#f2f4f0",
+          "openSides": [
+            "south"
+          ],
           "openings": [
             {
               "side": "west",
               "type": "door_transom",
               "offset": -0.4,
-              "width": 0.88,
+              "width": 0.92,
               "height": 2.12,
-              "frameColor": "#5f3921"
+              "frameColor": "#5f3921",
+              "doorColor": "#7a4a2b"
             },
             {
               "side": "north",
@@ -2517,6 +2547,12 @@
               "z": -0.35
             },
             {
+              "kind": "doormat_striped",
+              "x": -1.35,
+              "z": 0.4,
+              "rotationY": 1.5707963267948966
+            },
+            {
               "kind": "toilet",
               "x": 1.35,
               "z": 0.9,
@@ -2529,115 +2565,13 @@
             }
           ],
           "walkPoint": {
-            "x": 2.1,
-            "z": -5.25,
-            "lookAtX": 3.6,
-            "lookAtZ": -6.1
+            "x": 3.05,
+            "z": -4.85,
+            "lookAtX": 0.5,
+            "lookAtZ": -4.65
           },
           "connectedRoomIds": [
-            "ar-ac-hall-2f-back"
-          ]
-        },
-        {
-          "id": "ar-ac-204",
-          "code": "AC-204",
-          "name": "Kamar AC-204 — Tipe AC Putri (Belakang Barat 2F)",
-          "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "occupied",
-          "monthlyRent": 1000000,
-          "deposit": 250000,
-          "areaSqm": 13,
-          "description": "Kamar putri lantai 2 sisi belakang barat berukuran lebih lega dengan keramik merah marun, AC Split, kipas plafon, ranjang single, meja toska, lemari built-in, jendela kasa hijau tua, dan kamar mandi dalam.",
-          "facilities": [
-            "AC Split",
-            "Kipas Angin Plafon",
-            "Ruang Lebih Lega (13 m²)",
-            "Lemari Kayu Built-in",
-            "Kamar Mandi Dalam",
-            "Wi-Fi"
-          ],
-          "photos": [
-            "/kost-ac/03-foto-kamar.jpg",
-            "/kost-ac/05-foto-lainnya.jpg"
-          ],
-          "bounds": {
-            "x": -2.6,
-            "z": -5.4,
-            "width": 4,
-            "depth": 3.2
-          },
-          "floorMaterial": "tile_maroon",
-          "wallColor": "#f2f4f0",
-          "openings": [
-            {
-              "side": "east",
-              "type": "door_transom",
-              "offset": -0.4,
-              "width": 0.88,
-              "height": 2.12,
-              "frameColor": "#5f3921"
-            },
-            {
-              "side": "north",
-              "type": "green_screen_window",
-              "offset": -0.6,
-              "width": 1.08,
-              "height": 1.15,
-              "sillHeight": 1.32
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_single_floral",
-              "x": -0.88,
-              "z": -0.95,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "table_teal_orange",
-              "x": 0.65,
-              "z": -1.24,
-              "rotationY": 0
-            },
-            {
-              "kind": "ac_unit",
-              "x": 0.65,
-              "z": -1.44,
-              "rotationY": 0
-            },
-            {
-              "kind": "ceiling_fan_white",
-              "x": -0.1,
-              "z": -0.25
-            },
-            {
-              "kind": "builtin_wood_closet",
-              "x": 0.45,
-              "z": 1.24,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "toilet",
-              "x": -1.52,
-              "z": 0.9,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "shower",
-              "x": -1.4,
-              "z": 0.15
-            }
-          ],
-          "walkPoint": {
-            "x": -1.6,
-            "z": -5.25,
-            "lookAtX": -3.6,
-            "lookAtZ": -6.1
-          },
-          "connectedRoomIds": [
-            "ar-ac-hall-2f-back"
+            "ar-dapur-2f"
           ]
         }
       ]
@@ -2649,8 +2583,8 @@
     "name": "Kost Achmad Raihan — Tipe Non-AC",
     "type": "boarding_house",
     "genderTag": "putra",
-    "tagline": "Kost putra 2 lantai terjangkau dengan ruang makan bersama, dapur bawah tangga, dan kamar berventilasi baik di Wonokromo.",
-    "summary": "Kost khusus putra dua lantai di Wonokromo, Surabaya Selatan yang rapi dan terang. Tersedia halaman parkir motor berkanopi, ruang makan bersama di lantai dasar, dapur keramik bawah tangga lengkap dengan kompor dan bak cuci, meteran listrik per kamar, serta kamar berperabot lengkap dengan jendela nako berteralis dan kipas angin.",
+    "tagline": "Kamar kost putra Tipe Non-AC di lantai 1 Kost Achmad Raihan dengan ruang makan bersama, dapur bawah tangga, dan parkir berkanopi di Wonokromo.",
+    "summary": "Menempati lantai 1 bangunan dua lantai Kost Achmad Raihan di Wonokromo, Surabaya Selatan (satu gedung dengan Tipe AC di lantai 2). Tersedia halaman parkir motor berkanopi di balik pagar besi hijau, ruang makan bersama lantai 1, dapur keramik bawah tangga lengkap dengan kompor 2 tungku dan bak cuci, kamar mandi bersama dan area cuci belakang, meteran sub-kWh per kamar, serta tiga kamar berperabot lengkap dengan jendela nako berteralis dan kipas angin.",
     "address": "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
     "district": "Wonokromo, Surabaya",
     "mapEmbedQuery": "Wonokromo, Surabaya, Jawa Timur",
@@ -2665,38 +2599,38 @@
       "/kost-non-ac/01-foto.jpg"
     ],
     "highlights": [
-      "Rp 650.000 / Bulan · Spring Bed, Lemari Cermin, Meja Belajar & Kipas Angin",
-      "Bangunan 2 Lantai dengan Pagar Besi Hijau, Kanopi Lengkung & Balkon Atas",
-      "Ruang Makan Bersama, Dapur Keramik Bawah Tangga (Kompor + Sink) & Wi-Fi",
+      "Lantai 1 (Tipe Non-AC) · Spring Bed, Lemari Cermin, Meja Belajar & Kipas Angin",
+      "Satu Rumah 2 Lantai dengan Tipe AC (Lantai 2) · Pagar Hijau & Kanopi Lengkung",
+      "Ruang Makan Bersama, Dapur Keramik Bawah Tangga & Area Cuci Belakang",
       "Jendela Nako Kaca Berteralis, Ventilasi Kasa & Meteran kWh Per Kamar"
     ],
     "rules": [
       "Parkir sepeda motor rapi di halaman berkanopi (maks. 1 motor per kamar)",
-      "Menjaga kebersihan dapur bersama, meja makan, kamar mandi, dan jemuran",
+      "Menjaga kebersihan dapur bawah tangga, meja makan, kamar mandi, dan area cuci",
       "Listrik terpisah per kamar menggunakan meteran sub-kWh masing-masing",
-      "Jam bertamu sopan & menjaga ketenangan lingkungan kost"
+      "Jam bertamu sopan & menjaga ketenangan lingkungan kost (area Lantai 2 khusus Tipe AC)"
     ],
-    "updatedAt": "2026-12-12T00:45:00.000Z",
+    "updatedAt": "2026-12-12T01:55:00.000Z",
     "building": {
-      "lotWidth": 11.2,
-      "lotDepth": 15.6,
-      "floorHeight": 2.9,
+      "lotWidth": 11,
+      "lotDepth": 17.2,
+      "floorHeight": 2.95,
       "floorCount": 2,
-      "roofStyle": "non_ac_stepped_flat",
+      "roofStyle": "stepped_modern_flat",
       "roofBounds": {
-        "x": 0.15,
-        "z": -0.8,
-        "width": 8.8,
-        "depth": 8.9
+        "x": 0,
+        "z": -1.8,
+        "width": 9,
+        "depth": 9.6
       },
-      "exteriorWallColor": "#e6e9ec",
+      "exteriorWallColor": "#eceee9",
       "accentWoodColor": "#5c3721",
-      "roofColor": "#636b73",
+      "roofColor": "#4b5159",
       "stairs": [
         {
           "fromFloor": 0,
           "toFloor": 1,
-          "x": -3.62,
+          "x": -3.92,
           "z": -2.85,
           "width": 0.96,
           "depth": 2.8,
@@ -2706,23 +2640,23 @@
         }
       ],
       "exteriorElements": {
-        "kostNonAcCompound": true,
+        "kostAchmadRaihanCompound": true,
         "trees": [
           {
-            "x": -4.2,
-            "z": -6.4,
+            "x": -4.1,
+            "z": -7.1,
             "scale": 0.95
           },
           {
-            "x": 4.3,
-            "z": -6.5,
+            "x": 4.1,
+            "z": -7.2,
             "scale": 0.9
           }
         ]
       },
       "rooms": [
         {
-          "id": "ar-nac-parkir",
+          "id": "ar-parkir",
           "code": "PARKIR",
           "name": "Halaman Depan, Pagar Hijau & Parkir Berkanopi",
           "floor": 0,
@@ -2731,24 +2665,25 @@
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 24,
-          "description": "Halaman depan berpagar besi lipat hijau tua dengan kanopi polikarbonat lengkung cokelat transparan untuk parkir motor teduh, pepohonan rindang di sisi kiri, dan akses pintu utama.",
+          "areaSqm": 32,
+          "description": "Halaman carport beton berpagar besi lipat hijau tua dengan kanopi polikarbonat lengkung cokelat transparan di sisi kanan untuk parkir motor teduh, pohon sukun rindang di sisi kiri, serta akses pintu utama bersama untuk lantai 1 (Non-AC) dan lantai 2 (AC).",
           "facilities": [
             "Pagar Besi Lipat Hijau",
-            "Kanopi Lengkung Polikarbonat",
-            "Parkir Sepeda Motor",
-            "Rak Sepatu"
+            "Kanopi Polikarbonat Lengkung",
+            "Parkir Motor Teduh",
+            "Pohon Peneduh & Rak Sepatu"
           ],
           "photos": [
+            "/kost-ac/04-foto-fasilitas-bersama.jpg",
             "/kost-non-ac/04-foto.jpg"
           ],
           "bounds": {
-            "x": 0.15,
-            "z": 5,
-            "width": 8.7,
-            "depth": 2.8
+            "x": 0,
+            "z": 4.8,
+            "width": 9,
+            "depth": 3.6
           },
-          "floorMaterial": "concrete_warm",
+          "floorMaterial": "concrete_paver",
           "openSides": [
             "north",
             "south",
@@ -2760,71 +2695,71 @@
           "furniture": [
             {
               "kind": "motorbike",
-              "x": 2.8,
+              "x": 1.65,
               "z": -0.1,
-              "rotationY": -0.15,
+              "rotationY": 0.1,
               "color": "#1e3a5f"
             },
             {
               "kind": "motorbike",
-              "x": 1.55,
-              "z": -0.1,
-              "rotationY": -0.08,
+              "x": 3.05,
+              "z": 0.05,
+              "rotationY": -0.14,
               "color": "#991b1b"
             },
             {
               "kind": "shoe_rack",
-              "x": -0.5,
-              "z": -1.1,
+              "x": -0.45,
+              "z": -1.35,
               "rotationY": 0
             },
             {
               "kind": "plant",
-              "x": -3.4,
-              "z": 0.7
+              "x": -3.7,
+              "z": -1.1
             }
           ],
           "walkPoint": {
-            "x": 1.1,
+            "x": 0.6,
             "z": 5.2,
-            "lookAtX": -0.6,
-            "lookAtZ": 1.5
+            "lookAtX": -1.2,
+            "lookAtZ": 0.5
           },
           "connectedRoomIds": [
-            "ar-nac-hall-1f"
+            "ar-hall-1f"
           ]
         },
         {
-          "id": "ar-nac-hall-1f",
+          "id": "ar-hall-1f",
           "code": "RUANG-1F",
           "name": "Ruang Makan Bersama, Dapur Bawah Tangga & Tangga 2F",
           "floor": 0,
-          "category": "living",
+          "category": "dining",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 36,
-          "description": "Ruang bersama berkeramik krem dengan meja makan kayu 4 kursi bertaplak floral lapis kaca, dapur keramik putih bawah tangga lengkap dengan kompor 2 tungku, tabung LPG, sink bertirai marun, lemari piring gantung bertirai hijau, tangga beton berpagar besi tempa hitam ke lantai 2, serta meteran sub-kWh di dinding koridor kamar.",
+          "areaSqm": 35,
+          "description": "Ruang bersama lantai 1 berkeramik krem dengan meja makan kayu 4 kursi bertaplak floral lapis kaca, dapur keramik putih bawah tangga lengkap dengan kompor 2 tungku, tabung LPG, sink bertirai marun, lemari piring gantung, deretan meteran sub-kWh di dinding koridor kamar Non-AC, serta tangga beton berpagar besi tempa dengan teralis pengaman dan CCTV menuju lantai 2 (Tipe AC).",
           "facilities": [
             "Meja Makan 4 Kursi",
-            "Dapur Keramik & Kompor",
-            "Sink & Lemari Piring",
+            "Dapur Keramik Bawah Tangga",
             "Tangga Besi Tempa & CCTV",
+            "Teralis Pengaman Lantai 2",
             "Meteran kWh Per Kamar"
           ],
           "photos": [
             "/kost-non-ac/02-foto.jpg",
-            "/kost-non-ac/01-foto.jpg"
+            "/kost-ac/02-foto-bangunan.jpg"
           ],
           "bounds": {
-            "x": -1.65,
-            "z": 0.1,
-            "width": 5.1,
-            "depth": 7
+            "x": -1.8,
+            "z": -0.2,
+            "width": 5.4,
+            "depth": 6.4
           },
           "floorMaterial": "tile_cream",
-          "wallColor": "#f1f2f0",
+          "wallColor": "#f0f2ef",
           "openSides": [
             "east"
           ],
@@ -2833,7 +2768,7 @@
               "side": "south",
               "type": "door",
               "offset": 0.65,
-              "width": 1.25,
+              "width": 1.15,
               "height": 2.12,
               "frameColor": "#5c3721",
               "doorColor": "#5a3520",
@@ -2841,73 +2776,74 @@
             },
             {
               "side": "south",
-              "type": "window",
-              "offset": -1.15,
-              "width": 1.45,
+              "type": "nako_grille",
+              "offset": -1.2,
+              "width": 1.5,
+              "height": 1.32,
               "sillHeight": 0.85,
-              "height": 1.3,
               "frameColor": "#5c3721"
             },
             {
               "side": "north",
               "type": "archway",
-              "offset": 1.97,
-              "width": 0.78,
-              "height": 2.1,
-              "frameColor": "#eceee9"
+              "offset": 2.05,
+              "width": 0.9,
+              "height": 2.15,
+              "frameColor": "#e8eae6"
             }
           ],
           "furniture": [
             {
               "kind": "dining_non_ac_floral",
-              "x": 0.05,
-              "z": -0.35,
+              "x": 0.15,
+              "z": 0.25,
               "rotationY": 0
             },
             {
               "kind": "kitchen_non_ac_tiled",
-              "x": 0.05,
-              "z": -2.88,
+              "x": -0.05,
+              "z": -2.68,
               "rotationY": 0
             },
             {
               "kind": "kwh_meters_non_ac",
-              "x": 2.48,
-              "z": -0.28,
+              "x": 2.58,
+              "z": -0.05,
               "rotationY": -1.5707963267948966
             }
           ],
           "walkPoint": {
-            "x": -0.45,
-            "z": 1.95,
-            "lookAtX": -1.8,
-            "lookAtZ": -2.6
+            "x": -0.65,
+            "z": 1.65,
+            "lookAtX": -1.95,
+            "lookAtZ": -2.8
           },
           "connectedRoomIds": [
-            "ar-nac-parkir",
-            "ar-nac-101",
-            "ar-nac-102",
-            "ar-nac-back-1f",
-            "ar-nac-hall-2f"
+            "ar-parkir",
+            "ar-n-101",
+            "ar-n-102",
+            "ar-blkg-1f",
+            "ar-hall-2f"
           ]
         },
         {
-          "id": "ar-nac-101",
+          "id": "ar-n-101",
           "code": "N-101",
-          "name": "Kamar N-101 — Tipe Non-AC Lantai 1 Depan",
+          "name": "Kamar N-101 · Tipe Non-AC (Lantai 1 Depan)",
           "floor": 0,
           "category": "bedroom",
           "rentable": true,
           "status": "available",
           "monthlyRent": 650000,
           "deposit": 150000,
-          "areaSqm": 13,
-          "description": "Kamar Non-AC lantai 1 dekat ruang makan depan dengan pintu kayu cokelat gelap, jendela nako kaca berteralis dan gorden krem, ventilasi kasa atas, spring bed sandaran tufted abu-abu gelap, lemari kayu madu 2 pintu bercermin, meja belajar bertaplak batik lengkap dengan kursi putar hitam, gantungan baju dinding, dan kipas angin.",
+          "areaSqm": 12,
+          "description": "Kamar Tipe Non-AC di lantai 1 dekat ruang makan depan dengan pintu kayu cokelat gelap, jendela nako kaca berteralis dan gorden krem, ventilasi kasa atas, spring bed sandaran tufted, lemari kayu madu 2 pintu bercermin, meja belajar bertaplak batik lengkap dengan kursi putar hitam, dan kipas angin dinding.",
           "facilities": [
-            "Spring Bed + Dipan",
+            "Tipe Non-AC (Lantai 1)",
+            "Spring Bed & Dipan",
             "Lemari Kayu 2 Pintu + Cermin",
             "Meja Belajar & Kursi Putar",
-            "Jendela Nako & Teralis",
+            "Jendela Nako Berteralis",
             "Kipas Angin & Wi-Fi"
           ],
           "photos": [
@@ -2916,9 +2852,9 @@
           ],
           "bounds": {
             "x": 2.7,
-            "z": 1.85,
+            "z": 1.4,
             "width": 3.6,
-            "depth": 3.5
+            "depth": 3.2
           },
           "floorMaterial": "tile_cream",
           "wallColor": "#eef0ee",
@@ -2926,8 +2862,8 @@
             {
               "side": "west",
               "type": "door",
-              "offset": 0.8,
-              "width": 0.9,
+              "offset": 0.75,
+              "width": 0.88,
               "height": 2.1,
               "frameColor": "#5c3721",
               "doorColor": "#5a3520",
@@ -2936,7 +2872,7 @@
             {
               "side": "west",
               "type": "nako_louver",
-              "offset": -0.17,
+              "offset": -0.3,
               "width": 1.02,
               "sillHeight": 0.72,
               "height": 1.38,
@@ -2958,55 +2894,56 @@
             {
               "kind": "bed_non_ac_floral",
               "x": 0.72,
-              "z": 1.14,
+              "z": 1,
               "rotationY": -1.5707963267948966
             },
             {
               "kind": "wardrobe_non_ac_mirror",
               "x": -1.06,
-              "z": 1.42,
+              "z": 1.26,
               "rotationY": 3.141592653589793
             },
             {
               "kind": "desk_batik_swivel",
               "x": 1.46,
-              "z": -0.28,
+              "z": -0.35,
               "rotationY": -1.5707963267948966
             },
             {
               "kind": "wall_fan",
               "x": 0.25,
-              "z": -1.68,
+              "z": -1.52,
               "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": 1.55,
-            "z": 1.05,
-            "lookAtX": 3.55,
-            "lookAtZ": 2.45
+            "x": 1.6,
+            "z": 0.7,
+            "lookAtX": 3.5,
+            "lookAtZ": 2
           },
           "connectedRoomIds": [
-            "ar-nac-hall-1f"
+            "ar-hall-1f"
           ]
         },
         {
-          "id": "ar-nac-102",
+          "id": "ar-n-102",
           "code": "N-102",
-          "name": "Kamar N-102 · Putra Non-AC (Lantai 1 Tengah)",
+          "name": "Kamar N-102 · Tipe Non-AC (Lantai 1 Tengah)",
           "floor": 0,
           "category": "bedroom",
           "rentable": true,
           "status": "available",
           "monthlyRent": 650000,
           "deposit": 150000,
-          "areaSqm": 13,
-          "description": "Kamar lantai satu menghadap ruang makan dan dapur bawah tangga. Dilengkapi spring bed dengan sandaran empuk, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, gantungan baju dinding, jendela nako bergorden, dan kipas angin dinding.",
+          "areaSqm": 12,
+          "description": "Kamar Tipe Non-AC lantai 1 menghadap ruang makan dan dapur bawah tangga. Dilengkapi spring bed dengan sandaran empuk, lemari kayu 2 pintu bercermin, meja belajar beserta kursi putar, jendela nako bergorden krem, ventilasi kasa, dan kipas angin dinding.",
           "facilities": [
-            "Spring Bed + Sprei Floral",
-            "Lemari Kayu Cermin 2 Pintu",
-            "Meja Batik & Kursi Putar",
-            "Jendela Nako & Gorden Krem",
+            "Tipe Non-AC (Lantai 1)",
+            "Spring Bed & Dipan",
+            "Lemari Kayu 2 Pintu + Cermin",
+            "Meja Belajar & Kursi Putar",
+            "Jendela Nako & Gorden",
             "Kipas Angin & Wi-Fi"
           ],
           "photos": [
@@ -3015,18 +2952,21 @@
           ],
           "bounds": {
             "x": 2.7,
-            "z": -1.65,
+            "z": -1.8,
             "width": 3.6,
-            "depth": 3.5
+            "depth": 3.2
           },
           "floorMaterial": "tile_cream",
           "wallColor": "#eef0ee",
+          "openSides": [
+            "south"
+          ],
           "openings": [
             {
               "side": "west",
               "type": "door",
-              "offset": 0.8,
-              "width": 0.9,
+              "offset": 0.75,
+              "width": 0.88,
               "height": 2.1,
               "frameColor": "#5c3721",
               "doorColor": "#5a3520",
@@ -3035,7 +2975,7 @@
             {
               "side": "west",
               "type": "nako_louver",
-              "offset": -0.17,
+              "offset": -0.3,
               "width": 1.02,
               "sillHeight": 0.72,
               "height": 1.38,
@@ -3048,40 +2988,143 @@
             {
               "kind": "bed_non_ac_floral",
               "x": 0.72,
-              "z": 1.14,
+              "z": 1,
               "rotationY": -1.5707963267948966
             },
             {
               "kind": "wardrobe_non_ac_mirror",
               "x": -1.06,
-              "z": 1.42,
+              "z": 1.26,
               "rotationY": 3.141592653589793
             },
             {
               "kind": "desk_batik_swivel",
               "x": 1.46,
-              "z": -0.28,
+              "z": -0.35,
               "rotationY": -1.5707963267948966
             },
             {
               "kind": "wall_fan",
               "x": 0.25,
-              "z": -1.68,
+              "z": -1.52,
               "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": 1.55,
-            "z": -2.45,
-            "lookAtX": 3.55,
-            "lookAtZ": -1.05
+            "x": 1.6,
+            "z": -2.5,
+            "lookAtX": 3.5,
+            "lookAtZ": -1.2
           },
           "connectedRoomIds": [
-            "ar-nac-hall-1f"
+            "ar-hall-1f"
           ]
         },
         {
-          "id": "ar-nac-back-1f",
+          "id": "ar-n-103",
+          "code": "N-103",
+          "name": "Kamar N-103 · Tipe Non-AC (Lantai 1 Belakang)",
+          "floor": 0,
+          "category": "bedroom",
+          "rentable": true,
+          "status": "occupied",
+          "monthlyRent": 650000,
+          "deposit": 150000,
+          "areaSqm": 12,
+          "description": "Kamar Tipe Non-AC lantai 1 di sisi belakang yang tenang dengan akses dekat ke kamar mandi bersama dan area cuci lantai 1. Dilengkapi spring bed, lemari kayu 2 pintu bercermin, meja belajar dengan kursi putar, jendela nako berteralis, dan kipas angin dinding.",
+          "facilities": [
+            "Tipe Non-AC (Lantai 1)",
+            "Spring Bed & Dipan",
+            "Lemari Kayu 2 Pintu + Cermin",
+            "Meja Belajar & Kursi Putar",
+            "Dekat KM & Area Cuci 1F",
+            "Kipas Angin & Wi-Fi"
+          ],
+          "photos": [
+            "/kost-non-ac/03-foto.jpg",
+            "/kost-non-ac/01-foto.jpg"
+          ],
+          "bounds": {
+            "x": 2.7,
+            "z": -5,
+            "width": 3.6,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_cream",
+          "wallColor": "#eef0ee",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "west",
+              "type": "door",
+              "offset": -0.4,
+              "width": 0.88,
+              "height": 2.1,
+              "frameColor": "#5c3721",
+              "doorColor": "#5a3520",
+              "hasMeshTransom": true
+            },
+            {
+              "side": "west",
+              "type": "nako_louver",
+              "offset": 0.65,
+              "width": 0.96,
+              "sillHeight": 0.72,
+              "height": 1.38,
+              "frameColor": "#5c3721",
+              "hasMeshTransom": true,
+              "curtainColor": "#e6e1cf"
+            },
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": 0.55,
+              "width": 1.05,
+              "sillHeight": 0.9,
+              "height": 1.2,
+              "frameColor": "#5c3721"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_non_ac_floral",
+              "x": 0.72,
+              "z": 1,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wardrobe_non_ac_mirror",
+              "x": -1.06,
+              "z": 1.26,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "desk_batik_swivel",
+              "x": 1.46,
+              "z": -0.35,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "wall_fan",
+              "x": 0.25,
+              "z": -1.52,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 1.6,
+            "z": -4.7,
+            "lookAtX": 3.5,
+            "lookAtZ": -5.5
+          },
+          "connectedRoomIds": [
+            "ar-blkg-1f"
+          ]
+        },
+        {
+          "id": "ar-blkg-1f",
           "code": "BLKG-1F",
           "name": "Lorong Belakang & Akses KM Lantai 1",
           "floor": 0,
@@ -3090,9 +3133,10 @@
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 5,
-          "description": "Akses pintu putih di sudut belakang dapur menuju kamar mandi lantai 1 dan area cuci belakang.",
+          "areaSqm": 6,
+          "description": "Lorong penghubung di belakang dapur lantai 1 menuju kamar N-103, kamar mandi bersama lantai 1, dan area cuci belakang.",
           "facilities": [
+            "Wastafel Bersama",
             "Akses KM Lantai 1",
             "Akses Area Cuci"
           ],
@@ -3100,16 +3144,80 @@
             "/kost-non-ac/02-foto.jpg"
           ],
           "bounds": {
-            "x": -0.35,
-            "z": -4.3,
-            "width": 2.5,
-            "depth": 1.8
+            "x": -0.1,
+            "z": -5,
+            "width": 2,
+            "depth": 3.2
           },
           "floorMaterial": "tile_cream",
           "wallColor": "#eef0ee",
           "openSides": [
             "south",
+            "east",
             "west"
+          ],
+          "openings": [
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": 0,
+              "width": 0.9,
+              "sillHeight": 1,
+              "height": 1.1,
+              "frameColor": "#5c3721"
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "wastafel_wall",
+              "x": 0,
+              "z": -1.48,
+              "rotationY": 0
+            }
+          ],
+          "walkPoint": {
+            "x": 0.05,
+            "z": -4.65,
+            "lookAtX": -1.8,
+            "lookAtZ": -4.65
+          },
+          "connectedRoomIds": [
+            "ar-hall-1f",
+            "ar-n-103",
+            "ar-km-1f",
+            "ar-cuci-1f"
+          ]
+        },
+        {
+          "id": "ar-km-1f",
+          "code": "KM-1F",
+          "name": "Kamar Mandi Bersama Lantai 1",
+          "floor": 0,
+          "category": "bathroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 5,
+          "description": "Kamar mandi bersama lantai 1 berkeramik terang dengan kloset duduk, shower, wastafel, dan sirkulasi udara lancar untuk penghuni lantai 1.",
+          "facilities": [
+            "Kloset Duduk",
+            "Shower",
+            "Keramik Antiselip"
+          ],
+          "photos": [
+            "/kost-non-ac/02-foto.jpg"
+          ],
+          "bounds": {
+            "x": -2.8,
+            "z": -4.2,
+            "width": 3.4,
+            "depth": 1.6
+          },
+          "floorMaterial": "tile_slate",
+          "wallColor": "#e8eae8",
+          "openSides": [
+            "south"
           ],
           "openings": [
             {
@@ -3124,83 +3232,37 @@
           ],
           "furniture": [
             {
-              "kind": "wastafel_wall",
-              "x": -0.1,
-              "z": -0.82,
-              "rotationY": 0
-            }
-          ],
-          "walkPoint": {
-            "x": 0.2,
-            "z": -4.25,
-            "lookAtX": 1.6,
-            "lookAtZ": -4.3
-          },
-          "connectedRoomIds": [
-            "ar-nac-hall-1f",
-            "ar-nac-bath-1f",
-            "ar-nac-laundry-1f"
-          ]
-        },
-        {
-          "id": "ar-nac-bath-1f",
-          "code": "KM-1F",
-          "name": "Kamar Mandi Bersama Lantai 1",
-          "floor": 0,
-          "category": "bathroom",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 6,
-          "description": "Kamar mandi bersih lantai 1 berkeramik terang dengan kloset duduk, shower, dan sirkulasi udara lancar.",
-          "facilities": [
-            "Kloset Duduk",
-            "Shower",
-            "Keramik Anti-Selip"
-          ],
-          "photos": [
-            "/kost-non-ac/02-foto.jpg"
-          ],
-          "bounds": {
-            "x": 2.7,
-            "z": -4.3,
-            "width": 3.6,
-            "depth": 1.8
-          },
-          "floorMaterial": "tile_slate",
-          "wallColor": "#e8eae8",
-          "openSides": [
-            "west"
-          ],
-          "openings": [],
-          "furniture": [
-            {
               "kind": "toilet",
-              "x": 1.15,
-              "z": -0.42,
-              "rotationY": 0
+              "x": -1.15,
+              "z": -0.32,
+              "rotationY": 1.5707963267948966
             },
             {
               "kind": "shower",
-              "x": -0.45,
-              "z": -0.22
+              "x": -0.2,
+              "z": -0.35
+            },
+            {
+              "kind": "vanity_sink",
+              "x": 0.85,
+              "z": -0.52,
+              "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": 1.6,
-            "z": -4.3,
-            "lookAtX": 3.6,
-            "lookAtZ": -4.4
+            "x": -1.75,
+            "z": -4.2,
+            "lookAtX": -3.6,
+            "lookAtZ": -4.3
           },
           "connectedRoomIds": [
-            "ar-nac-back-1f"
+            "ar-blkg-1f"
           ]
         },
         {
-          "id": "ar-nac-laundry-1f",
+          "id": "ar-cuci-1f",
           "code": "CUCI-1F",
-          "name": "Area Cuci & Utilitas Belakang",
+          "name": "Area Cuci & Utilitas Belakang Lantai 1",
           "floor": 0,
           "category": "utility",
           "rentable": false,
@@ -3208,19 +3270,20 @@
           "monthlyRent": 0,
           "deposit": 0,
           "areaSqm": 5,
-          "description": "Area cuci belakang di lantai 1 lengkap dengan mesin cuci bersama dan rak jemur lipat.",
+          "description": "Area cuci dan utilitas belakang di lantai 1 lengkap dengan mesin cuci bersama dan rak jemur lipat.",
           "facilities": [
             "Mesin Cuci Bersama",
-            "Area Cuci"
+            "Rak Jemur Lipat",
+            "Ventilasi Nako"
           ],
           "photos": [
             "/kost-non-ac/02-foto.jpg"
           ],
           "bounds": {
-            "x": -2.9,
-            "z": -4.3,
-            "width": 2.6,
-            "depth": 1.8
+            "x": -2.8,
+            "z": -5.8,
+            "width": 3.4,
+            "depth": 1.6
           },
           "floorMaterial": "concrete_warm",
           "wallColor": "#e8eae8",
@@ -3228,119 +3291,43 @@
             "south",
             "east"
           ],
-          "openings": [],
+          "openings": [
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": -0.2,
+              "width": 1.3,
+              "sillHeight": 0.95,
+              "height": 1.15,
+              "frameColor": "#5c3721"
+            }
+          ],
           "furniture": [
             {
               "kind": "washing_machine",
-              "x": -0.82,
-              "z": -0.45,
+              "x": -1.1,
+              "z": -0.35,
               "rotationY": 0
             },
             {
               "kind": "drying_rack",
               "x": 0.45,
-              "z": -0.35,
+              "z": -0.15,
               "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": -2.2,
-            "z": -4.25,
-            "lookAtX": -3.5,
-            "lookAtZ": -4.4
+            "x": -1.75,
+            "z": -5.8,
+            "lookAtX": -3.6,
+            "lookAtZ": -5.8
           },
           "connectedRoomIds": [
-            "ar-nac-back-1f"
+            "ar-blkg-1f"
           ]
         },
         {
-          "id": "ar-nac-hall-2f",
-          "code": "HALL-2F",
-          "name": "Koridor & Ruang Santai Lantai 2",
-          "floor": 1,
-          "category": "corridor",
-          "rentable": false,
-          "status": "available",
-          "monthlyRent": 0,
-          "deposit": 0,
-          "areaSqm": 28,
-          "description": "Koridor atas lantai 2 di ujung tangga beton, menghubungkan kamar Non-AC lantai 2, balkon depan, kamar mandi lantai 2, dan teras jemuran belakang.",
-          "facilities": [
-            "Akses Balkon Depan",
-            "Tangga ke 1F",
-            "Wi-Fi Repeater",
-            "Meteran kWh 2F"
-          ],
-          "photos": [
-            "/kost-non-ac/04-foto.jpg",
-            "/kost-non-ac/02-foto.jpg"
-          ],
-          "bounds": {
-            "x": -1.65,
-            "z": -0.6,
-            "width": 5.1,
-            "depth": 5.6
-          },
-          "floorMaterial": "tile_cream",
-          "wallColor": "#f1f2f0",
-          "openSides": [
-            "east"
-          ],
-          "openings": [
-            {
-              "side": "south",
-              "type": "sliding_glass",
-              "offset": 0.1,
-              "width": 2.2,
-              "height": 2.2
-            },
-            {
-              "side": "north",
-              "type": "door",
-              "offset": 1.8,
-              "width": 0.86,
-              "height": 2.08,
-              "frameColor": "#5c3721",
-              "doorColor": "#5a3520"
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "sofa",
-              "x": -1.15,
-              "z": 0.45,
-              "rotationY": 1.5707963267948966,
-              "color": "#7a6a58"
-            },
-            {
-              "kind": "coffee_table",
-              "x": -0.15,
-              "z": 0.45,
-              "rotationY": 1.5707963267948966
-            },
-            {
-              "kind": "kwh_meters_non_ac",
-              "x": 2.48,
-              "z": 0.42,
-              "rotationY": -1.5707963267948966
-            }
-          ],
-          "walkPoint": {
-            "x": -0.6,
-            "z": 0.5,
-            "lookAtX": -1.2,
-            "lookAtZ": 3.1
-          },
-          "connectedRoomIds": [
-            "ar-nac-hall-1f",
-            "ar-nac-balcony-2f",
-            "ar-nac-201",
-            "ar-nac-202",
-            "ar-nac-jemuran-2f"
-          ]
-        },
-        {
-          "id": "ar-nac-balcony-2f",
+          "id": "ar-balkon-2f",
           "code": "BALKON-2F",
           "name": "Balkon Depan Lantai 2",
           "floor": 1,
@@ -3349,24 +3336,25 @@
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 7,
-          "description": "Balkon teduh lantai dua menghadap jalan depan dengan pagar besi horizontal putih dan tanaman pot.",
+          "areaSqm": 8,
+          "description": "Balkon teduh lantai 2 dengan railing besi pipa horizontal dan tanaman pot hijau menghadap halaman depan, pohon sukun, dan kanopi carport.",
           "facilities": [
             "Railing Besi Horizontal",
-            "Teras Teduh 2F",
-            "Tanaman Pot"
+            "Tanaman Pot Balkon",
+            "Sirkulasi Udara Terbuka"
           ],
           "photos": [
+            "/kost-ac/04-foto-fasilitas-bersama.jpg",
             "/kost-non-ac/04-foto.jpg"
           ],
           "bounds": {
-            "x": -1.65,
-            "z": 2.9,
-            "width": 5.1,
+            "x": -1.8,
+            "z": 2.3,
+            "width": 5.4,
             "depth": 1.4
           },
           "floorMaterial": "tile_cream",
-          "wallColor": "#e6e9ec",
+          "wallColor": "#e6e8e4",
           "openSides": [
             "north",
             "south",
@@ -3381,348 +3369,566 @@
           "openings": [],
           "furniture": [
             {
+              "kind": "plant",
+              "x": -2.15,
+              "z": 0.36
+            },
+            {
+              "kind": "plant",
+              "x": -0.65,
+              "z": 0.36
+            },
+            {
+              "kind": "plant",
+              "x": 0.8,
+              "z": 0.36
+            },
+            {
               "kind": "patio_set",
-              "x": -0.6,
+              "x": 1.75,
               "z": 0.05,
               "rotationY": 0
-            },
-            {
-              "kind": "plant",
-              "x": 1.8,
-              "z": 0.35
-            },
-            {
-              "kind": "plant",
-              "x": -2.1,
-              "z": 0.35
             }
           ],
           "walkPoint": {
-            "x": -1.2,
-            "z": 2.9,
-            "lookAtX": -0.8,
-            "lookAtZ": 6.2
+            "x": -1.6,
+            "z": 2.3,
+            "lookAtX": -1.6,
+            "lookAtZ": 5.8
           },
           "connectedRoomIds": [
-            "ar-nac-hall-2f"
+            "ar-hall-2f"
           ]
         },
         {
-          "id": "ar-nac-201",
-          "code": "N-201",
-          "name": "Kamar N-201 — Tipe Non-AC Lantai 2 Depan",
+          "id": "ar-hall-2f",
+          "code": "HALL-2F",
+          "name": "Koridor & Ruang Santai Lantai 2 (Area Tipe AC)",
           "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "occupied",
-          "monthlyRent": 650000,
-          "deposit": 150000,
-          "areaSqm": 13,
-          "description": "Kamar lantai dua menghadap depan dengan pencahayaan alami yang baik, pintu kayu, jendela nako, spring bed, lemari cermin 2 pintu, meja belajar, dan kipas angin.",
+          "category": "corridor",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 27,
+          "description": "Koridor dan ruang santai lantai 2 di ujung tangga beton dari lantai 1, menghubungkan balkon depan, panel meteran sub-kWh kamar AC, dapur bersama lantai 2 berkeramik marun, dan seluruh kamar Tipe AC.",
           "facilities": [
-            "Spring Bed + Dipan",
-            "Lemari Kayu 2 Pintu + Cermin",
-            "Meja Belajar & Kursi Putar",
-            "Jendela Depan & Nako",
-            "Kipas Angin & Wi-Fi"
+            "Akses Balkon Depan",
+            "Tangga ke Lantai 1",
+            "Wi-Fi Repeater",
+            "Meteran kWh Mandiri 2F"
           ],
           "photos": [
-            "/kost-non-ac/03-foto.jpg",
-            "/kost-non-ac/04-foto.jpg"
+            "/kost-ac/04-foto-fasilitas-bersama.jpg",
+            "/kost-ac/02-foto-bangunan.jpg"
           ],
           "bounds": {
-            "x": 2.7,
-            "z": 1.85,
-            "width": 3.6,
-            "depth": 3.5
+            "x": -1.8,
+            "z": -0.9,
+            "width": 5.4,
+            "depth": 5
           },
           "floorMaterial": "tile_cream",
-          "wallColor": "#eef0ee",
+          "wallColor": "#eff1ed",
+          "openSides": [
+            "east"
+          ],
           "openings": [
             {
-              "side": "west",
-              "type": "door",
-              "offset": 0.8,
-              "width": 0.9,
-              "height": 2.1,
-              "frameColor": "#5c3721",
-              "doorColor": "#5a3520",
-              "hasMeshTransom": true
-            },
-            {
-              "side": "west",
-              "type": "nako_louver",
-              "offset": -0.17,
-              "width": 1.02,
-              "sillHeight": 0.72,
-              "height": 1.38,
-              "frameColor": "#5c3721",
-              "hasMeshTransom": true,
-              "curtainColor": "#e6e1cf"
+              "side": "south",
+              "type": "sliding_glass",
+              "offset": 0.65,
+              "width": 1.9,
+              "height": 2.15,
+              "frameColor": "#2b3038"
             },
             {
               "side": "south",
               "type": "window",
-              "offset": 0.65,
-              "width": 1.35,
-              "sillHeight": 0.8,
-              "height": 1.45,
-              "frameColor": "#252930"
-            }
-          ],
-          "furniture": [
-            {
-              "kind": "bed_non_ac_floral",
-              "x": 0.72,
-              "z": 1.14,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "wardrobe_non_ac_mirror",
-              "x": -1.06,
-              "z": 1.42,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "desk_batik_swivel",
-              "x": 1.46,
-              "z": -0.28,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "wall_fan",
-              "x": 0.25,
-              "z": -1.68,
-              "rotationY": 0
-            }
-          ],
-          "walkPoint": {
-            "x": 1.55,
-            "z": 1.05,
-            "lookAtX": 3.55,
-            "lookAtZ": 2.45
-          },
-          "connectedRoomIds": [
-            "ar-nac-hall-2f"
-          ]
-        },
-        {
-          "id": "ar-nac-202",
-          "code": "N-202",
-          "name": "Kamar N-202 — Tipe Non-AC Lantai 2 Belakang",
-          "floor": 1,
-          "category": "bedroom",
-          "rentable": true,
-          "status": "available",
-          "monthlyRent": 650000,
-          "deposit": 150000,
-          "areaSqm": 13,
-          "description": "Kamar Non-AC lantai 2 posisi tenang dekat area jemuran atas, lengkap dengan spring bed, lemari kayu 2 pintu bercermin, meja belajar taplak batik + kursi putar, jendela nako berteralis, dan kipas angin.",
-          "facilities": [
-            "Spring Bed + Dipan",
-            "Lemari Kayu 2 Pintu + Cermin",
-            "Meja Belajar & Kursi Putar",
-            "Jendela Nako & Teralis",
-            "Kipas Angin & Wi-Fi"
-          ],
-          "photos": [
-            "/kost-non-ac/03-foto.jpg",
-            "/kost-non-ac/01-foto.jpg"
-          ],
-          "bounds": {
-            "x": 2.7,
-            "z": -1.65,
-            "width": 3.6,
-            "depth": 3.5
-          },
-          "floorMaterial": "tile_cream",
-          "wallColor": "#eef0ee",
-          "openings": [
-            {
-              "side": "west",
-              "type": "door",
-              "offset": 0.8,
-              "width": 0.9,
-              "height": 2.1,
-              "frameColor": "#5c3721",
-              "doorColor": "#5a3520",
-              "hasMeshTransom": true
-            },
-            {
-              "side": "west",
-              "type": "nako_louver",
-              "offset": -0.17,
-              "width": 1.02,
-              "sillHeight": 0.72,
+              "offset": -1.3,
+              "width": 1.5,
               "height": 1.38,
-              "frameColor": "#5c3721",
-              "hasMeshTransom": true,
-              "curtainColor": "#e6e1cf"
+              "sillHeight": 0.78
+            },
+            {
+              "side": "north",
+              "type": "archway",
+              "offset": 1.8,
+              "width": 1.3,
+              "height": 2.2,
+              "frameColor": "#e6e5e0"
             }
           ],
           "furniture": [
             {
-              "kind": "bed_non_ac_floral",
-              "x": 0.72,
-              "z": 1.14,
+              "kind": "sofa",
+              "x": -1.25,
+              "z": 0.35,
+              "rotationY": 1.5707963267948966,
+              "color": "#9c8d7a"
+            },
+            {
+              "kind": "coffee_table",
+              "x": -0.2,
+              "z": 0.35,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "kwh_meters",
+              "x": 2.58,
+              "z": 0.55,
               "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "wardrobe_non_ac_mirror",
-              "x": -1.06,
-              "z": 1.42,
-              "rotationY": 3.141592653589793
-            },
-            {
-              "kind": "desk_batik_swivel",
-              "x": 1.46,
-              "z": -0.28,
-              "rotationY": -1.5707963267948966
-            },
-            {
-              "kind": "wall_fan",
-              "x": 0.25,
-              "z": -1.68,
-              "rotationY": 0
             }
           ],
           "walkPoint": {
-            "x": 1.55,
-            "z": -2.45,
-            "lookAtX": 3.55,
-            "lookAtZ": -1.05
+            "x": -0.35,
+            "z": -0.5,
+            "lookAtX": -0.6,
+            "lookAtZ": 2.6
           },
           "connectedRoomIds": [
-            "ar-nac-hall-2f"
+            "ar-hall-1f",
+            "ar-balkon-2f",
+            "ar-ac-201",
+            "ar-ac-202",
+            "ar-dapur-2f"
           ]
         },
         {
-          "id": "ar-nac-jemuran-2f",
-          "code": "JEMURAN",
-          "name": "Area Jemuran Baju Lantai 2",
+          "id": "ar-dapur-2f",
+          "code": "DAPUR-2F",
+          "name": "Dapur Bersama Lantai 2 (Keramik Marun & Kompor Gas)",
           "floor": 1,
-          "category": "terrace",
+          "category": "kitchen",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 9,
-          "description": "Area jemuran baju terbuka di bagian belakang lantai 2 yang terkena sinar matahari dan angin langsung.",
+          "areaSqm": 17,
+          "description": "Dapur bersama dan ruang transisi lantai 2 berkeramik merah marun dilengkapi meja beton keramik putih dengan dua kompor gas, tiga tabung LPG 3kg di kolong meja, rak piring hijau 3 susun, rak lipat pink, wajan gantung, lemari kayu cermin, kipas angin plafon, rak jemur, serta jendela nako berteralis.",
           "facilities": [
-            "Jemuran Baju",
-            "Sinar Matahari Langsung",
-            "Akses KM 2F"
+            "2 Kompor Gas & Tabung LPG",
+            "Meja Dapur Keramik Putih",
+            "Rak Piring & Peralatan Masak",
+            "Lemari Penyimpanan & Kipas Plafon"
           ],
           "photos": [
-            "/kost-non-ac/04-foto.jpg"
+            "/kost-ac/06-foto-lainnya.jpg",
+            "/kost-ac/01-foto-bangunan.jpg"
           ],
           "bounds": {
-            "x": -1.65,
-            "z": -4.3,
-            "width": 5.1,
-            "depth": 1.8
+            "x": -1.8,
+            "z": -5,
+            "width": 5.4,
+            "depth": 3.2
           },
-          "floorMaterial": "concrete_warm",
-          "wallColor": "#e6e9ec",
+          "floorMaterial": "tile_maroon",
+          "wallColor": "#edf0ec",
           "openSides": [
             "south",
-            "north",
-            "west"
+            "east"
           ],
-          "railingSides": [
-            "north"
-          ],
-          "railingStyle": "horizontal_bars",
-          "openCeiling": true,
           "openings": [
             {
-              "side": "east",
-              "type": "door",
-              "offset": 0,
-              "width": 0.78,
-              "height": 2.02,
-              "frameColor": "#eceee9",
-              "doorColor": "#e6e8e4"
+              "side": "west",
+              "type": "nako_grille",
+              "offset": 0.45,
+              "width": 1.35,
+              "height": 1.3,
+              "sillHeight": 0.86,
+              "frameColor": "#252930"
+            },
+            {
+              "side": "north",
+              "type": "nako_grille",
+              "offset": 1.5,
+              "width": 0.9,
+              "height": 1.1,
+              "sillHeight": 1,
+              "frameColor": "#5c3420"
             }
           ],
           "furniture": [
             {
-              "kind": "drying_rack",
+              "kind": "kost_kitchen_lpg",
               "x": -1.1,
-              "z": -0.1,
+              "z": -1.22,
               "rotationY": 0
             },
             {
-              "kind": "drying_rack",
-              "x": 0.85,
-              "z": -0.1,
+              "kind": "wood_wardrobe_mirror",
+              "x": 0.72,
+              "z": -1.22,
               "rotationY": 0
+            },
+            {
+              "kind": "ceiling_fan_white",
+              "x": 0.45,
+              "z": 0.1
+            },
+            {
+              "kind": "doormat_striped",
+              "x": 2.32,
+              "z": 0.4,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "drying_rack",
+              "x": -1.7,
+              "z": 0.95,
+              "rotationY": 1.5707963267948966
             }
           ],
           "walkPoint": {
-            "x": -0.4,
-            "z": -4.2,
-            "lookAtX": -2.2,
-            "lookAtZ": -4.3
+            "x": 0.35,
+            "z": -4.85,
+            "lookAtX": -2.4,
+            "lookAtZ": -6.1
           },
           "connectedRoomIds": [
-            "ar-nac-hall-2f",
-            "ar-nac-bath-2f"
+            "ar-hall-2f",
+            "ar-ac-203"
           ]
         },
         {
-          "id": "ar-nac-bath-2f",
-          "code": "KM-2F",
-          "name": "Kamar Mandi Bersama Lantai 2",
+          "id": "ar-ac-201",
+          "code": "AC-201",
+          "name": "Kamar AC-201 · Tipe AC (Lantai 2 Depan)",
           "floor": 1,
-          "category": "bathroom",
+          "category": "bedroom",
           "rentable": false,
           "status": "available",
           "monthlyRent": 0,
           "deposit": 0,
-          "areaSqm": 6,
-          "description": "Kamar mandi bersama lantai 2 dengan kloset duduk dan shower, sejajar langsung di atas kamar mandi lantai 1.",
+          "areaSqm": 12,
+          "description": "Kamar Tipe AC di lantai 2 hadap depan dengan jendela kaca tinggi di atas kanopi carport, lantai keramik merah marun, AC Split, kipas angin plafon, ranjang kayu sprei floral, meja samping toska, lemari kayu built-in bertirai, dan kamar mandi dalam.",
           "facilities": [
-            "Kloset Duduk",
-            "Shower",
-            "Keramik Anti-Selip"
+            "Tipe AC (Lantai 2)",
+            "AC Split & Kipas Plafon",
+            "Jendela Depan Terang",
+            "Lemari Kayu Built-in",
+            "Kamar Mandi Dalam",
+            "Wi-Fi"
           ],
           "photos": [
-            "/kost-non-ac/02-foto.jpg"
+            "/kost-ac/03-foto-kamar.jpg",
+            "/kost-ac/05-foto-lainnya.jpg",
+            "/kost-ac/04-foto-fasilitas-bersama.jpg"
           ],
           "bounds": {
             "x": 2.7,
-            "z": -4.3,
+            "z": 1.4,
             "width": 3.6,
-            "depth": 1.8
+            "depth": 3.2
           },
-          "floorMaterial": "tile_slate",
-          "wallColor": "#e8eae8",
-          "openSides": [
-            "west"
+          "floorMaterial": "tile_maroon",
+          "wallColor": "#f2f4f0",
+          "openings": [
+            {
+              "side": "west",
+              "type": "door_transom",
+              "offset": 0.45,
+              "width": 0.86,
+              "height": 2.12,
+              "frameColor": "#5c3420",
+              "doorColor": "#6d3f28"
+            },
+            {
+              "side": "west",
+              "type": "nako_grille",
+              "offset": -0.9,
+              "width": 0.92,
+              "height": 1.2,
+              "sillHeight": 0.92,
+              "frameColor": "#5c3420"
+            },
+            {
+              "side": "south",
+              "type": "window",
+              "offset": -0.2,
+              "width": 1.45,
+              "height": 1.85,
+              "sillHeight": 0.45
+            }
           ],
-          "openings": [],
           "furniture": [
             {
-              "kind": "toilet",
-              "x": 1.15,
-              "z": -0.42,
+              "kind": "bed_single_floral",
+              "x": 0.72,
+              "z": -0.95,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "table_teal_orange",
+              "x": -0.65,
+              "z": -1.26,
               "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": -0.65,
+              "z": -1.44,
+              "rotationY": 0
+            },
+            {
+              "kind": "ceiling_fan_white",
+              "x": 0.1,
+              "z": -0.15
+            },
+            {
+              "kind": "builtin_wood_closet",
+              "x": 0.25,
+              "z": 1.24,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "toilet",
+              "x": 1.35,
+              "z": 0.85,
+              "rotationY": -1.5707963267948966
             },
             {
               "kind": "shower",
-              "x": -0.45,
-              "z": -0.22
+              "x": 1.22,
+              "z": 0.15
             }
           ],
           "walkPoint": {
-            "x": 1.6,
-            "z": -4.3,
-            "lookAtX": 3.6,
-            "lookAtZ": -4.4
+            "x": 1.75,
+            "z": 1.25,
+            "lookAtX": 3.5,
+            "lookAtZ": 0.5
           },
           "connectedRoomIds": [
-            "ar-nac-jemuran-2f"
+            "ar-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-ac-202",
+          "code": "AC-202",
+          "name": "Kamar AC-202 · Tipe AC (Lantai 2 Tengah)",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "occupied",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Kamar Tipe AC lantai 2 posisi tengah yang sejuk dan privat dengan lantai keramik merah marun, AC Split, kipas angin plafon, ranjang single sprei floral, meja samping toska, lemari kayu built-in, jendela berkasa hijau tua, dan kamar mandi dalam.",
+          "facilities": [
+            "Tipe AC (Lantai 2)",
+            "AC Split & Kipas Plafon",
+            "Ranjang Single Floral",
+            "Lemari Kayu Built-in",
+            "Kamar Mandi Dalam",
+            "Wi-Fi"
+          ],
+          "photos": [
+            "/kost-ac/03-foto-kamar.jpg",
+            "/kost-ac/05-foto-lainnya.jpg"
+          ],
+          "bounds": {
+            "x": 2.7,
+            "z": -1.8,
+            "width": 3.6,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_maroon",
+          "wallColor": "#f2f4f0",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "west",
+              "type": "door_transom",
+              "offset": 0.45,
+              "width": 0.86,
+              "height": 2.12,
+              "frameColor": "#5c3420",
+              "doorColor": "#6d3f28"
+            },
+            {
+              "side": "west",
+              "type": "nako_grille",
+              "offset": -0.65,
+              "width": 1.02,
+              "height": 1.24,
+              "sillHeight": 0.92,
+              "frameColor": "#5c3420"
+            },
+            {
+              "side": "east",
+              "type": "green_screen_window",
+              "offset": 0.35,
+              "width": 1.05,
+              "height": 1.12,
+              "sillHeight": 1.32
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "bed_single_floral",
+              "x": 0.72,
+              "z": -0.95,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "table_teal_orange",
+              "x": -0.65,
+              "z": -1.26,
+              "rotationY": 0
+            },
+            {
+              "kind": "ac_unit",
+              "x": -0.65,
+              "z": -1.44,
+              "rotationY": 0
+            },
+            {
+              "kind": "ceiling_fan_white",
+              "x": 0.1,
+              "z": -0.15
+            },
+            {
+              "kind": "builtin_wood_closet",
+              "x": 0.15,
+              "z": 1.24,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "toilet",
+              "x": 1.35,
+              "z": 0.85,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": 1.22,
+              "z": 0.15
+            }
+          ],
+          "walkPoint": {
+            "x": 1.75,
+            "z": -1.95,
+            "lookAtX": 3.5,
+            "lookAtZ": -2.7
+          },
+          "connectedRoomIds": [
+            "ar-hall-2f"
+          ]
+        },
+        {
+          "id": "ar-ac-203",
+          "code": "AC-203",
+          "name": "Kamar AC-203 · Tipe AC (Lantai 2 Belakang)",
+          "floor": 1,
+          "category": "bedroom",
+          "rentable": false,
+          "status": "available",
+          "monthlyRent": 0,
+          "deposit": 0,
+          "areaSqm": 12,
+          "description": "Kamar Tipe AC lantai 2 sisi belakang dengan akses langsung ke dapur bersama keramik marun lantai 2. Dilengkapi pintu kayu berventilasi kaca atas, lemari kayu built-in bertirai putih, meja samping toska, ranjang single sprei floral, AC Split, kipas plafon, jendela tinggi berkasa hijau tua, dan kamar mandi dalam.",
+          "facilities": [
+            "Tipe AC (Lantai 2)",
+            "AC Split & Kipas Plafon",
+            "Lemari Kayu Built-in & Tirai",
+            "Akses Langsung Dapur 2F",
+            "Kamar Mandi Dalam",
+            "Wi-Fi"
+          ],
+          "photos": [
+            "/kost-ac/01-foto-bangunan.jpg",
+            "/kost-ac/03-foto-kamar.jpg",
+            "/kost-ac/05-foto-lainnya.jpg"
+          ],
+          "bounds": {
+            "x": 2.7,
+            "z": -5,
+            "width": 3.6,
+            "depth": 3.2
+          },
+          "floorMaterial": "tile_maroon",
+          "wallColor": "#f2f4f0",
+          "openSides": [
+            "south"
+          ],
+          "openings": [
+            {
+              "side": "west",
+              "type": "door_transom",
+              "offset": -0.4,
+              "width": 0.92,
+              "height": 2.12,
+              "frameColor": "#5f3921",
+              "doorColor": "#7a4a2b"
+            },
+            {
+              "side": "north",
+              "type": "green_screen_window",
+              "offset": 0.72,
+              "width": 1.08,
+              "height": 1.15,
+              "sillHeight": 1.32
+            }
+          ],
+          "furniture": [
+            {
+              "kind": "builtin_wood_closet",
+              "x": -0.45,
+              "z": 1.24,
+              "rotationY": 3.141592653589793
+            },
+            {
+              "kind": "table_teal_orange",
+              "x": -0.68,
+              "z": -1.24,
+              "rotationY": 0
+            },
+            {
+              "kind": "bed_single_floral",
+              "x": 0.75,
+              "z": -0.95,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "ac_unit",
+              "x": -0.68,
+              "z": -1.44,
+              "rotationY": 0
+            },
+            {
+              "kind": "ceiling_fan_white",
+              "x": 0.15,
+              "z": -0.35
+            },
+            {
+              "kind": "doormat_striped",
+              "x": -1.35,
+              "z": 0.4,
+              "rotationY": 1.5707963267948966
+            },
+            {
+              "kind": "toilet",
+              "x": 1.35,
+              "z": 0.9,
+              "rotationY": -1.5707963267948966
+            },
+            {
+              "kind": "shower",
+              "x": 1.22,
+              "z": 0.15
+            }
+          ],
+          "walkPoint": {
+            "x": 3.05,
+            "z": -4.85,
+            "lookAtX": 0.5,
+            "lookAtZ": -4.65
+          },
+          "connectedRoomIds": [
+            "ar-dapur-2f"
           ]
         }
       ]

@@ -201,7 +201,10 @@ export interface BuildingSpec {
     trees?: { x: number; z: number; scale?: number }[];
     paths?: { x: number; z: number; width: number; depth: number }[];
     mezzanineCompound?: boolean;
+    kostAchmadRaihanCompound?: boolean;
+    /** @deprecated Use kostAchmadRaihanCompound */
     kostAcCompound?: boolean;
+    /** @deprecated Use kostAchmadRaihanCompound */
     kostNonAcCompound?: boolean;
   };
   rooms: RoomSpec[];

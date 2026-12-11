@@ -16,11 +16,16 @@ async function ensureDataFile(): Promise<void> {
     await fs.access(DATA_FILE);
     const raw = await fs.readFile(DATA_FILE, "utf-8");
     const parsed = JSON.parse(raw) as Property[];
-    const seedIds = new Set(SEED_PROPERTIES.map((p) => p.id));
     const hasCurrentSeeds =
       Array.isArray(parsed) &&
-      parsed.length > 0 &&
-      parsed.some((p) => seedIds.has(p.id));
+      parsed.length === SEED_PROPERTIES.length &&
+      SEED_PROPERTIES.every((seed) => {
+        const stored = parsed.find((p) => p.id === seed.id);
+        if (!stored) return false;
+        const storedRoomIds = stored.building.rooms.map((r) => r.id).join(",");
+        const seedRoomIds = seed.building.rooms.map((r) => r.id).join(",");
+        return storedRoomIds === seedRoomIds;
+      });
     if (!hasCurrentSeeds) {
       await fs.writeFile(
         DATA_FILE,
