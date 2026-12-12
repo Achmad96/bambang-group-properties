@@ -4,13 +4,16 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Box,
   CheckCircle2,
+  LayoutList,
   LogOut,
   Pencil,
   Save,
   X,
 } from "lucide-react";
 import type { Property, RoomSpec, RoomStatus } from "@/types/property";
+import { BuildingEditorClient } from "@/components/editor/BuildingEditorClient";
 import { useLocale } from "@/components/LocaleProvider";
 import {
   formatIDR,
@@ -39,6 +42,12 @@ export function AdminDashboardClient({
   );
   const [savingId, setSavingId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [workspaceMode, setWorkspaceMode] = useState<"overview" | "editor">(
+    "overview"
+  );
+  const [editorFocusRoomId, setEditorFocusRoomId] = useState<string | null>(
+    null
+  );
 
   const [editingRoom, setEditingRoom] = useState<RoomSpec | null>(null);
   const [roomForm, setRoomForm] = useState({
@@ -73,6 +82,7 @@ export function AdminDashboardClient({
 
   const selectPropertyTab = (prop: Property) => {
     setActivePropId(prop.id);
+    setEditorFocusRoomId(null);
     setPropDraft({
       whatsappNumber: prop.whatsappNumber,
       address: prop.address,
@@ -306,7 +316,11 @@ export function AdminDashboardClient({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div
+      className={`mx-auto px-4 py-8 sm:px-6 lg:px-8 ${
+        workspaceMode === "editor" ? "max-w-[1580px]" : "max-w-7xl"
+      }`}
+    >
       {/* Toast Notification */}
       {toast && (
         <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 border border-white/15 bg-[#191714] px-4 py-2.5 text-xs font-medium text-[#FAF8F4] shadow-lg">
@@ -325,17 +339,48 @@ export function AdminDashboardClient({
             {t.admin.consoleHeading}
           </h1>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="inline-flex items-center gap-1.5 self-start border border-[#CFC7B9] bg-[#FAF8F4] px-4 py-2 text-xs font-medium text-[#191714] transition hover:border-[#8E2F26] hover:text-[#8E2F26] sm:self-auto"
-        >
-          <LogOut className="h-3.5 w-3.5" />
-          {t.admin.signOut}
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Workspace Switcher: Portfolio vs 3D Building Editor */}
+          <div className="inline-flex items-center border border-[#CFC7B9] bg-[#FAF8F4] p-0.5">
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode("overview")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition ${
+                workspaceMode === "overview"
+                  ? "bg-[#191714] text-[#FAF8F4]"
+                  : "text-[#575148] hover:text-[#191714]"
+              }`}
+            >
+              <LayoutList className="h-3.5 w-3.5" />
+              {t.editor.workspaceOverview}
+            </button>
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode("editor")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition ${
+                workspaceMode === "editor"
+                  ? "bg-[#9E472A] text-[#FAF8F4]"
+                  : "text-[#575148] hover:text-[#191714]"
+              }`}
+            >
+              <Box className="h-3.5 w-3.5" />
+              {t.editor.workspace3DEditor}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 border border-[#CFC7B9] bg-[#FAF8F4] px-4 py-2 text-xs font-medium text-[#191714] transition hover:border-[#8E2F26] hover:text-[#8E2F26]"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            {t.admin.signOut}
+          </button>
+        </div>
       </div>
 
-      {/* KPI Strip */}
+      {/* KPI Strip (shown in Overview workspace) */}
+      {workspaceMode === "overview" && (
       <div className="mt-6 grid border border-[#DDD6CA] bg-[#FAF8F4] sm:grid-cols-2 lg:grid-cols-4">
         {[
           { label: t.admin.kpiProperties, value: kpis.propertyCount },
@@ -368,9 +413,10 @@ export function AdminDashboardClient({
           </div>
         ))}
       </div>
+      )}
 
       {/* Property Switcher Tabs */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6CA]">
+      <div className={`${workspaceMode === "editor" ? "mt-5" : "mt-8"} flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6CA]`}>
         <div className="flex flex-wrap gap-6">
           {properties.map((prop) => {
             const active = activeProperty?.id === prop.id;
@@ -405,7 +451,20 @@ export function AdminDashboardClient({
         )}
       </div>
 
-      {activeProperty && (
+      {activeProperty && workspaceMode === "editor" && (
+        <BuildingEditorClient
+          property={activeProperty}
+          initialRoomId={editorFocusRoomId}
+          onPropertySaved={(updated) => {
+            setProperties((prev) =>
+              prev.map((p) => (p.id === updated.id ? updated : p))
+            );
+          }}
+          onNotify={showToast}
+        />
+      )}
+
+      {activeProperty && workspaceMode === "overview" && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           {/* Property Settings Form */}
           <form
@@ -627,6 +686,20 @@ export function AdminDashboardClient({
                         >
                           {t.admin.spaceBadge}
                         </span>
+                      )}
+
+                      {!room.isVoid && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditorFocusRoomId(room.id);
+                            setWorkspaceMode("editor");
+                          }}
+                          className="inline-flex items-center gap-1 border border-[#CFC7B9] bg-[#FAF8F4] px-2.5 py-1.5 text-xs font-medium text-[#9E472A] transition hover:border-[#9E472A] hover:bg-[#9E472A] hover:text-[#FAF8F4]"
+                        >
+                          <Box className="h-3 w-3" />
+                          {t.editor.edit3DRoomBtn}
+                        </button>
                       )}
 
                       <button

@@ -80,7 +80,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
         <group>
           <mesh position={[0, 1.02, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.15, 2.04, 0.56]} />
-            <meshStandardMaterial color="#e8e1d5" roughness={0.55} />
+            <meshStandardMaterial color={customColor ?? "#e8e1d5"} roughness={0.55} />
           </mesh>
           {/* Center door seam */}
           <mesh position={[0, 1.02, 0.285]}>
@@ -105,7 +105,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
           {/* Tabletop */}
           <mesh position={[0, 0.74, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.18, 0.05, 0.58]} />
-            <meshStandardMaterial color="#b07c52" roughness={0.55} />
+            <meshStandardMaterial color={customColor ?? "#b07c52"} roughness={0.55} />
           </mesh>
           {/* Legs */}
           {[
@@ -224,7 +224,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
         <group>
           <mesh position={[0, 0.36, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.95, 0.06, 0.56]} />
-            <meshStandardMaterial color="#9e6d47" roughness={0.55} />
+            <meshStandardMaterial color={customColor ?? "#9e6d47"} roughness={0.55} />
           </mesh>
           {[
             [-0.4, 0.18, -0.22],
@@ -245,7 +245,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
         <group>
           <mesh position={[0, 0.26, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.6, 0.44, 0.42]} />
-            <meshStandardMaterial color="#8d5e3c" roughness={0.6} />
+            <meshStandardMaterial color={customColor ?? "#8d5e3c"} roughness={0.6} />
           </mesh>
           {/* TV Screen */}
           <mesh position={[0, 0.96, -0.06]} castShadow>
@@ -266,7 +266,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
           {/* Table */}
           <mesh position={[0, 0.74, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.38, 0.06, 0.84]} />
-            <meshStandardMaterial color="#a67249" roughness={0.55} />
+            <meshStandardMaterial color={customColor ?? "#a67249"} roughness={0.55} />
           </mesh>
           {[
             [-0.6, 0.37, -0.34],
@@ -321,7 +321,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
           {/* Base cabinets */}
           <mesh position={[0, 0.43, 0]} castShadow receiveShadow>
             <boxGeometry args={[2.3, 0.86, 0.62]} />
-            <meshStandardMaterial color="#ebe5da" roughness={0.5} />
+            <meshStandardMaterial color={customColor ?? "#ebe5da"} roughness={0.5} />
           </mesh>
           {/* Stone Countertop */}
           <mesh position={[0, 0.88, 0]} castShadow receiveShadow>
@@ -351,7 +351,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
         <group>
           <mesh position={[0, 0.92, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.68, 1.84, 0.68]} />
-            <meshStandardMaterial color="#d7dce2" metalness={0.35} roughness={0.3} />
+            <meshStandardMaterial color={customColor ?? "#d7dce2"} metalness={0.35} roughness={0.3} />
           </mesh>
           <mesh position={[0, 1.18, 0.345]}>
             <boxGeometry args={[0.66, 0.018, 0.01]} />
@@ -503,7 +503,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
         <group>
           <mesh position={[0, 0.38, 0]} castShadow>
             <boxGeometry args={[1.05, 0.76, 0.34]} />
-            <meshStandardMaterial color="#966541" roughness={0.6} />
+            <meshStandardMaterial color={customColor ?? "#966541"} roughness={0.6} />
           </mesh>
         </group>
       );
@@ -2045,7 +2045,7 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
         <group>
           <mesh position={[0, 0.008, 0]} receiveShadow>
             <boxGeometry args={[0.56, 0.012, 0.36]} />
-            <meshStandardMaterial color="#2b8274" roughness={0.95} />
+            <meshStandardMaterial color={customColor ?? "#2b8274"} roughness={0.95} />
           </mesh>
           <mesh position={[-0.14, 0.015, 0]}>
             <boxGeometry args={[0.14, 0.005, 0.35]} />
@@ -2057,5 +2057,183 @@ function renderFurniture(kind: FurnitureItem["kind"], customColor?: string) {
           </mesh>
         </group>
       );
+
+    case "bookshelf": {
+      const wood = customColor ?? "#8c5f3d";
+      return (
+        <group>
+          {/* Side frames */}
+          <mesh position={[-0.43, 0.92, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.04, 1.84, 0.34]} />
+            <meshStandardMaterial color={wood} roughness={0.62} />
+          </mesh>
+          <mesh position={[0.43, 0.92, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.04, 1.84, 0.34]} />
+            <meshStandardMaterial color={wood} roughness={0.62} />
+          </mesh>
+          {/* Back panel */}
+          <mesh position={[0, 0.92, -0.155]} receiveShadow>
+            <boxGeometry args={[0.88, 1.82, 0.02]} />
+            <meshStandardMaterial color="#724c30" roughness={0.7} />
+          </mesh>
+          {/* 5 Horizontal shelves */}
+          {[0.08, 0.48, 0.9, 1.32, 1.82].map((sy, idx) => (
+            <mesh key={idx} position={[0, sy, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.84, 0.035, 0.32]} />
+              <meshStandardMaterial color={wood} roughness={0.58} />
+            </mesh>
+          ))}
+          {/* Stylized book rows */}
+          <mesh position={[-0.2, 0.62, 0.01]} castShadow>
+            <boxGeometry args={[0.26, 0.24, 0.2]} />
+            <meshStandardMaterial color="#3b5e4c" roughness={0.85} />
+          </mesh>
+          <mesh position={[0.16, 0.6, 0.02]} castShadow>
+            <boxGeometry args={[0.24, 0.2, 0.19]} />
+            <meshStandardMaterial color="#b45a3a" roughness={0.85} />
+          </mesh>
+          <mesh position={[-0.1, 1.04, 0.01]} castShadow>
+            <boxGeometry args={[0.34, 0.24, 0.2]} />
+            <meshStandardMaterial color="#d4c6af" roughness={0.85} />
+          </mesh>
+          <mesh position={[0.22, 1.02, 0.02]} castShadow>
+            <boxGeometry args={[0.18, 0.2, 0.18]} />
+            <meshStandardMaterial color="#2f4259" roughness={0.85} />
+          </mesh>
+          <mesh position={[-0.14, 1.46, 0.01]} castShadow>
+            <boxGeometry args={[0.28, 0.24, 0.2]} />
+            <meshStandardMaterial color="#8f3d33" roughness={0.85} />
+          </mesh>
+        </group>
+      );
+    }
+
+    case "nightstand": {
+      const body = customColor ?? "#9c6d48";
+      return (
+        <group>
+          {/* Cabinet body */}
+          <mesh position={[0, 0.3, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.5, 0.44, 0.42]} />
+            <meshStandardMaterial color={body} roughness={0.6} />
+          </mesh>
+          {/* Legs */}
+          {[
+            [-0.21, 0.05, -0.17],
+            [0.21, 0.05, -0.17],
+            [-0.21, 0.05, 0.17],
+            [0.21, 0.05, 0.17],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <boxGeometry args={[0.04, 0.1, 0.04]} />
+              <meshStandardMaterial color="#3c2c20" roughness={0.65} />
+            </mesh>
+          ))}
+          {/* Drawer fronts & brass pulls */}
+          <mesh position={[0, 0.4, 0.215]}>
+            <boxGeometry args={[0.42, 0.16, 0.015]} />
+            <meshStandardMaterial color={body} roughness={0.55} />
+          </mesh>
+          <mesh position={[0, 0.21, 0.215]}>
+            <boxGeometry args={[0.42, 0.16, 0.015]} />
+            <meshStandardMaterial color={body} roughness={0.55} />
+          </mesh>
+          <mesh position={[0, 0.4, 0.23]}>
+            <boxGeometry args={[0.09, 0.02, 0.02]} />
+            <meshStandardMaterial color="#c4a265" metalness={0.5} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0.21, 0.23]}>
+            <boxGeometry args={[0.09, 0.02, 0.02]} />
+            <meshStandardMaterial color="#c4a265" metalness={0.5} roughness={0.35} />
+          </mesh>
+          {/* Bedside table lamp */}
+          <mesh position={[0.02, 0.58, -0.02]} castShadow>
+            <cylinderGeometry args={[0.05, 0.065, 0.12, 12]} />
+            <meshStandardMaterial color="#dcd5c7" roughness={0.5} />
+          </mesh>
+          <mesh position={[0.02, 0.72, -0.02]} castShadow>
+            <cylinderGeometry args={[0.09, 0.13, 0.18, 14]} />
+            <meshStandardMaterial
+              color="#f5ecd8"
+              emissive="#ffe0a8"
+              emissiveIntensity={0.35}
+              roughness={0.85}
+            />
+          </mesh>
+        </group>
+      );
+    }
+
+    case "armchair": {
+      const fabric = customColor ?? "#8a6d56";
+      return (
+        <group>
+          {/* Tapered timber legs */}
+          {[
+            [-0.34, 0.12, -0.32],
+            [0.34, 0.12, -0.32],
+            [-0.34, 0.12, 0.32],
+            [0.34, 0.12, 0.32],
+          ].map(([lx, ly, lz], i) => (
+            <mesh key={i} position={[lx, ly, lz]} castShadow>
+              <cylinderGeometry args={[0.026, 0.018, 0.24, 8]} />
+              <meshStandardMaterial color="#593c26" roughness={0.65} />
+            </mesh>
+          ))}
+          {/* Seat cushion */}
+          <mesh position={[0, 0.32, 0.03]} castShadow receiveShadow>
+            <boxGeometry args={[0.78, 0.22, 0.74]} />
+            <meshStandardMaterial color={fabric} roughness={0.9} />
+          </mesh>
+          {/* Backrest */}
+          <mesh position={[0, 0.64, -0.28]} rotation={[-0.12, 0, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.78, 0.5, 0.18]} />
+            <meshStandardMaterial color={fabric} roughness={0.9} />
+          </mesh>
+          {/* Armrests */}
+          <mesh position={[-0.35, 0.49, 0.02]} castShadow>
+            <boxGeometry args={[0.12, 0.24, 0.72]} />
+            <meshStandardMaterial color={fabric} roughness={0.9} />
+          </mesh>
+          <mesh position={[0.35, 0.49, 0.02]} castShadow>
+            <boxGeometry args={[0.12, 0.24, 0.72]} />
+            <meshStandardMaterial color={fabric} roughness={0.9} />
+          </mesh>
+          {/* Accent pillow */}
+          <mesh position={[0, 0.52, -0.14]} rotation={[0.14, 0.08, 0]} castShadow>
+            <boxGeometry args={[0.36, 0.28, 0.1]} />
+            <meshStandardMaterial color="#eae2d2" roughness={0.92} />
+          </mesh>
+        </group>
+      );
+    }
+
+    case "floor_lamp": {
+      const shade = customColor ?? "#f2e7d3";
+      return (
+        <group>
+          {/* Heavy weighted base */}
+          <mesh position={[0, 0.02, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.17, 0.18, 0.04, 18]} />
+            <meshStandardMaterial color="#2c2f36" metalness={0.45} roughness={0.4} />
+          </mesh>
+          {/* Slim tall pole */}
+          <mesh position={[0, 0.78, 0]} castShadow>
+            <cylinderGeometry args={[0.015, 0.018, 1.52, 10]} />
+            <meshStandardMaterial color="#383c44" metalness={0.5} roughness={0.35} />
+          </mesh>
+          {/* Warm drum lampshade */}
+          <mesh position={[0, 1.56, 0]} castShadow>
+            <cylinderGeometry args={[0.16, 0.22, 0.28, 18]} />
+            <meshStandardMaterial
+              color={shade}
+              emissive="#ffe2b0"
+              emissiveIntensity={0.45}
+              roughness={0.85}
+            />
+          </mesh>
+        </group>
+      );
+    }
   }
 }

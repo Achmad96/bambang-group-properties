@@ -1,22 +1,43 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
-import { useFrame } from "@react-three/fiber";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type {
   FloorMaterial,
+  FurnitureKind,
   Property,
   RoomSpec,
   StaircaseSpec,
   WallSide,
 } from "@/types/property";
 import { formatIDR, getStatusMeta } from "@/lib/format";
+import { getFurnitureMeta } from "@/lib/furniture-catalog";
 import { FurnitureMesh } from "./FurnitureMesh";
 import { SceneHtml } from "./SceneHtml";
 import { WallSegment } from "./WallSegment";
 
 export type ViewMode = "dollhouse" | "walkthrough";
 export type FloorFilter = "all" | number;
+
+export interface EditorSceneConfig {
+  active: boolean;
+  selectedFurniture: { roomId: string; index: number } | null;
+  placingItem: {
+    kind: FurnitureKind;
+    rotationY: number;
+    color?: string;
+    scale: number;
+  } | null;
+  snapGrid: number;
+  showGrid: boolean;
+  showRoomBadges: boolean;
+  onSelectFurniture: (roomId: string, index: number) => void;
+  onMoveFurniture: (roomId: string, index: number, x: number, z: number) => void;
+  onMoveFurnitureEnd: () => void;
+  onPlaceFurniture: (roomId: string, x: number, z: number, shiftKey: boolean) => void;
+  onDraggingChange: (dragging: boolean) => void;
+}
 
 interface BuildingSceneProps {
   property: Property;
@@ -28,6 +49,7 @@ interface BuildingSceneProps {
   lightingMode: "day" | "evening";
   onSelectRoom: (room: RoomSpec) => void;
   onWalkToRoom: (room: RoomSpec) => void;
+  editor?: EditorSceneConfig;
 }
 
 const FLOOR_COLORS: Record<FloorMaterial, { color: string; roughness: number }> = {
@@ -54,15 +76,130 @@ export function BuildingScene({
   lightingMode,
   onSelectRoom,
   onWalkToRoom,
+  editor,
 }: BuildingSceneProps) {
   const { building } = property;
+  const { camera, gl, controls } = useThree();
+  const controlsRef = useRef(controls);
+  controlsRef.current = controls;
   const [hoveredRoomId, setHoveredRoomId] = useState<string | null>(null);
+  const [hoveredFurniture, setHoveredFurniture] = useState<{
+    roomId: string;
+    index: number;
+  } | null>(null);
+  const [placementGhost, setPlacementGhost] = useState<{
+    roomId: string;
+    x: number;
+    z: number;
+  } | null>(null);
+
+  const editorRef = useRef(editor);
+  editorRef.current = editor;
+
+  const dragRef = useRef<{
+    roomId: string;
+    index: number;
+    roomX: number;
+    roomZ: number;
+    roomW: number;
+    roomD: number;
+    floorY: number;
+    offsetX: number;
+    offsetZ: number;
+    moved: boolean;
+  } | null>(null);
+
+  const raycasterRef = useRef(new THREE.Raycaster());
+  const ndcRef = useRef(new THREE.Vector2());
+  const hitPointRef = useRef(new THREE.Vector3());
+  const planeRef = useRef(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0));
+
+  const snapCoord = (value: number, step: number) => {
+    if (step <= 0) return Number(value.toFixed(3));
+    return Number((Math.round(value / step) * step).toFixed(3));
+  };
+
+  // Clear ghost preview whenever placement mode turns off
+  useEffect(() => {
+    if (!editor?.placingItem) {
+      setPlacementGhost(null);
+    }
+  }, [editor?.placingItem]);
+
+  // Global pointer tracking for smooth 3D floor-plane furniture dragging
+  useEffect(() => {
+    if (!editor?.active) return;
+
+    const onWindowPointerMove = (ev: PointerEvent) => {
+      const drag = dragRef.current;
+      const ed = editorRef.current;
+      if (!drag || !ed) return;
+
+      const rect = gl.domElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      ndcRef.current.set(
+        ((ev.clientX - rect.left) / rect.width) * 2 - 1,
+        -((ev.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycasterRef.current.setFromCamera(ndcRef.current, camera);
+      planeRef.current.set(new THREE.Vector3(0, 1, 0), -drag.floorY);
+
+      if (raycasterRef.current.ray.intersectPlane(planeRef.current, hitPointRef.current)) {
+        const rawX = hitPointRef.current.x + drag.offsetX - drag.roomX;
+        const rawZ = hitPointRef.current.z + drag.offsetZ - drag.roomZ;
+        const snappedX = snapCoord(rawX, ed.snapGrid);
+        const snappedZ = snapCoord(rawZ, ed.snapGrid);
+        const maxHalfX = Math.max(0.15, drag.roomW / 2 - 0.1);
+        const maxHalfZ = Math.max(0.15, drag.roomD / 2 - 0.1);
+        const clampedX = THREE.MathUtils.clamp(snappedX, -maxHalfX, maxHalfX);
+        const clampedZ = THREE.MathUtils.clamp(snappedZ, -maxHalfZ, maxHalfZ);
+        drag.moved = true;
+        ed.onMoveFurniture(drag.roomId, drag.index, clampedX, clampedZ);
+      }
+    };
+
+    const onWindowPointerUp = () => {
+      const drag = dragRef.current;
+      const ed = editorRef.current;
+      if (!drag) return;
+      const wasMoved = drag.moved;
+      dragRef.current = null;
+      document.body.style.cursor = "auto";
+      if (controlsRef.current && "enabled" in controlsRef.current) {
+        (controlsRef.current as { enabled: boolean }).enabled = true;
+      }
+      ed?.onDraggingChange(false);
+      if (wasMoved) {
+        ed?.onMoveFurnitureEnd();
+      }
+    };
+
+    window.addEventListener("pointermove", onWindowPointerMove);
+    window.addEventListener("pointerup", onWindowPointerUp);
+    return () => {
+      window.removeEventListener("pointermove", onWindowPointerMove);
+      window.removeEventListener("pointerup", onWindowPointerUp);
+      if (dragRef.current) {
+        dragRef.current = null;
+        document.body.style.cursor = "auto";
+        if (controlsRef.current && "enabled" in controlsRef.current) {
+          (controlsRef.current as { enabled: boolean }).enabled = true;
+        }
+        editorRef.current?.onDraggingChange(false);
+      }
+    };
+  }, [editor?.active, camera, gl]);
 
   const showRoof = viewMode === "walkthrough" || visibleFloor === "all";
   const maxVisibleFloor =
     viewMode === "walkthrough" || visibleFloor === "all"
       ? building.floorCount - 1
       : visibleFloor;
+
+  const editorGridY =
+    (visibleFloor === "all" ? 0 : visibleFloor) * building.floorHeight + 0.018;
+  const editorGridSize = Math.ceil(Math.max(building.lotWidth, building.lotDepth) + 6);
 
   const activeWalkRoom = useMemo(
     () => building.rooms.find((r) => r.id === activeWalkRoomId) ?? null,
@@ -271,21 +408,25 @@ export function BuildingScene({
           const showBadge =
             !room.isVoid &&
             viewMode === "dollhouse" &&
-            (isTopCutawayFloor
-              ? property.type === "boarding_house"
-                ? room.rentable ||
-                  room.category === "kitchen" ||
-                  room.category === "bedroom"
-                : room.category === "bedroom" ||
-                  room.category === "living" ||
-                  room.category === "kitchen"
-              : visibleFloor === "all" &&
-                room.floor === building.floorCount - 1 &&
-                (property.type === "boarding_house"
-                  ? room.rentable
+            (editor?.active ? editor.showRoomBadges : true) &&
+            (editor?.active
+              ? isTopCutawayFloor ||
+                (visibleFloor === "all" && room.floor === building.floorCount - 1)
+              : isTopCutawayFloor
+                ? property.type === "boarding_house"
+                  ? room.rentable ||
+                    room.category === "kitchen" ||
+                    room.category === "bedroom"
                   : room.category === "bedroom" ||
                     room.category === "living" ||
-                    room.category === "kitchen"));
+                    room.category === "kitchen"
+                : visibleFloor === "all" &&
+                  room.floor === building.floorCount - 1 &&
+                  (property.type === "boarding_house"
+                    ? room.rentable
+                    : room.category === "bedroom" ||
+                      room.category === "living" ||
+                      room.category === "kitchen"));
 
           return (
             <group
@@ -301,17 +442,66 @@ export function BuildingScene({
                   onClick={(e) => {
                     if (viewMode !== "dollhouse") return;
                     e.stopPropagation();
+                    if (editor?.active && editor.placingItem) {
+                      const rawX = e.point.x - room.bounds.x;
+                      const rawZ = e.point.z - room.bounds.z;
+                      const maxHalfX = Math.max(0.15, room.bounds.width / 2 - 0.1);
+                      const maxHalfZ = Math.max(0.15, room.bounds.depth / 2 - 0.1);
+                      const px = THREE.MathUtils.clamp(
+                        snapCoord(rawX, editor.snapGrid),
+                        -maxHalfX,
+                        maxHalfX
+                      );
+                      const pz = THREE.MathUtils.clamp(
+                        snapCoord(rawZ, editor.snapGrid),
+                        -maxHalfZ,
+                        maxHalfZ
+                      );
+                      editor.onPlaceFurniture(room.id, px, pz, e.shiftKey);
+                      return;
+                    }
                     onSelectRoom(room);
+                  }}
+                  onPointerMove={(e) => {
+                    if (viewMode !== "dollhouse" || !editor?.active || !editor.placingItem) {
+                      return;
+                    }
+                    e.stopPropagation();
+                    const rawX = e.point.x - room.bounds.x;
+                    const rawZ = e.point.z - room.bounds.z;
+                    const maxHalfX = Math.max(0.15, room.bounds.width / 2 - 0.1);
+                    const maxHalfZ = Math.max(0.15, room.bounds.depth / 2 - 0.1);
+                    const px = THREE.MathUtils.clamp(
+                      snapCoord(rawX, editor.snapGrid),
+                      -maxHalfX,
+                      maxHalfX
+                    );
+                    const pz = THREE.MathUtils.clamp(
+                      snapCoord(rawZ, editor.snapGrid),
+                      -maxHalfZ,
+                      maxHalfZ
+                    );
+                    setPlacementGhost((prev) =>
+                      prev &&
+                      prev.roomId === room.id &&
+                      prev.x === px &&
+                      prev.z === pz
+                        ? prev
+                        : { roomId: room.id, x: px, z: pz }
+                    );
                   }}
                   onPointerOver={(e) => {
                     if (viewMode !== "dollhouse") return;
                     e.stopPropagation();
                     setHoveredRoomId(room.id);
-                    document.body.style.cursor = "pointer";
+                    document.body.style.cursor =
+                      editor?.active && editor.placingItem ? "crosshair" : "pointer";
                   }}
                   onPointerOut={() => {
                     setHoveredRoomId((prev) => (prev === room.id ? null : prev));
-                    document.body.style.cursor = "auto";
+                    if (!dragRef.current) {
+                      document.body.style.cursor = "auto";
+                    }
                   }}
                 >
                   <boxGeometry args={[room.bounds.width, 0.1, room.bounds.depth]} />
@@ -329,7 +519,11 @@ export function BuildingScene({
                   isHovered ||
                   (showStatusOverlay &&
                     (room.rentable || property.type === "rented_house"))) && (
-                  <mesh position={[0, 0.106, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                  <mesh
+                    position={[0, 0.106, 0]}
+                    rotation={[-Math.PI / 2, 0, 0]}
+                    raycast={() => null}
+                  >
                     <planeGeometry
                       args={[room.bounds.width - 0.18, room.bounds.depth - 0.18]}
                     />
@@ -342,10 +536,31 @@ export function BuildingScene({
                             : "#234E3C"
                       }
                       transparent
-                      opacity={isSelected ? 0.34 : isHovered ? 0.22 : 0.14}
+                      opacity={
+                        editor?.active
+                          ? isSelected
+                            ? 0.14
+                            : isHovered
+                              ? 0.12
+                              : 0.08
+                          : isSelected
+                            ? 0.34
+                            : isHovered
+                              ? 0.22
+                              : 0.14
+                      }
                     />
                   </mesh>
                 )}
+
+              {/* Editor Selected Room Crisp Perimeter Frame */}
+              {editor?.active && !room.isVoid && isSelected && viewMode === "dollhouse" && (
+                <RoomOutlineFrame
+                  width={room.bounds.width}
+                  depth={room.bounds.depth}
+                  color="#9E472A"
+                />
+              )}
 
               {/* 4 Walls with Real Cutout Openings */}
               {ALL_SIDES.map((side) => (
@@ -365,11 +580,131 @@ export function BuildingScene({
                 />
               ))}
 
-              {/* Furniture Pieces */}
+              {/* Furniture Pieces (interactive select & drag when Editor is active) */}
               <group position={[0, 0.1, 0]}>
-                {room.furniture.map((item, idx) => (
-                  <FurnitureMesh key={`${room.id}-f-${idx}`} item={item} />
-                ))}
+                {room.furniture.map((item, idx) => {
+                  const isFurnSelected =
+                    Boolean(editor?.active) &&
+                    editor?.selectedFurniture?.roomId === room.id &&
+                    editor?.selectedFurniture?.index === idx;
+                  const isFurnHovered =
+                    Boolean(editor?.active) &&
+                    !editor?.placingItem &&
+                    hoveredFurniture?.roomId === room.id &&
+                    hoveredFurniture?.index === idx;
+                  const meta = isFurnSelected || isFurnHovered ? getFurnitureMeta(item.kind) : null;
+                  const itemScale = item.scale ?? 1;
+
+                  if (!editor?.active || viewMode !== "dollhouse") {
+                    return <FurnitureMesh key={`${room.id}-f-${idx}`} item={item} />;
+                  }
+
+                  return (
+                    <group
+                      key={`${room.id}-f-${idx}`}
+                      onPointerDown={(e) => {
+                        if (e.button !== 0 || editor.placingItem) return;
+                        e.stopPropagation();
+                        onSelectRoom(room);
+                        editor.onSelectFurniture(room.id, idx);
+
+                        const floorY = yOffset + 0.1;
+                        planeRef.current.set(new THREE.Vector3(0, 1, 0), -floorY);
+                        let offsetX = 0;
+                        let offsetZ = 0;
+                        if (e.ray.intersectPlane(planeRef.current, hitPointRef.current)) {
+                          offsetX = room.bounds.x + item.x - hitPointRef.current.x;
+                          offsetZ = room.bounds.z + item.z - hitPointRef.current.z;
+                        }
+                        dragRef.current = {
+                          roomId: room.id,
+                          index: idx,
+                          roomX: room.bounds.x,
+                          roomZ: room.bounds.z,
+                          roomW: room.bounds.width,
+                          roomD: room.bounds.depth,
+                          floorY,
+                          offsetX,
+                          offsetZ,
+                          moved: false,
+                        };
+                        if (controlsRef.current && "enabled" in controlsRef.current) {
+                          (controlsRef.current as { enabled: boolean }).enabled = false;
+                        }
+                        editor.onDraggingChange(true);
+                        document.body.style.cursor = "grabbing";
+                      }}
+                      onClick={(e) => {
+                        if (editor.placingItem) return;
+                        e.stopPropagation();
+                      }}
+                      onPointerOver={(e) => {
+                        if (editor.placingItem) return;
+                        e.stopPropagation();
+                        setHoveredFurniture({ roomId: room.id, index: idx });
+                        if (!dragRef.current) {
+                          document.body.style.cursor = "grab";
+                        }
+                      }}
+                      onPointerOut={() => {
+                        setHoveredFurniture((prev) =>
+                          prev && prev.roomId === room.id && prev.index === idx
+                            ? null
+                            : prev
+                        );
+                        if (!dragRef.current) {
+                          document.body.style.cursor = "auto";
+                        }
+                      }}
+                    >
+                      <FurnitureMesh item={item} />
+                      {(isFurnSelected || isFurnHovered) && meta && (
+                        <FurnitureSelectionGizmo
+                          x={item.x}
+                          z={item.z}
+                          rotationY={item.rotationY ?? 0}
+                          width={meta.footprint.width * itemScale}
+                          depth={meta.footprint.depth * itemScale}
+                          color={isFurnSelected ? "#9E472A" : "#234E3C"}
+                          selected={isFurnSelected}
+                        />
+                      )}
+                    </group>
+                  );
+                })}
+
+                {/* Live 3D Ghost Preview when placing Household Furniture */}
+                {editor?.active &&
+                  viewMode === "dollhouse" &&
+                  editor.placingItem &&
+                  placementGhost &&
+                  placementGhost.roomId === room.id && (() => {
+                    const meta = getFurnitureMeta(editor.placingItem.kind);
+                    const sc = editor.placingItem.scale;
+                    return (
+                      <NonInteractiveGhost>
+                        <FurnitureMesh
+                          item={{
+                            kind: editor.placingItem.kind,
+                            x: placementGhost.x,
+                            z: placementGhost.z,
+                            rotationY: editor.placingItem.rotationY,
+                            color: editor.placingItem.color,
+                            scale: sc,
+                          }}
+                        />
+                        <FurnitureSelectionGizmo
+                          x={placementGhost.x}
+                          z={placementGhost.z}
+                          rotationY={editor.placingItem.rotationY}
+                          width={meta.footprint.width * sc}
+                          depth={meta.footprint.depth * sc}
+                          color="#234E3C"
+                          selected
+                        />
+                      </NonInteractiveGhost>
+                    );
+                  })()}
               </group>
 
               {/* Ceiling Slab & Warm Ceiling Fixture (in Walkthrough / enclosed) */}
@@ -513,6 +848,20 @@ export function BuildingScene({
           roofStyle={building.roofStyle}
           roofColor={building.roofColor}
           accentWoodColor={building.accentWoodColor}
+        />
+      )}
+
+      {/* ===================== EDITOR ARCHITECTURAL GRID ===================== */}
+      {editor?.active && editor.showGrid && viewMode === "dollhouse" && (
+        <gridHelper
+          args={[
+            editorGridSize,
+            editorGridSize * 2,
+            lightingMode === "day" ? "#9E472A" : "#C97C5D",
+            lightingMode === "day" ? "#BFB6A7" : "#3A4252",
+          ]}
+          position={[0, editorGridY, 0]}
+          raycast={() => null}
         />
       )}
 
@@ -1853,4 +2202,114 @@ function WalkWaypoint({
       </SceneHtml>
     </group>
   );
+}
+
+function RoomOutlineFrame({
+  width,
+  depth,
+  color,
+}: {
+  width: number;
+  depth: number;
+  color: string;
+}) {
+  const thickness = 0.06;
+  const y = 0.114;
+  return (
+    <group raycast={() => null}>
+      <mesh position={[0, y, -depth / 2 + thickness / 2]} raycast={() => null}>
+        <boxGeometry args={[width, 0.018, thickness]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[0, y, depth / 2 - thickness / 2]} raycast={() => null}>
+        <boxGeometry args={[width, 0.018, thickness]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[-width / 2 + thickness / 2, y, 0]} raycast={() => null}>
+        <boxGeometry args={[thickness, 0.018, depth]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[width / 2 - thickness / 2, y, 0]} raycast={() => null}>
+        <boxGeometry args={[thickness, 0.018, depth]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+    </group>
+  );
+}
+
+function FurnitureSelectionGizmo({
+  x,
+  z,
+  rotationY,
+  width,
+  depth,
+  color,
+  selected,
+}: {
+  x: number;
+  z: number;
+  rotationY: number;
+  width: number;
+  depth: number;
+  color: string;
+  selected: boolean;
+}) {
+  const pad = 0.09;
+  const w = Math.max(0.38, width + pad * 2);
+  const d = Math.max(0.38, depth + pad * 2);
+  const bar = selected ? 0.042 : 0.026;
+  const y = 0.022;
+
+  return (
+    <group position={[x, y, z]} rotation={[0, rotationY, 0]} raycast={() => null}>
+      {/* Soft footprint tint */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.004, 0]} raycast={() => null}>
+        <planeGeometry args={[w, d]} />
+        <meshBasicMaterial color={color} transparent opacity={selected ? 0.18 : 0.1} />
+      </mesh>
+      {/* 4 perimeter outline bars */}
+      <mesh position={[0, 0, -d / 2]} raycast={() => null}>
+        <boxGeometry args={[w, 0.014, bar]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[0, 0, d / 2]} raycast={() => null}>
+        <boxGeometry args={[w, 0.014, bar]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[-w / 2, 0, 0]} raycast={() => null}>
+        <boxGeometry args={[bar, 0.014, d]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[w / 2, 0, 0]} raycast={() => null}>
+        <boxGeometry args={[bar, 0.014, d]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      {/* Front-facing direction indicator arrow (+Z) */}
+      {selected && (
+        <mesh
+          position={[0, 0.008, d / 2 + 0.14]}
+          rotation={[Math.PI / 2, 0, 0]}
+          raycast={() => null}
+        >
+          <coneGeometry args={[0.1, 0.2, 3]} />
+          <meshBasicMaterial color={color} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function NonInteractiveGhost({ children }: { children: React.ReactNode }) {
+  const groupRef = useRef<THREE.Group>(null);
+
+  useLayoutEffect(() => {
+    if (!groupRef.current) return;
+    groupRef.current.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        obj.raycast = () => {};
+      }
+    });
+  });
+
+  return <group ref={groupRef}>{children}</group>;
 }

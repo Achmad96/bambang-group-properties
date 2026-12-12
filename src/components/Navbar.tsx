@@ -70,7 +70,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Controls: Language Switcher + Owner Link */}
+        {/* Right Controls: Language Switcher */}
         <div className="flex items-center gap-3">
           <div
             role="group"
@@ -102,17 +102,6 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
               EN
             </button>
           </div>
-
-          <Link
-            href="/admin"
-            className={`hidden border px-3 py-1.5 text-xs font-medium transition sm:inline-flex ${
-              activePath === "/admin"
-                ? "border-[#191714] bg-[#191714] text-[#FAF8F4]"
-                : "border-[#CFC7B9] bg-transparent text-[#191714] hover:border-[#191714] hover:bg-[#FAF8F4]"
-            }`}
-          >
-            {t.nav.ownerPortal}
-          </Link>
 
           <button
             type="button"
@@ -150,13 +139,6 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
                 </Link>
               );
             })}
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="py-3 text-sm font-medium text-[#625C53]"
-            >
-              {t.nav.ownerPortal}
-            </Link>
           </nav>
         </div>
       )}

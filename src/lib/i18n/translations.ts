@@ -184,6 +184,108 @@ export interface UITranslations {
     toastPropSaved: string;
     toastPropSaveErr: string;
   };
+  editor: {
+    workspaceOverview: string;
+    workspace3DEditor: string;
+    edit3DRoomBtn: string;
+    loadingStudio: string;
+    studioEyebrow: string;
+    unsavedBadge: string;
+    roomsUnit: string;
+    furnitureUnit: string;
+    floorsUnit: string;
+    discardBtn: string;
+    saveModelBtn: string;
+    previewPublicBtn: string;
+    tabFurniture: string;
+    tabRooms: string;
+    tabBuilding: string;
+    topPlan: string;
+    walkPreview: string;
+    snapLabel: string;
+    snapOff: string;
+    toggleGrid: string;
+    toggleLabels: string;
+    focusRoom: string;
+    placingBanner: (itemName: string) => string;
+    placingHint: string;
+    viewportHint: string;
+    searchFurniture: string;
+    allCategories: string;
+    catalogTip: string;
+    noFurnitureMatch: string;
+    quickDropTitle: string;
+    quickAddBtn: string;
+    addRoomHeading: (floorNumber: number) => string;
+    noRoomsOnFloor: string;
+    itemCount: (count: number) => string;
+    duplicateBtn: string;
+    deleteBtn: string;
+    structureSection: string;
+    floorCountLabel: string;
+    floorHeightLabel: string;
+    lotWidthLabel: string;
+    lotDepthLabel: string;
+    exteriorWallColor: string;
+    accentWoodColor: string;
+    compoundNotice: string;
+    switchStandardLot: string;
+    roofSection: string;
+    autoFitRoof: string;
+    roofStyleLabel: string;
+    colorLabel: string;
+    widthLabel: string;
+    depthLabel: string;
+    stairsSection: string;
+    addStairBtn: string;
+    noStairs: string;
+    directionLabel: string;
+    styleLabel: string;
+    blueprintActions: string;
+    blankBlueprintBtn: string;
+    resetSeedBtn: string;
+    confirmBlankMsg: string;
+    confirmResetMsg: string;
+    confirmYes: string;
+    emptyInspectorTitle: string;
+    emptyInspectorBody: string;
+    backToRoom: (code: string) => string;
+    positionLabel: string;
+    centerBtn: string;
+    rotationLabel: string;
+    scaleLabel: string;
+    assignedRoomLabel: string;
+    roomItemsHeading: (count: number) => string;
+    roomCodeLabel: string;
+    categoryLabel: string;
+    floorLabel: string;
+    rentableRoomLabel: string;
+    dimensionsSection: string;
+    floorMaterialLabel: string;
+    wallColorLabel: string;
+    openCeilingLabel: string;
+    wallsSection: string;
+    wallSolid: string;
+    wallOpen: string;
+    wallRail: string;
+    railingStyleLabel: string;
+    railGlass: string;
+    railWhiteBars: string;
+    railHorizontal: string;
+    openingsSection: string;
+    doorShort: string;
+    windowShort: string;
+    noOpenings: string;
+    sideLabel: string;
+    widthShort: string;
+    noFurnitureInRoom: string;
+    toastSaved: string;
+    toastSaveErr: string;
+    toastResetDone: string;
+    toastResetErr: string;
+    toastRoofFitted: string;
+    toastBlankReady: string;
+  };
   notFound: {
     code: string;
     heading: string;
@@ -404,6 +506,108 @@ export const TRANSLATIONS: Record<Locale, UITranslations> = {
       toastRoomSaveErr: "Gagal menyimpan detail kamar.",
       toastPropSaved: "Pengaturan properti tersimpan.",
       toastPropSaveErr: "Gagal menyimpan pengaturan properti.",
+    },
+    editor: {
+      workspaceOverview: "Unit & Pengaturan",
+      workspace3DEditor: "Editor Bangunan 3D",
+      edit3DRoomBtn: "3D",
+      loadingStudio: "Menyiapkan studio desain 3D & katalog furnitur rumah tangga",
+      studioEyebrow: "Studio Desain 3D",
+      unsavedBadge: "Belum Tersimpan",
+      roomsUnit: "ruang",
+      furnitureUnit: "furnitur",
+      floorsUnit: "lantai",
+      discardBtn: "Batal Ubah",
+      saveModelBtn: "Simpan Model 3D",
+      previewPublicBtn: "Lihat Publik",
+      tabFurniture: "Furnitur",
+      tabRooms: "Ruang",
+      tabBuilding: "Gedung",
+      topPlan: "Denah Atas",
+      walkPreview: "Jelajah",
+      snapLabel: "Snap",
+      snapOff: "Bebas",
+      toggleGrid: "Tampilkan / sembunyikan grid lantai",
+      toggleLabels: "Tampilkan / sembunyikan label ruang",
+      focusRoom: "Fokus kamera ke ruang terpilih",
+      placingBanner: (itemName) => `Menempatkan: ${itemName} · Klik lantai ruang`,
+      placingHint: "Klik lantai ruang untuk meletakkan · Tahan Shift untuk beberapa kali · R putar · Esc batal",
+      viewportHint: "Klik & seret furnitur untuk memindah · R putar 90° · Del hapus · Ctrl+Z undo",
+      searchFurniture: "Cari furnitur rumah tangga…",
+      allCategories: "Semua",
+      catalogTip: "Klik item untuk menempatkan di 3D, atau tekan + Tambah ke tengah ruang aktif.",
+      noFurnitureMatch: "Furnitur tidak ditemukan.",
+      quickDropTitle: "Langsung tambah ke tengah ruang terpilih",
+      quickAddBtn: "Tambah",
+      addRoomHeading: (floorNumber) => `Tambah Ruang (Lantai ${floorNumber})`,
+      noRoomsOnFloor: "Belum ada ruang di lantai ini.",
+      itemCount: (count) => `${count} furnitur terpasang`,
+      duplicateBtn: "Duplikat",
+      deleteBtn: "Hapus",
+      structureSection: "Struktur & Lahan",
+      floorCountLabel: "Jumlah Lantai",
+      floorHeightLabel: "Tinggi Lantai (m)",
+      lotWidthLabel: "Lebar Lahan (m)",
+      lotDepthLabel: "Panjang Lahan (m)",
+      exteriorWallColor: "Dinding Luar",
+      accentWoodColor: "Aksen Kayu",
+      compoundNotice: "Bangunan ini menggunakan fasad kompleks khusus. Beralih ke lahan standar jika ingin merancang bentuk bangunan bebas.",
+      switchStandardLot: "Gunakan Lahan Standar",
+      roofSection: "Atap Bangunan",
+      autoFitRoof: "Sesuaikan Ruang",
+      roofStyleLabel: "Model Atap",
+      colorLabel: "Warna",
+      widthLabel: "Lebar (m)",
+      depthLabel: "Panjang (m)",
+      stairsSection: "Tangga",
+      addStairBtn: "Tambah",
+      noStairs: "Belum ada tangga antar lantai.",
+      directionLabel: "Arah",
+      styleLabel: "Model",
+      blueprintActions: "Reset Denah",
+      blankBlueprintBtn: "Mulai dari Denah Kosong",
+      resetSeedBtn: "Kembalikan Model Awal",
+      confirmBlankMsg: "Ganti seluruh ruang menjadi 1 ruang kosong baru? (Belum tersimpan hingga Anda klik Simpan)",
+      confirmResetMsg: "Kembalikan model 3D properti ini ke denah bawaan awal?",
+      confirmYes: "Ya, Lanjutkan",
+      emptyInspectorTitle: "Pilih Ruang atau Furnitur",
+      emptyInspectorBody: "Klik ruang atau furnitur pada tampilan 3D untuk mengatur posisi, ukuran, warna, pintu, dan jendela.",
+      backToRoom: (code) => `Kembali ke ruang ${code}`,
+      positionLabel: "Posisi di Ruang",
+      centerBtn: "Tengah",
+      rotationLabel: "Rotasi",
+      scaleLabel: "Skala",
+      assignedRoomLabel: "Pindahkan ke Ruang",
+      roomItemsHeading: (count) => `Furnitur di Ruang Ini (${count})`,
+      roomCodeLabel: "Kode",
+      categoryLabel: "Kategori",
+      floorLabel: "Lantai",
+      rentableRoomLabel: "Unit dapat disewakan",
+      dimensionsSection: "Ukuran & Koordinat",
+      floorMaterialLabel: "Material Lantai",
+      wallColorLabel: "Warna Dinding",
+      openCeilingLabel: "Tanpa Plafon",
+      wallsSection: "Dinding & Railing",
+      wallSolid: "Dinding",
+      wallOpen: "Terbuka",
+      wallRail: "Railing",
+      railingStyleLabel: "Model Railing",
+      railGlass: "Kaca & Kayu",
+      railWhiteBars: "Besi Putih Vertikal",
+      railHorizontal: "Besi Horizontal",
+      openingsSection: "Pintu & Jendela",
+      doorShort: "Pintu",
+      windowShort: "Jendela",
+      noOpenings: "Belum ada pintu atau jendela di ruang ini.",
+      sideLabel: "Sisi",
+      widthShort: "Lebar",
+      noFurnitureInRoom: "Belum ada furnitur. Pilih furnitur rumah tangga di panel kiri.",
+      toastSaved: "Model bangunan 3D berhasil disimpan ke situs.",
+      toastSaveErr: "Gagal menyimpan model bangunan 3D.",
+      toastResetDone: "Model 3D dikembalikan ke desain awal.",
+      toastResetErr: "Gagal mereset model bangunan 3D.",
+      toastRoofFitted: "Ukuran atap disesuaikan dengan seluruh ruang.",
+      toastBlankReady: "Denah kosong siap dirancang. Klik Simpan setelah selesai.",
     },
     notFound: {
       code: "404 · Halaman Tidak Ditemukan",
@@ -627,6 +831,108 @@ export const TRANSLATIONS: Record<Locale, UITranslations> = {
       toastRoomSaveErr: "Failed to save room details.",
       toastPropSaved: "Property settings updated.",
       toastPropSaveErr: "Failed to save property settings.",
+    },
+    editor: {
+      workspaceOverview: "Units & Settings",
+      workspace3DEditor: "3D Building Editor",
+      edit3DRoomBtn: "3D",
+      loadingStudio: "Preparing interactive 3D studio & household furniture catalog",
+      studioEyebrow: "3D Building Studio",
+      unsavedBadge: "Unsaved",
+      roomsUnit: "rooms",
+      furnitureUnit: "furniture",
+      floorsUnit: "floors",
+      discardBtn: "Discard",
+      saveModelBtn: "Save 3D Model",
+      previewPublicBtn: "Live View",
+      tabFurniture: "Furniture",
+      tabRooms: "Rooms",
+      tabBuilding: "Building",
+      topPlan: "Top Plan",
+      walkPreview: "Walk",
+      snapLabel: "Snap",
+      snapOff: "Free",
+      toggleGrid: "Toggle architectural floor grid",
+      toggleLabels: "Toggle room labels",
+      focusRoom: "Focus camera on selected room",
+      placingBanner: (itemName) => `Placing: ${itemName} · Click any room floor`,
+      placingHint: "Click room floor to place · Hold Shift to place multiple · R rotate · Esc cancel",
+      viewportHint: "Click & drag furniture to move · R rotate 90° · Del remove · Ctrl+Z undo",
+      searchFurniture: "Search household furniture…",
+      allCategories: "All",
+      catalogTip: "Click an item to place it interactively in 3D, or press + Add to drop into the selected room.",
+      noFurnitureMatch: "No matching household furniture.",
+      quickDropTitle: "Add directly to center of selected room",
+      quickAddBtn: "Add",
+      addRoomHeading: (floorNumber) => `Add Room (Floor ${floorNumber})`,
+      noRoomsOnFloor: "No rooms on this floor yet.",
+      itemCount: (count) => `${count} furniture items`,
+      duplicateBtn: "Duplicate",
+      deleteBtn: "Delete",
+      structureSection: "Structure & Lot",
+      floorCountLabel: "Floors",
+      floorHeightLabel: "Floor Height (m)",
+      lotWidthLabel: "Lot Width (m)",
+      lotDepthLabel: "Lot Depth (m)",
+      exteriorWallColor: "Exterior Wall",
+      accentWoodColor: "Wood Trim",
+      compoundNotice: "This property uses a photo-matched compound facade. Switch to a standard lot to freely redesign the outer footprint.",
+      switchStandardLot: "Use Standard Lot",
+      roofSection: "Roof",
+      autoFitRoof: "Auto-Fit Rooms",
+      roofStyleLabel: "Roof Style",
+      colorLabel: "Color",
+      widthLabel: "Width (m)",
+      depthLabel: "Depth (m)",
+      stairsSection: "Staircases",
+      addStairBtn: "Add",
+      noStairs: "No staircases added yet.",
+      directionLabel: "Direction",
+      styleLabel: "Style",
+      blueprintActions: "Blueprint Actions",
+      blankBlueprintBtn: "Start Blank Blueprint",
+      resetSeedBtn: "Reset to Original Model",
+      confirmBlankMsg: "Replace all rooms with 1 starter blank room? (Not saved until you click Save)",
+      confirmResetMsg: "Restore this property's 3D building to its original blueprint?",
+      confirmYes: "Confirm",
+      emptyInspectorTitle: "Select a Room or Furniture",
+      emptyInspectorBody: "Click any room or household furniture piece in the 3D canvas to adjust layout, dimensions, walls, openings, or styling.",
+      backToRoom: (code) => `Back to room ${code}`,
+      positionLabel: "Position in Room",
+      centerBtn: "Center",
+      rotationLabel: "Rotation",
+      scaleLabel: "Scale",
+      assignedRoomLabel: "Move to Room",
+      roomItemsHeading: (count) => `Furniture in Room (${count})`,
+      roomCodeLabel: "Code",
+      categoryLabel: "Category",
+      floorLabel: "Floor",
+      rentableRoomLabel: "Rentable unit",
+      dimensionsSection: "Dimensions & Position",
+      floorMaterialLabel: "Floor Material",
+      wallColorLabel: "Wall Color",
+      openCeilingLabel: "Open Ceiling",
+      wallsSection: "Walls & Railings",
+      wallSolid: "Wall",
+      wallOpen: "Open",
+      wallRail: "Rail",
+      railingStyleLabel: "Railing Style",
+      railGlass: "Glass & Wood",
+      railWhiteBars: "White Vertical Bars",
+      railHorizontal: "Horizontal Bars",
+      openingsSection: "Doors & Windows",
+      doorShort: "Door",
+      windowShort: "Window",
+      noOpenings: "No doors or windows on this room yet.",
+      sideLabel: "Side",
+      widthShort: "Width",
+      noFurnitureInRoom: "No furniture placed yet. Pick household furniture from the left panel.",
+      toastSaved: "3D building model saved to the live site.",
+      toastSaveErr: "Failed to save 3D building model.",
+      toastResetDone: "3D model restored to its original blueprint.",
+      toastResetErr: "Failed to reset 3D building model.",
+      toastRoofFitted: "Roof bounds fitted to rooms.",
+      toastBlankReady: "Blank blueprint ready. Click Save 3D Model when done.",
     },
     notFound: {
       code: "404 · Not Found",

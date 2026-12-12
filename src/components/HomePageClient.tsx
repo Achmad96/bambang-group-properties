@@ -191,9 +191,6 @@ export function HomePageClient({ properties }: HomePageClientProps) {
             <div className="md:col-span-3">
               <p className="font-mono text-[10px] tracking-[0.14em] text-[#7A7368] uppercase">{t.footer.managementHeading}</p>
               <div className="mt-3 flex flex-col items-start gap-2 text-xs">
-                <Link href="/admin" className="text-[#191714] underline-offset-4 transition hover:text-[#9E472A] hover:underline">
-                  {t.footer.ownerPortal}
-                </Link>
                 <span className="text-[#625C53]">Sukolilo · Wonokromo, Surabaya</span>
               </div>
             </div>

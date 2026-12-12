@@ -39,7 +39,7 @@
       "Menjaga kebersihan dapur, kamar mandi dalam, dan area cuci belakang",
       "Pembayaran sewa bulanan atau tahunan; tamu menginap wajib lapor"
     ],
-    "updatedAt": "2026-12-12T00:15:00.000Z",
+    "updatedAt": "2026-12-12T09:18:50.085Z",
     "building": {
       "lotWidth": 10,
       "lotDepth": 18,
@@ -231,13 +231,13 @@
               "kind": "bistro_set_black",
               "x": 1.54,
               "z": -0.05,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             },
             {
               "kind": "wall_art_trio",
               "x": 1.9,
               "z": -0.05,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             }
           ],
           "walkPoint": {
@@ -362,19 +362,19 @@
               "kind": "kitchen_plaid_sink",
               "x": 0.82,
               "z": -0.88,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             },
             {
               "kind": "woven_table",
               "x": -0.76,
               "z": 0.52,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             },
             {
               "kind": "wall_shelf",
               "x": 1.06,
               "z": 0.55,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             }
           ],
           "walkPoint": {
@@ -436,7 +436,7 @@
               "kind": "metal_shelf_rack",
               "x": 0.56,
               "z": 0.15,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             }
           ],
           "walkPoint": {
@@ -596,19 +596,19 @@
               "kind": "wastafel_wall",
               "x": 1.9,
               "z": -0.62,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             },
             {
               "kind": "study_desk_compact",
               "x": 1.62,
               "z": 0.45,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             },
             {
               "kind": "wall_shelf",
               "x": 1.9,
               "z": 0.05,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             }
           ],
           "walkPoint": {
@@ -668,7 +668,7 @@
               "kind": "drying_rack",
               "x": 1.05,
               "z": -0.25,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             }
           ],
           "walkPoint": {
@@ -750,28 +750,28 @@
           "furniture": [
             {
               "kind": "sofa_futon",
-              "x": 0.32,
-              "z": -0.95,
-              "rotationY": 0,
+              "x": 1.4,
+              "z": -0.7,
+              "rotationY": 4.7124,
               "color": "#202d47"
             },
             {
               "kind": "folding_table_batik",
               "x": -1.46,
               "z": -0.95,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             },
             {
               "kind": "bistro_set_black",
               "x": -1.54,
               "z": 0.25,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             },
             {
               "kind": "wall_art_trio",
               "x": -1.9,
               "z": 0.25,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             }
           ],
           "walkPoint": {
@@ -895,19 +895,19 @@
               "kind": "kitchen_plaid_sink",
               "x": -0.82,
               "z": -0.88,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             },
             {
               "kind": "woven_table",
               "x": 0.76,
               "z": 0.52,
-              "rotationY": -1.5707963267948966
+              "rotationY": -1.5708
             },
             {
               "kind": "wall_shelf",
               "x": -1.06,
               "z": 0.55,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             }
           ],
           "walkPoint": {
@@ -970,7 +970,7 @@
               "kind": "metal_shelf_rack",
               "x": -0.56,
               "z": 0.15,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             }
           ],
           "walkPoint": {
@@ -1130,19 +1130,19 @@
               "kind": "wastafel_wall",
               "x": -1.9,
               "z": -0.62,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             },
             {
               "kind": "study_desk_compact",
               "x": -1.62,
               "z": 0.45,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             },
             {
               "kind": "wall_shelf",
               "x": -1.9,
               "z": 0.05,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             }
           ],
           "walkPoint": {
@@ -1202,7 +1202,7 @@
               "kind": "drying_rack",
               "x": -1.05,
               "z": -0.25,
-              "rotationY": 1.5707963267948966
+              "rotationY": 1.5708
             }
           ],
           "walkPoint": {

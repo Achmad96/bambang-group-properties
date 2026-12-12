@@ -107,7 +107,11 @@ export type FurnitureKind =
   | "desk_batik_swivel"
   | "dining_non_ac_floral"
   | "kitchen_non_ac_tiled"
-  | "kwh_meters_non_ac";
+  | "kwh_meters_non_ac"
+  | "bookshelf"
+  | "nightstand"
+  | "armchair"
+  | "floor_lamp";
 
 export interface FurnitureItem {
   kind: FurnitureKind;
@@ -256,4 +260,8 @@ export interface RoomUpdatePayload {
   description?: string;
   facilities?: string[];
   photos?: string[];
+}
+
+export interface BuildingUpdatePayload {
+  building: BuildingSpec;
 }

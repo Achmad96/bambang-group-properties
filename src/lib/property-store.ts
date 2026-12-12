@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { SEED_PROPERTIES } from "@/data/seed-properties";
 import type {
+  BuildingSpec,
   Property,
   PropertyUpdatePayload,
   RoomSpec,
@@ -16,17 +17,18 @@ async function ensureDataFile(): Promise<void> {
     await fs.access(DATA_FILE);
     const raw = await fs.readFile(DATA_FILE, "utf-8");
     const parsed = JSON.parse(raw) as Property[];
-    const hasCurrentSeeds =
+    const hasValidStructure =
       Array.isArray(parsed) &&
-      parsed.length === SEED_PROPERTIES.length &&
-      SEED_PROPERTIES.every((seed) => {
-        const stored = parsed.find((p) => p.id === seed.id);
-        if (!stored) return false;
-        const storedRoomIds = stored.building.rooms.map((r) => r.id).join(",");
-        const seedRoomIds = seed.building.rooms.map((r) => r.id).join(",");
-        return storedRoomIds === seedRoomIds;
-      });
-    if (!hasCurrentSeeds) {
+      parsed.length > 0 &&
+      parsed.every(
+        (p) =>
+          Boolean(p) &&
+          typeof p.id === "string" &&
+          typeof p.slug === "string" &&
+          Boolean(p.building) &&
+          Array.isArray(p.building.rooms)
+      );
+    if (!hasValidStructure) {
       await fs.writeFile(
         DATA_FILE,
         JSON.stringify(SEED_PROPERTIES, null, 2),
@@ -136,6 +138,47 @@ export async function updateRoom(
 
   await saveAllProperties(properties);
   return { property, room: updatedRoom };
+}
+
+export async function updatePropertyBuilding(
+  propertyId: string,
+  building: BuildingSpec
+): Promise<Property | null> {
+  const properties = await getAllProperties();
+  const idx = properties.findIndex((p) => p.id === propertyId);
+  if (idx === -1) return null;
+
+  const existing = properties[idx];
+  const updated: Property = {
+    ...existing,
+    building,
+    updatedAt: new Date().toISOString(),
+  };
+
+  properties[idx] = updated;
+  await saveAllProperties(properties);
+  return updated;
+}
+
+export async function resetPropertyBuilding(
+  propertyId: string
+): Promise<Property | null> {
+  const seed = SEED_PROPERTIES.find((p) => p.id === propertyId);
+  if (!seed) return null;
+
+  const properties = await getAllProperties();
+  const idx = properties.findIndex((p) => p.id === propertyId);
+  if (idx === -1) return null;
+
+  const updated: Property = {
+    ...properties[idx],
+    building: JSON.parse(JSON.stringify(seed.building)) as BuildingSpec,
+    updatedAt: new Date().toISOString(),
+  };
+
+  properties[idx] = updated;
+  await saveAllProperties(properties);
+  return updated;
 }
 
 export async function resetSeedData(): Promise<Property[]> {

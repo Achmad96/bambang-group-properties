@@ -5,7 +5,7 @@ import { getAllProperties } from "@/lib/property-store";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
+export default async function OwnerPage() {
   const [authenticated, properties] = await Promise.all([
     isAdminAuthenticated(),
     getAllProperties(),
@@ -13,7 +13,7 @@ export default async function AdminPage() {
 
   return (
     <div className="min-h-screen bg-[#F4F1EA] text-[#191714]">
-      <Navbar activePath="/admin" />
+      <Navbar activePath="/owner" />
       <AdminDashboardClient
         initialAuthenticated={authenticated}
         initialProperties={properties}

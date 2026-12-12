@@ -15,6 +15,11 @@ interface CameraRigProps {
   activeWalkRoom: RoomSpec | null;
   resetSignal: number;
   onDetectedWalkRoom: (room: RoomSpec) => void;
+  orbitEnabled?: boolean;
+  cameraPreset?: "iso" | "top";
+  presetSignal?: number;
+  autoFocusOnSelect?: boolean;
+  focusSignal?: number;
 }
 
 const EYE_HEIGHT = 1.64;
@@ -27,9 +32,18 @@ export function CameraRig({
   activeWalkRoom,
   resetSignal,
   onDetectedWalkRoom,
+  orbitEnabled = true,
+  cameraPreset = "iso",
+  presetSignal = 0,
+  autoFocusOnSelect = true,
+  focusSignal = 0,
 }: CameraRigProps) {
   const { camera, gl } = useThree();
   const orbitRef = useRef<React.ComponentRef<typeof OrbitControls>>(null);
+  const selectedRoomRef = useRef<RoomSpec | null>(selectedRoom);
+  selectedRoomRef.current = selectedRoom;
+  const effectiveSelectedRoomId = autoFocusOnSelect ? (selectedRoom?.id ?? null) : null;
+  const prevFocusSignalRef = useRef(focusSignal);
 
   // Dollhouse smooth transition targets
   const dollhousePosTarget = useRef<THREE.Vector3 | null>(null);
@@ -46,22 +60,45 @@ export function CameraRig({
   const keysRef = useRef<Record<string, boolean>>({});
   const lastDetectedRoomId = useRef<string | null>(null);
 
-  // Trigger Dollhouse framing when floor filter, room selection, or reset changes
+  // Trigger Dollhouse framing when floor filter, room selection, preset, or reset changes
   useEffect(() => {
     if (viewMode !== "dollhouse") return;
 
     const fh = property.building.floorHeight;
-    if (selectedRoom && visibleFloor !== "all") {
-      const y = selectedRoom.floor * fh + 0.8;
+    const currentRoom = selectedRoomRef.current;
+    const isExplicitFocus = focusSignal !== prevFocusSignalRef.current;
+    prevFocusSignalRef.current = focusSignal;
+
+    if (cameraPreset === "top") {
+      const targetX = currentRoom && isExplicitFocus ? currentRoom.bounds.x : 0;
+      const targetZ = currentRoom && isExplicitFocus ? currentRoom.bounds.z : 0;
+      const y =
+        visibleFloor === "all"
+          ? (property.building.floorCount * fh) / 2
+          : visibleFloor * fh + 0.1;
+      const dist = isExplicitFocus && currentRoom
+        ? Math.max(currentRoom.bounds.width, currentRoom.bounds.depth) * 1.9 + 3
+        : Math.max(property.building.lotWidth, property.building.lotDepth) * 1.15;
+      dollhouseLookTarget.current = new THREE.Vector3(targetX, y, targetZ);
+      dollhousePosTarget.current = new THREE.Vector3(
+        targetX,
+        y + Math.max(7.5, dist),
+        targetZ + 0.12
+      );
+      return;
+    }
+
+    if (currentRoom && (isExplicitFocus || (autoFocusOnSelect && visibleFloor !== "all"))) {
+      const y = currentRoom.floor * fh + 0.8;
       dollhouseLookTarget.current = new THREE.Vector3(
-        selectedRoom.bounds.x,
+        currentRoom.bounds.x,
         y,
-        selectedRoom.bounds.z
+        currentRoom.bounds.z
       );
       dollhousePosTarget.current = new THREE.Vector3(
-        selectedRoom.bounds.x + 6.5,
-        y + 8.5,
-        selectedRoom.bounds.z + 7.5
+        currentRoom.bounds.x + 5.8,
+        y + 7.5,
+        currentRoom.bounds.z + 6.5
       );
       return;
     }
@@ -78,10 +115,16 @@ export function CameraRig({
   }, [
     viewMode,
     visibleFloor,
-    selectedRoom,
+    effectiveSelectedRoomId,
     resetSignal,
+    cameraPreset,
+    presetSignal,
+    autoFocusOnSelect,
+    focusSignal,
     property.building.floorCount,
     property.building.floorHeight,
+    property.building.lotWidth,
+    property.building.lotDepth,
   ]);
 
   // Trigger Walkthrough smooth glide when entering walkthrough or clicking a room waypoint
@@ -280,11 +323,12 @@ export function CameraRig({
     <OrbitControls
       ref={orbitRef}
       makeDefault
+      enabled={orbitEnabled}
       enableDamping
       dampingFactor={0.08}
-      minDistance={5}
-      maxDistance={34}
-      maxPolarAngle={Math.PI / 2 - 0.08}
+      minDistance={3.2}
+      maxDistance={42}
+      maxPolarAngle={Math.PI / 2 - 0.06}
       onStart={() => {
         dollhousePosTarget.current = null;
         dollhouseLookTarget.current = null;
