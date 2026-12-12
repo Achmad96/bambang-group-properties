@@ -3,24 +3,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  Armchair,
-  ArrowUpRight,
-  Box,
-  Building2,
-  LayoutGrid,
-  Redo2,
-  RotateCcw,
-  Save,
-  Undo2,
-} from "lucide-react";
-import type {
-  BuildingSpec,
-  FurnitureItem,
-  FurnitureKind,
-  Property,
-  RoomSpec,
-} from "@/types/property";
+import { Armchair, ArrowUpRight, Box, Building2, LayoutGrid, Redo2, RotateCcw, Save, Undo2 } from "lucide-react";
+import type { BuildingSpec, FurnitureItem, FurnitureKind, Property, RoomSpec } from "@/types/property";
 import type { FloorFilter } from "@/components/three/BuildingScene";
 import type { PlacingItemState } from "@/components/three/BuildingEditorViewport";
 import { useLocale } from "@/components/LocaleProvider";
@@ -35,29 +19,15 @@ function EditorViewportLoading() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center border border-[#CFC7B9] bg-[#E8E2D7] text-[#575148]">
       <Box className="h-7 w-7 animate-pulse text-[#9E472A]" />
-      <p className="mt-3 text-sm font-medium text-[#191714]">
-        {t.explorer.loading3DTitle}
-      </p>
+      <p className="mt-3 text-sm font-medium text-[#191714]">{t.explorer.loading3DTitle}</p>
       <p className="mt-1 text-xs text-[#625C53]">{t.editor.loadingStudio}</p>
     </div>
   );
 }
 
-const BuildingEditorViewport = dynamic(
-  () =>
-    import("@/components/three/BuildingEditorViewport").then(
-      (mod) => mod.BuildingEditorViewport
-    ),
-  { ssr: false, loading: () => <EditorViewportLoading /> }
-);
+const BuildingEditorViewport = dynamic(() => import("@/components/three/BuildingEditorViewport").then((mod) => mod.BuildingEditorViewport), { ssr: false, loading: () => <EditorViewportLoading /> });
 
-const FurniturePreviewBaker = dynamic(
-  () =>
-    import("@/components/three/FurniturePreviewBaker").then(
-      (mod) => mod.FurniturePreviewBaker
-    ),
-  { ssr: false }
-);
+const FurniturePreviewBaker = dynamic(() => import("@/components/three/FurniturePreviewBaker").then((mod) => mod.FurniturePreviewBaker), { ssr: false });
 
 interface BuildingEditorClientProps {
   property: Property;
@@ -72,20 +42,11 @@ function cloneBuilding(b: BuildingSpec): BuildingSpec {
   return JSON.parse(JSON.stringify(b)) as BuildingSpec;
 }
 
-export function BuildingEditorClient({
-  property,
-  initialRoomId = null,
-  onPropertySaved,
-  onNotify,
-}: BuildingEditorClientProps) {
+export function BuildingEditorClient({ property, initialRoomId = null, onPropertySaved, onNotify }: BuildingEditorClientProps) {
   const { t } = useLocale();
 
-  const [building, setBuilding] = useState<BuildingSpec>(() =>
-    cloneBuilding(property.building)
-  );
-  const [history, setHistory] = useState<BuildingSpec[]>(() => [
-    cloneBuilding(property.building),
-  ]);
+  const [building, setBuilding] = useState<BuildingSpec>(() => cloneBuilding(property.building));
+  const [history, setHistory] = useState<BuildingSpec[]>(() => [cloneBuilding(property.building)]);
   const [historyIdx, setHistoryIdx] = useState(0);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -100,22 +61,16 @@ export function BuildingEditorClient({
     return rooms[0] ?? null;
   }, [property.building.rooms, initialRoomId]);
 
-  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(
-    initialRoom?.id ?? null
-  );
+  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(initialRoom?.id ?? null);
   const [selectedFurniture, setSelectedFurniture] = useState<{
     roomId: string;
     index: number;
   } | null>(null);
   const [placingItem, setPlacingItem] = useState<PlacingItemState | null>(null);
-  const [visibleFloor, setVisibleFloor] = useState<FloorFilter>(
-    initialRoom?.floor ?? 0
-  );
+  const [visibleFloor, setVisibleFloor] = useState<FloorFilter>(initialRoom?.floor ?? 0);
   const [snapGrid, setSnapGrid] = useState<number>(0.1);
   const [focusSignal, setFocusSignal] = useState(0);
-  const [leftTab, setLeftTab] = useState<"furniture" | "rooms" | "building">(
-    "furniture"
-  );
+  const [leftTab, setLeftTab] = useState<"furniture" | "rooms" | "building">("furniture");
 
   // Track latest building in ref for drag-commit snapshots
   const buildingRef = useRef(building);
@@ -133,10 +88,7 @@ export function BuildingEditorClient({
       setHistory([cloneBuilding(fresh)]);
       setHistoryIdx(0);
       setDirty(false);
-      const firstRoom =
-        fresh.rooms.find((r) => r.id === initialRoomId && !r.isVoid) ??
-        fresh.rooms.find((r) => !r.isVoid) ??
-        null;
+      const firstRoom = fresh.rooms.find((r) => r.id === initialRoomId && !r.isVoid) ?? fresh.rooms.find((r) => !r.isVoid) ?? null;
       setSelectedRoomId(firstRoom?.id ?? null);
       setSelectedFurniture(null);
       setPlacingItem(null);
@@ -147,9 +99,7 @@ export function BuildingEditorClient({
   // If initialRoomId changes while staying on same property (e.g. clicking "3D" on a room)
   useEffect(() => {
     if (!initialRoomId) return;
-    const target = buildingRef.current.rooms.find(
-      (r) => r.id === initialRoomId && !r.isVoid
-    );
+    const target = buildingRef.current.rooms.find((r) => r.id === initialRoomId && !r.isVoid);
     if (target) {
       setSelectedRoomId(target.id);
       setSelectedFurniture(null);
@@ -205,25 +155,16 @@ export function BuildingEditorClient({
   const previewProperty: Property = useMemo(
     () => ({
       ...property,
-      building,
+      building
     }),
     [property, building]
   );
 
-  const selectedRoom = useMemo(
-    () => building.rooms.find((r) => r.id === selectedRoomId) ?? null,
-    [building.rooms, selectedRoomId]
-  );
+  const selectedRoom = useMemo(() => building.rooms.find((r) => r.id === selectedRoomId) ?? null, [building.rooms, selectedRoomId]);
 
-  const activeFloorForNewRoom =
-    visibleFloor === "all"
-      ? selectedRoom?.floor ?? 0
-      : Math.min(visibleFloor, building.floorCount - 1);
+  const activeFloorForNewRoom = visibleFloor === "all" ? (selectedRoom?.floor ?? 0) : Math.min(visibleFloor, building.floorCount - 1);
 
-  const totalFurnitureCount = useMemo(
-    () => building.rooms.reduce((sum, r) => sum + r.furniture.length, 0),
-    [building.rooms]
-  );
+  const totalFurnitureCount = useMemo(() => building.rooms.reduce((sum, r) => sum + r.furniture.length, 0), [building.rooms]);
 
   // =========================================================================
   // FURNITURE HANDLERS
@@ -237,7 +178,7 @@ export function BuildingEditorClient({
               kind,
               rotationY: 0,
               color: defaultColor,
-              scale: 1,
+              scale: 1
             }
       );
       if (visibleFloor === "all") {
@@ -252,9 +193,7 @@ export function BuildingEditorClient({
       prev
         ? {
             ...prev,
-            rotationY: Number(
-              ((prev.rotationY + Math.PI / 2) % (Math.PI * 2)).toFixed(4)
-            ),
+            rotationY: Number(((prev.rotationY + Math.PI / 2) % (Math.PI * 2)).toFixed(4))
           }
         : null
     );
@@ -269,7 +208,7 @@ export function BuildingEditorClient({
         z,
         rotationY: placingItem.rotationY,
         ...(placingItem.color ? { color: placingItem.color } : {}),
-        ...(placingItem.scale !== 1 ? { scale: placingItem.scale } : {}),
+        ...(placingItem.scale !== 1 ? { scale: placingItem.scale } : {})
       };
       let insertedIdx = 0;
       commitBuildingUpdate((prev) => ({
@@ -279,9 +218,9 @@ export function BuildingEditorClient({
           insertedIdx = room.furniture.length;
           return {
             ...room,
-            furniture: [...room.furniture, newItem],
+            furniture: [...room.furniture, newItem]
           };
-        }),
+        })
       }));
       setSelectedRoomId(roomId);
       if (!shiftKey) {
@@ -294,24 +233,19 @@ export function BuildingEditorClient({
 
   const handleQuickAddToRoom = useCallback(
     (kind: FurnitureKind, defaultColor?: string) => {
-      const targetRoom =
-        selectedRoom ?? building.rooms.find((r) => !r.isVoid) ?? null;
+      const targetRoom = selectedRoom ?? building.rooms.find((r) => !r.isVoid) ?? null;
       if (!targetRoom) return;
       const newItem: FurnitureItem = {
         kind,
         x: 0,
         z: 0,
         rotationY: 0,
-        ...(defaultColor ? { color: defaultColor } : {}),
+        ...(defaultColor ? { color: defaultColor } : {})
       };
       const nextIndex = targetRoom.furniture.length;
       commitBuildingUpdate((prev) => ({
         ...prev,
-        rooms: prev.rooms.map((r) =>
-          r.id === targetRoom.id
-            ? { ...r, furniture: [...r.furniture, newItem] }
-            : r
-        ),
+        rooms: prev.rooms.map((r) => (r.id === targetRoom.id ? { ...r, furniture: [...r.furniture, newItem] } : r))
       }));
       setSelectedRoomId(targetRoom.id);
       setSelectedFurniture({ roomId: targetRoom.id, index: nextIndex });
@@ -324,22 +258,17 @@ export function BuildingEditorClient({
   );
 
   // Smooth transient update during 3D drag (committed to Undo stack on pointerup)
-  const handleMoveFurnitureTransient = useCallback(
-    (roomId: string, index: number, x: number, z: number) => {
-      setBuilding((prev) => ({
-        ...prev,
-        rooms: prev.rooms.map((r) => {
-          if (r.id !== roomId) return r;
-          if (!r.furniture[index]) return r;
-          const nextFurniture = r.furniture.map((item, i) =>
-            i === index ? { ...item, x, z } : item
-          );
-          return { ...r, furniture: nextFurniture };
-        }),
-      }));
-    },
-    []
-  );
+  const handleMoveFurnitureTransient = useCallback((roomId: string, index: number, x: number, z: number) => {
+    setBuilding((prev) => ({
+      ...prev,
+      rooms: prev.rooms.map((r) => {
+        if (r.id !== roomId) return r;
+        if (!r.furniture[index]) return r;
+        const nextFurniture = r.furniture.map((item, i) => (i === index ? { ...item, x, z } : item));
+        return { ...r, furniture: nextFurniture };
+      })
+    }));
+  }, []);
 
   const handleMoveFurnitureEnd = useCallback(() => {
     pushHistory(buildingRef.current);
@@ -353,11 +282,9 @@ export function BuildingEditorClient({
           if (r.id !== roomId) return r;
           return {
             ...r,
-            furniture: r.furniture.map((item, i) =>
-              i === index ? { ...item, ...patch } : item
-            ),
+            furniture: r.furniture.map((item, i) => (i === index ? { ...item, ...patch } : item))
           };
-        }),
+        })
       }));
     },
     [commitBuildingUpdate]
@@ -377,18 +304,18 @@ export function BuildingEditorClient({
             if (r.id === fromRoomId) {
               return {
                 ...r,
-                furniture: r.furniture.filter((_, i) => i !== index),
+                furniture: r.furniture.filter((_, i) => i !== index)
               };
             }
             if (r.id === targetRoomId) {
               movedIndex = r.furniture.length;
               return {
                 ...r,
-                furniture: [...r.furniture, { ...item, x: 0, z: 0 }],
+                furniture: [...r.furniture, { ...item, x: 0, z: 0 }]
               };
             }
             return r;
-          }),
+          })
         };
       });
       setSelectedRoomId(targetRoomId);
@@ -411,11 +338,11 @@ export function BuildingEditorClient({
           const copy: FurnitureItem = {
             ...orig,
             x: Number(Math.min(halfW, orig.x + 0.4).toFixed(3)),
-            z: Number(Math.min(halfD, orig.z + 0.4).toFixed(3)),
+            z: Number(Math.min(halfD, orig.z + 0.4).toFixed(3))
           };
           nextIdx = r.furniture.length;
           return { ...r, furniture: [...r.furniture, copy] };
-        }),
+        })
       }));
       setSelectedFurniture({ roomId, index: nextIdx });
     },
@@ -426,11 +353,7 @@ export function BuildingEditorClient({
     (roomId: string, index: number) => {
       commitBuildingUpdate((prev) => ({
         ...prev,
-        rooms: prev.rooms.map((r) =>
-          r.id === roomId
-            ? { ...r, furniture: r.furniture.filter((_, i) => i !== index) }
-            : r
-        ),
+        rooms: prev.rooms.map((r) => (r.id === roomId ? { ...r, furniture: r.furniture.filter((_, i) => i !== index) } : r))
       }));
       setSelectedFurniture((prev) => {
         if (!prev || prev.roomId !== roomId) return prev;
@@ -460,7 +383,7 @@ export function BuildingEditorClient({
     (roomId: string, updater: (room: RoomSpec) => RoomSpec) => {
       commitBuildingUpdate((prev) => ({
         ...prev,
-        rooms: prev.rooms.map((r) => (r.id === roomId ? updater(r) : r)),
+        rooms: prev.rooms.map((r) => (r.id === roomId ? updater(r) : r))
       }));
     },
     [commitBuildingUpdate]
@@ -469,40 +392,17 @@ export function BuildingEditorClient({
   const handleAddRoomFromTemplate = useCallback(
     (preset: RoomTemplatePreset) => {
       const floor = activeFloorForNewRoom;
-      const floorRooms = building.rooms.filter(
-        (r) => r.floor === floor && !r.isVoid
-      );
+      const floorRooms = building.rooms.filter((r) => r.floor === floor && !r.isVoid);
       let nextX = 0;
       let nextZ = 0;
       if (floorRooms.length > 0) {
-        const rightMost = floorRooms.reduce((best, r) =>
-          r.bounds.x + r.bounds.width / 2 > best.bounds.x + best.bounds.width / 2
-            ? r
-            : best
-        );
-        nextX = Number(
-          (
-            rightMost.bounds.x +
-            rightMost.bounds.width / 2 +
-            preset.width / 2
-          ).toFixed(2)
-        );
+        const rightMost = floorRooms.reduce((best, r) => (r.bounds.x + r.bounds.width / 2 > best.bounds.x + best.bounds.width / 2 ? r : best));
+        nextX = Number((rightMost.bounds.x + rightMost.bounds.width / 2 + preset.width / 2).toFixed(2));
         nextZ = rightMost.bounds.z;
         if (nextX + preset.width / 2 > building.lotWidth / 2 + 2) {
-          const frontMost = floorRooms.reduce((best, r) =>
-            r.bounds.z + r.bounds.depth / 2 >
-            best.bounds.z + best.bounds.depth / 2
-              ? r
-              : best
-          );
+          const frontMost = floorRooms.reduce((best, r) => (r.bounds.z + r.bounds.depth / 2 > best.bounds.z + best.bounds.depth / 2 ? r : best));
           nextX = 0;
-          nextZ = Number(
-            (
-              frontMost.bounds.z +
-              frontMost.bounds.depth / 2 +
-              preset.depth / 2
-            ).toFixed(2)
-          );
+          nextZ = Number((frontMost.bounds.z + frontMost.bounds.depth / 2 + preset.depth / 2).toFixed(2));
         }
       }
 
@@ -527,7 +427,7 @@ export function BuildingEditorClient({
           x: nextX,
           z: nextZ,
           width: preset.width,
-          depth: preset.depth,
+          depth: preset.depth
         },
         floorMaterial: preset.floorMaterial,
         wallColor: preset.wallColor,
@@ -540,16 +440,16 @@ export function BuildingEditorClient({
           x: nextX,
           z: Number((nextZ + preset.depth * 0.25).toFixed(2)),
           lookAtX: nextX,
-          lookAtZ: Number((nextZ - preset.depth * 0.25).toFixed(2)),
+          lookAtZ: Number((nextZ - preset.depth * 0.25).toFixed(2))
         },
-        connectedRoomIds: [],
+        connectedRoomIds: []
       };
 
       commitBuildingUpdate((prev) => ({
         ...prev,
         lotWidth: Math.max(prev.lotWidth, Math.abs(nextX) * 2 + preset.width + 3),
         lotDepth: Math.max(prev.lotDepth, Math.abs(nextZ) * 2 + preset.depth + 3),
-        rooms: [...prev.rooms, newRoom],
+        rooms: [...prev.rooms, newRoom]
       }));
       setSelectedRoomId(newId);
       setSelectedFurniture(null);
@@ -575,13 +475,13 @@ export function BuildingEditorClient({
           x: Number((orig.walkPoint.x + orig.bounds.width).toFixed(2)),
           z: orig.walkPoint.z,
           lookAtX: Number((orig.walkPoint.lookAtX + orig.bounds.width).toFixed(2)),
-          lookAtZ: orig.walkPoint.lookAtZ,
-        },
+          lookAtZ: orig.walkPoint.lookAtZ
+        }
       };
       commitBuildingUpdate((prev) => ({
         ...prev,
         lotWidth: Math.max(prev.lotWidth, Math.abs(nextX) * 2 + copy.bounds.width + 3),
-        rooms: [...prev.rooms, copy],
+        rooms: [...prev.rooms, copy]
       }));
       setSelectedRoomId(newId);
       setSelectedFurniture(null);
@@ -602,8 +502,8 @@ export function BuildingEditorClient({
           .filter((r) => r.id !== roomId)
           .map((r) => ({
             ...r,
-            connectedRoomIds: r.connectedRoomIds.filter((id) => id !== roomId),
-          })),
+            connectedRoomIds: r.connectedRoomIds.filter((id) => id !== roomId)
+          }))
       }));
       if (selectedRoomId === roomId) {
         setSelectedRoomId(fallback?.id ?? null);
@@ -618,9 +518,7 @@ export function BuildingEditorClient({
   // =========================================================================
   const handleAutoFitRoof = useCallback(() => {
     commitBuildingUpdate((prev) => {
-      const enclosed = prev.rooms.filter(
-        (r) => !r.isVoid && r.category !== "terrace" && !r.openCeiling
-      );
+      const enclosed = prev.rooms.filter((r) => !r.isVoid && r.category !== "terrace" && !r.openCeiling);
       const targets = enclosed.length > 0 ? enclosed : prev.rooms.filter((r) => !r.isVoid);
       if (targets.length === 0) return prev;
       let minX = Infinity;
@@ -639,8 +537,8 @@ export function BuildingEditorClient({
           x: Number(((minX + maxX) / 2).toFixed(2)),
           z: Number(((minZ + maxZ) / 2).toFixed(2)),
           width: Number(Math.max(2, maxX - minX + 0.4).toFixed(2)),
-          depth: Number(Math.max(2, maxZ - minZ + 0.4).toFixed(2)),
-        },
+          depth: Number(Math.max(2, maxZ - minZ + 0.4).toFixed(2))
+        }
       };
     });
     onNotify(t.editor.toastRoofFitted);
@@ -685,7 +583,7 @@ export function BuildingEditorClient({
               offset: 0,
               width: 1.0,
               height: 2.15,
-              doorColor: "#6d462b",
+              doorColor: "#6d462b"
             },
             {
               side: "north",
@@ -693,14 +591,14 @@ export function BuildingEditorClient({
               offset: 0,
               width: 1.6,
               height: 1.3,
-              sillHeight: 0.9,
-            },
+              sillHeight: 0.9
+            }
           ],
           furniture: [],
           walkPoint: { x: 0, z: 1.2, lookAtX: 0, lookAtZ: -1.2 },
-          connectedRoomIds: [],
-        },
-      ],
+          connectedRoomIds: []
+        }
+      ]
     };
     commitBuildingUpdate(() => blankBuilding);
     setSelectedRoomId(starterId);
@@ -717,7 +615,7 @@ export function BuildingEditorClient({
       const res = await fetch(`/api/admin/properties/${property.id}/building`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ building }),
+        body: JSON.stringify({ building })
       });
       if (!res.ok) throw new Error("Failed to save");
       const data = (await res.json()) as { property: Property };
@@ -741,7 +639,7 @@ export function BuildingEditorClient({
       const res = await fetch(`/api/admin/properties/${property.id}/building`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "reset" }),
+        body: JSON.stringify({ action: "reset" })
       });
       if (!res.ok) throw new Error("Failed to reset");
       const data = (await res.json()) as { property: Property };
@@ -797,10 +695,7 @@ export function BuildingEditorClient({
       }
       if (mod && e.key.toLowerCase() === "d" && selectedFurniture) {
         e.preventDefault();
-        handleDuplicateFurniture(
-          selectedFurniture.roomId,
-          selectedFurniture.index
-        );
+        handleDuplicateFurniture(selectedFurniture.roomId, selectedFurniture.index);
         return;
       }
 
@@ -821,20 +716,12 @@ export function BuildingEditorClient({
         }
         if (selectedFurniture) {
           e.preventDefault();
-          const room = buildingRef.current.rooms.find(
-            (r) => r.id === selectedFurniture.roomId
-          );
+          const room = buildingRef.current.rooms.find((r) => r.id === selectedFurniture.roomId);
           const item = room?.furniture[selectedFurniture.index];
           if (item) {
             const delta = e.shiftKey ? Math.PI / 4 : Math.PI / 2;
-            const nextRot = Number(
-              (((item.rotationY ?? 0) + delta) % (Math.PI * 2)).toFixed(4)
-            );
-            handleUpdateFurniture(
-              selectedFurniture.roomId,
-              selectedFurniture.index,
-              { rotationY: nextRot }
-            );
+            const nextRot = Number((((item.rotationY ?? 0) + delta) % (Math.PI * 2)).toFixed(4));
+            handleUpdateFurniture(selectedFurniture.roomId, selectedFurniture.index, { rotationY: nextRot });
           }
           return;
         }
@@ -846,47 +733,26 @@ export function BuildingEditorClient({
         return;
       }
 
-      if (
-        selectedFurniture &&
-        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)
-      ) {
+      if (selectedFurniture && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
         e.preventDefault();
         const step = snapGrid > 0 ? snapGrid : 0.1;
-        const room = buildingRef.current.rooms.find(
-          (r) => r.id === selectedFurniture.roomId
-        );
+        const room = buildingRef.current.rooms.find((r) => r.id === selectedFurniture.roomId);
         const item = room?.furniture[selectedFurniture.index];
         if (!room || !item) return;
-        const dx =
-          e.key === "ArrowRight" ? step : e.key === "ArrowLeft" ? -step : 0;
-        const dz =
-          e.key === "ArrowDown" ? step : e.key === "ArrowUp" ? -step : 0;
+        const dx = e.key === "ArrowRight" ? step : e.key === "ArrowLeft" ? -step : 0;
+        const dz = e.key === "ArrowDown" ? step : e.key === "ArrowUp" ? -step : 0;
         const halfW = Math.max(0.15, room.bounds.width / 2 - 0.1);
         const halfD = Math.max(0.15, room.bounds.depth / 2 - 0.1);
-        handleUpdateFurniture(
-          selectedFurniture.roomId,
-          selectedFurniture.index,
-          {
-            x: Math.max(-halfW, Math.min(halfW, Number((item.x + dx).toFixed(3)))),
-            z: Math.max(-halfD, Math.min(halfD, Number((item.z + dz).toFixed(3)))),
-          }
-        );
+        handleUpdateFurniture(selectedFurniture.roomId, selectedFurniture.index, {
+          x: Math.max(-halfW, Math.min(halfW, Number((item.x + dx).toFixed(3)))),
+          z: Math.max(-halfD, Math.min(halfD, Number((item.z + dz).toFixed(3))))
+        });
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    placingItem,
-    selectedFurniture,
-    snapGrid,
-    handleUndo,
-    handleRedo,
-    handleRotatePlacing,
-    handleUpdateFurniture,
-    handleDuplicateFurniture,
-    handleDeleteFurniture,
-  ]);
+  }, [placingItem, selectedFurniture, snapGrid, handleUndo, handleRedo, handleRotatePlacing, handleUpdateFurniture, handleDuplicateFurniture, handleDeleteFurniture]);
 
   return (
     <div className="mt-5 space-y-3">
@@ -898,40 +764,19 @@ export function BuildingEditorClient({
         <div className="flex flex-wrap items-center gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] tracking-[0.12em] text-[#9E472A] uppercase">
-                {t.editor.studioEyebrow}
-              </span>
-              {dirty && (
-                <span className="border border-[#E3C7C3] bg-[#FBF4F1] px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#9E472A] uppercase">
-                  {t.editor.unsavedBadge}
-                </span>
-              )}
+              <span className="font-mono text-[10px] tracking-[0.12em] text-[#9E472A] uppercase">{t.editor.studioEyebrow}</span>
+              {dirty && <span className="border border-[#E3C7C3] bg-[#FBF4F1] px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#9E472A] uppercase">{t.editor.unsavedBadge}</span>}
             </div>
             <p className="mt-0.5 font-mono text-[11px] text-[#575148]">
-              {building.rooms.filter((r) => !r.isVoid).length}{" "}
-              {t.editor.roomsUnit} · {totalFurnitureCount}{" "}
-              {t.editor.furnitureUnit} · {building.floorCount}{" "}
-              {t.editor.floorsUnit}
+              {building.rooms.filter((r) => !r.isVoid).length} {t.editor.roomsUnit} · {totalFurnitureCount} {t.editor.furnitureUnit} · {building.floorCount} {t.editor.floorsUnit}
             </p>
           </div>
 
           <div className="flex items-center border border-[#CFC7B9] bg-white">
-            <button
-              type="button"
-              onClick={handleUndo}
-              disabled={historyIdx <= 0}
-              title="Undo (Ctrl+Z)"
-              className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-[#191714] transition hover:bg-[#F4F1EA] disabled:opacity-35"
-            >
+            <button type="button" onClick={handleUndo} disabled={historyIdx <= 0} title="Undo (Ctrl+Z)" className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-[#191714] transition hover:bg-[#F4F1EA] disabled:opacity-35">
               <Undo2 className="h-3.5 w-3.5" />
             </button>
-            <button
-              type="button"
-              onClick={handleRedo}
-              disabled={historyIdx >= history.length - 1}
-              title="Redo (Ctrl+Y)"
-              className="flex items-center gap-1 border-l border-[#E5DED2] px-2.5 py-1.5 text-xs text-[#191714] transition hover:bg-[#F4F1EA] disabled:opacity-35"
-            >
+            <button type="button" onClick={handleRedo} disabled={historyIdx >= history.length - 1} title="Redo (Ctrl+Y)" className="flex items-center gap-1 border-l border-[#E5DED2] px-2.5 py-1.5 text-xs text-[#191714] transition hover:bg-[#F4F1EA] disabled:opacity-35">
               <Redo2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -939,32 +784,18 @@ export function BuildingEditorClient({
 
         <div className="flex flex-wrap items-center gap-2">
           {dirty && (
-            <button
-              type="button"
-              onClick={handleDiscardChanges}
-              className="inline-flex items-center gap-1 border border-[#CFC7B9] bg-white px-3 py-1.5 text-xs font-medium text-[#575148] transition hover:border-[#191714] hover:text-[#191714]"
-            >
+            <button type="button" onClick={handleDiscardChanges} className="inline-flex items-center gap-1 border border-[#CFC7B9] bg-white px-3 py-1.5 text-xs font-medium text-[#575148] transition hover:border-[#191714] hover:text-[#191714]">
               <RotateCcw className="h-3.5 w-3.5" />
               {t.editor.discardBtn}
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={handleSaveBuilding}
-            disabled={saving || !dirty}
-            className="inline-flex items-center gap-1.5 bg-[#234E3C] px-4 py-1.5 text-xs font-medium text-[#FAF8F4] transition hover:bg-[#1B3D2F] disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <button type="button" onClick={handleSaveBuilding} disabled={saving || !dirty} className="inline-flex items-center gap-1.5 bg-[#234E3C] px-4 py-1.5 text-xs font-medium text-[#FAF8F4] transition hover:bg-[#1B3D2F] disabled:cursor-not-allowed disabled:opacity-50">
             <Save className="h-3.5 w-3.5" />
             {saving ? t.admin.saving : t.editor.saveModelBtn}
           </button>
 
-          <Link
-            href={`/properties/${property.slug}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 border border-[#CFC7B9] bg-white px-3 py-1.5 text-xs font-medium text-[#191714] transition hover:border-[#9E472A] hover:text-[#9E472A]"
-          >
+          <Link href={`/properties/${property.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 border border-[#CFC7B9] bg-white px-3 py-1.5 text-xs font-medium text-[#191714] transition hover:border-[#9E472A] hover:text-[#9E472A]">
             {t.editor.previewPublicBtn}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -974,24 +805,24 @@ export function BuildingEditorClient({
       {/* 3-Pane Studio Workbench */}
       <div className="grid gap-3 xl:grid-cols-[288px_1fr_316px]">
         {/* Left Panel: Furniture Catalog / Rooms / Building */}
-        <aside className="flex h-[540px] flex-col overflow-hidden border border-[#DDD6CA] bg-[#FAF8F4] xl:h-[680px]">
+        <aside className="flex h-135 flex-col overflow-hidden border border-[#DDD6CA] bg-[#FAF8F4] xl:h-170">
           <div className="grid grid-cols-3 border-b border-[#DDD6CA] bg-[#EFEAE0]/70">
             {[
               {
                 id: "furniture" as const,
                 label: t.editor.tabFurniture,
-                icon: Armchair,
+                icon: Armchair
               },
               {
                 id: "rooms" as const,
                 label: t.editor.tabRooms,
-                icon: LayoutGrid,
+                icon: LayoutGrid
               },
               {
                 id: "building" as const,
                 label: t.editor.tabBuilding,
-                icon: Building2,
-              },
+                icon: Building2
+              }
             ].map((tab) => {
               const Icon = tab.icon;
               const active = leftTab === tab.id;
@@ -1000,12 +831,7 @@ export function BuildingEditorClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setLeftTab(tab.id)}
-                  className={`flex items-center justify-center gap-1 border-b-2 px-2 py-2.5 font-mono text-[10px] font-medium uppercase transition ${
-                    active
-                      ? "border-[#9E472A] bg-[#FAF8F4] text-[#191714]"
-                      : "border-transparent text-[#625C53] hover:text-[#191714]"
-                  }`}
-                >
+                  className={`flex items-center justify-center gap-1 border-b-2 px-2 py-2.5 font-mono text-[10px] font-medium uppercase transition ${active ? "border-[#9E472A] bg-[#FAF8F4] text-[#191714]" : "border-transparent text-[#625C53] hover:text-[#191714]"}`}>
                   <Icon className="h-3.5 w-3.5" />
                   {tab.label}
                 </button>
@@ -1014,14 +840,7 @@ export function BuildingEditorClient({
           </div>
 
           <div className="min-h-0 flex-1">
-            {leftTab === "furniture" && (
-              <FurnitureCatalogPanel
-                activePlacingKind={placingItem?.kind ?? null}
-                hasSelectedRoom={Boolean(selectedRoom)}
-                onStartPlacing={handleStartPlacing}
-                onQuickAddToRoom={handleQuickAddToRoom}
-              />
-            )}
+            {leftTab === "furniture" && <FurnitureCatalogPanel activePlacingKind={placingItem?.kind ?? null} hasSelectedRoom={Boolean(selectedRoom)} onStartPlacing={handleStartPlacing} onQuickAddToRoom={handleQuickAddToRoom} />}
             {leftTab === "rooms" && (
               <RoomListPanel
                 rooms={building.rooms}
@@ -1035,21 +854,12 @@ export function BuildingEditorClient({
                 onDeleteRoom={handleDeleteRoom}
               />
             )}
-            {leftTab === "building" && (
-              <BuildingSettingsPanel
-                building={building}
-                resetting={resetting}
-                onUpdateBuilding={commitBuildingUpdate}
-                onAutoFitRoof={handleAutoFitRoof}
-                onStartBlankCanvas={handleStartBlankCanvas}
-                onResetToSeed={handleResetToSeed}
-              />
-            )}
+            {leftTab === "building" && <BuildingSettingsPanel building={building} resetting={resetting} onUpdateBuilding={commitBuildingUpdate} onAutoFitRoof={handleAutoFitRoof} onStartBlankCanvas={handleStartBlankCanvas} onResetToSeed={handleResetToSeed} />}
           </div>
         </aside>
 
         {/* Center Interactive 3D Viewport */}
-        <div className="h-[540px] xl:h-[680px]">
+        <div className="h-135 xl:h-170">
           <BuildingEditorViewport
             property={previewProperty}
             selectedRoomId={selectedRoomId}
@@ -1075,16 +885,12 @@ export function BuildingEditorClient({
         </div>
 
         {/* Right Panel: Context-Sensitive Inspector (Furniture / Room) */}
-        <aside className="flex h-[540px] flex-col overflow-hidden border border-[#DDD6CA] bg-[#FAF8F4] xl:h-[680px]">
+        <aside className="flex h-135 flex-col overflow-hidden border border-[#DDD6CA] bg-[#FAF8F4] xl:h-170">
           <InspectorPanel
             rooms={building.rooms}
             floorCount={building.floorCount}
             selectedRoom={selectedRoom}
-            selectedFurnitureIndex={
-              selectedFurniture?.roomId === selectedRoom?.id
-                ? selectedFurniture?.index ?? null
-                : null
-            }
+            selectedFurnitureIndex={selectedFurniture?.roomId === selectedRoom?.id ? (selectedFurniture?.index ?? null) : null}
             snapGrid={snapGrid}
             onSelectFurniture={(roomId, index) => {
               setSelectedRoomId(roomId);

@@ -71,7 +71,7 @@ const PROPERTY_COPY: Record<string, Record<Locale, LocalizedPropertyCopy>> = {
       highlights: [
         "Lantai 2 (Tipe AC) · AC split, kipas angin plafon, dan meteran listrik mandiri",
         "Satu gedung 2 lantai dengan Tipe Non-AC (Lantai 1) · tangga berteralis & CCTV",
-        "Dapur bersama lantai 2 (2 kompor gas), balkon depan, dan ruang makan lantai 1",
+        "Dapur bersama lantai 2 (2 kompor gas) dan balkon depan",
         "Lantai keramik marun, lemari kayu tanam, serta kamar mandi dalam",
       ],
       rules: [
@@ -91,7 +91,7 @@ const PROPERTY_COPY: Record<string, Record<Locale, LocalizedPropertyCopy>> = {
       highlights: [
         "2nd Floor (AC Type) · Split AC, ceiling fan, and individual electric sub-meter",
         "Same 2-story house as Non-AC (1st Floor) · gated stairwell with CCTV",
-        "2F maroon-tiled shared kitchen (2 gas stoves), front balcony & 1F dining hall",
+        "2F maroon-tiled shared kitchen (2 gas stoves), and front balcony",
         "Maroon tile flooring, built-in wood wardrobe, and private en-suite bathroom",
       ],
       rules: [
