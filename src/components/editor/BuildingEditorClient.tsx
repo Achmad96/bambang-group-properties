@@ -51,6 +51,14 @@ const BuildingEditorViewport = dynamic(
   { ssr: false, loading: () => <EditorViewportLoading /> }
 );
 
+const FurniturePreviewBaker = dynamic(
+  () =>
+    import("@/components/three/FurniturePreviewBaker").then(
+      (mod) => mod.FurniturePreviewBaker
+    ),
+  { ssr: false }
+);
+
 interface BuildingEditorClientProps {
   property: Property;
   initialRoomId?: string | null;
@@ -882,6 +890,9 @@ export function BuildingEditorClient({
 
   return (
     <div className="mt-5 space-y-3">
+      {/* Offscreen single-context 3D thumbnail baker for household furniture buttons */}
+      <FurniturePreviewBaker />
+
       {/* Studio Top Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border border-[#DDD6CA] bg-[#FAF8F4] px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">

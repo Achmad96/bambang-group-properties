@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Plus, Search, Sparkles } from "lucide-react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
+import { Box, Plus, Search, Sparkles } from "lucide-react";
 import type { FurnitureKind } from "@/types/property";
 import { useLocale } from "@/components/LocaleProvider";
 import {
@@ -9,6 +9,11 @@ import {
   HOUSEHOLD_FURNITURE_CATALOG,
   type FurnitureCategoryId,
 } from "@/lib/furniture-catalog";
+import {
+  getFurniturePreviewUrl,
+  getFurniturePreviewVersion,
+  subscribeFurniturePreviews,
+} from "@/lib/furniture-preview-cache";
 
 interface FurnitureCatalogPanelProps {
   activePlacingKind: FurnitureKind | null;
@@ -27,6 +32,13 @@ export function FurnitureCatalogPanel({
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<"all" | FurnitureCategoryId>("all");
 
+  // Re-render smoothly as offscreen 3D thumbnails finish baking
+  const previewVersion = useSyncExternalStore(
+    subscribeFurniturePreviews,
+    getFurniturePreviewVersion,
+    () => 0
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return HOUSEHOLD_FURNITURE_CATALOG.filter((item) => {
@@ -39,6 +51,8 @@ export function FurnitureCatalogPanel({
       );
     });
   }, [search, category]);
+
+  void previewVersion;
 
   return (
     <div className="flex h-full flex-col">
@@ -88,7 +102,7 @@ export function FurnitureCatalogPanel({
         </p>
       </div>
 
-      {/* Scrollable Furniture Grid */}
+      {/* Scrollable Household Furniture Grid with Individual 3D Previews */}
       <div className="flex-1 overflow-y-auto p-3">
         {filtered.length === 0 ? (
           <div className="border border-dashed border-[#CFC7B9] p-6 text-center text-xs text-[#625C53]">
@@ -98,53 +112,73 @@ export function FurnitureCatalogPanel({
           <div className="grid grid-cols-2 gap-2">
             {filtered.map((item) => {
               const isPlacing = activePlacingKind === item.kind;
+              const previewUrl = getFurniturePreviewUrl(item.kind);
+
               return (
                 <div
                   key={item.kind}
-                  className={`group relative flex flex-col justify-between border p-2.5 transition ${
+                  className={`group flex flex-col justify-between overflow-hidden border transition ${
                     isPlacing
-                      ? "border-[#234E3C] bg-[#EDF5F0]"
+                      ? "border-[#234E3C] bg-[#EDF5F0] ring-1 ring-[#234E3C]"
                       : "border-[#DDD6CA] bg-white hover:border-[#9E472A]"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onStartPlacing(item.kind, item.defaultColor)}
-                    className="text-left"
+                    className="flex flex-1 flex-col text-left"
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 border border-black/15"
-                        style={{
-                          backgroundColor: item.defaultColor ?? "#b89f82",
-                        }}
-                      />
+                    {/* 3D Model Thumbnail Preview Stage */}
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#EAE3D7] bg-[#F3EFE7]">
+                      {previewUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={previewUrl}
+                          alt={item.name[locale]}
+                          draggable={false}
+                          className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-[#EFEAE0]">
+                          <Box className="h-4 w-4 animate-pulse text-[#A69C8E]" />
+                        </div>
+                      )}
+
+                      {/* Footprint badge */}
+                      <span className="absolute right-1 bottom-1 border border-[#DDD6CA]/90 bg-[#FAF8F4]/92 px-1 py-0.5 font-mono text-[9px] text-[#575148] tabular-nums backdrop-blur-xs">
+                        {item.footprint.width.toFixed(1)}×
+                        {item.footprint.depth.toFixed(1)}m
+                      </span>
+
                       {isPlacing && (
-                        <Sparkles className="h-3 w-3 text-[#234E3C]" />
+                        <span className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center bg-[#234E3C] text-[#FAF8F4] shadow-xs">
+                          <Sparkles className="h-3 w-3" />
+                        </span>
                       )}
                     </div>
-                    <p className="mt-1.5 text-[11px] leading-tight font-semibold text-[#191714]">
-                      {item.name[locale]}
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] text-[#7A7368] tabular-nums">
-                      {item.footprint.width.toFixed(1)}×
-                      {item.footprint.depth.toFixed(1)}m
-                    </p>
+
+                    <div className="p-2 pb-1.5">
+                      <p className="line-clamp-2 text-[11px] leading-tight font-semibold text-[#191714]">
+                        {item.name[locale]}
+                      </p>
+                    </div>
                   </button>
 
                   {hasSelectedRoom && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onQuickAddToRoom(item.kind, item.defaultColor);
-                      }}
-                      title={t.editor.quickDropTitle}
-                      className="mt-2 inline-flex w-full items-center justify-center gap-1 border border-[#E5DED2] bg-[#FAF8F4] py-1 font-mono text-[10px] text-[#4C473F] transition hover:border-[#191714] hover:bg-[#191714] hover:text-[#FAF8F4]"
-                    >
-                      <Plus className="h-2.5 w-2.5" />
-                      {t.editor.quickAddBtn}
-                    </button>
+                    <div className="px-2 pb-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onQuickAddToRoom(item.kind, item.defaultColor);
+                        }}
+                        title={t.editor.quickDropTitle}
+                        className="inline-flex w-full items-center justify-center gap-1 border border-[#E5DED2] bg-[#FAF8F4] py-1 font-mono text-[10px] text-[#4C473F] transition hover:border-[#191714] hover:bg-[#191714] hover:text-[#FAF8F4]"
+                      >
+                        <Plus className="h-2.5 w-2.5" />
+                        {t.editor.quickAddBtn}
+                      </button>
+                    </div>
                   )}
                 </div>
               );

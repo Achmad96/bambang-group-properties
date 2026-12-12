@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  Box,
   ChevronLeft,
   Copy,
   Crosshair,
@@ -30,6 +31,11 @@ import {
   getFurnitureMeta,
   WALL_COLOR_SWATCHES,
 } from "@/lib/furniture-catalog";
+import {
+  getFurniturePreviewUrl,
+  getFurniturePreviewVersion,
+  subscribeFurniturePreviews,
+} from "@/lib/furniture-preview-cache";
 
 interface InspectorPanelProps {
   rooms: RoomSpec[];
@@ -105,6 +111,12 @@ export function InspectorPanel({
   onDeleteRoom,
 }: InspectorPanelProps) {
   const { locale, t } = useLocale();
+  const previewVersion = useSyncExternalStore(
+    subscribeFurniturePreviews,
+    getFurniturePreviewVersion,
+    () => 0
+  );
+  void previewVersion;
 
   const inputClass =
     "mt-1 w-full border border-[#CFC7B9] bg-white px-2 py-1 text-xs text-[#191714] outline-none focus:border-[#191714]";
@@ -168,14 +180,30 @@ export function InspectorPanel({
             {t.editor.backToRoom(selectedRoom.code)}
           </button>
           <div className="mt-1.5 flex items-start justify-between gap-2">
-            <div>
-              <h3 className="font-serif text-xl leading-tight text-[#191714]">
-                {meta.name[locale]}
-              </h3>
-              <p className="mt-0.5 font-mono text-[10px] text-[#7A7368]">
-                {meta.footprint.width.toFixed(1)}×{meta.footprint.depth.toFixed(1)}m ·{" "}
-                {selectedRoom.code}
-              </p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="h-11 w-14 shrink-0 overflow-hidden border border-[#CFC7B9] bg-[#F3EFE7]">
+                {getFurniturePreviewUrl(selectedFurniture.kind) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={getFurniturePreviewUrl(selectedFurniture.kind)}
+                    alt={meta.name[locale]}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <Box className="h-3.5 w-3.5 text-[#A69C8E]" />
+                  </div>
+                )}
+              </div>
+              <div className="min-w-0">
+                <h3 className="truncate font-serif text-xl leading-tight text-[#191714]">
+                  {meta.name[locale]}
+                </h3>
+                <p className="mt-0.5 font-mono text-[10px] text-[#7A7368]">
+                  {meta.footprint.width.toFixed(1)}×{meta.footprint.depth.toFixed(1)}m ·{" "}
+                  {selectedRoom.code}
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-1">
               <button
@@ -466,19 +494,32 @@ export function InspectorPanel({
             <div className="max-h-36 space-y-1 overflow-y-auto">
               {selectedRoom.furniture.map((f, idx) => {
                 const fMeta = getFurnitureMeta(f.kind);
+                const fThumb = getFurniturePreviewUrl(f.kind);
                 const active = idx === selectedFurnitureIndex;
                 return (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => onSelectFurniture(selectedRoom.id, idx)}
-                    className={`flex w-full items-center justify-between border px-2 py-1 text-left text-[11px] transition ${
+                    className={`flex w-full items-center justify-between gap-2 border px-2 py-1 text-left text-[11px] transition ${
                       active
                         ? "border-[#9E472A] bg-[#FBF4F1] font-semibold text-[#191714]"
                         : "border-[#EAE3D7] bg-white text-[#575148] hover:border-[#191714]"
                     }`}
                   >
-                    <span className="truncate">{fMeta.name[locale]}</span>
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="h-5 w-7 shrink-0 overflow-hidden border border-[#E5DED2] bg-[#F3EFE7]">
+                        {fThumb ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={fThumb}
+                            alt={fMeta.name[locale]}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : null}
+                      </span>
+                      <span className="truncate">{fMeta.name[locale]}</span>
+                    </span>
                     <span className="font-mono text-[9px] text-[#7A7368]">
                       #{idx + 1}
                     </span>
@@ -1099,6 +1140,7 @@ export function InspectorPanel({
             <div className="space-y-1">
               {selectedRoom.furniture.map((item, idx) => {
                 const meta = getFurnitureMeta(item.kind);
+                const thumb = getFurniturePreviewUrl(item.kind);
                 return (
                   <div
                     key={idx}
@@ -1107,14 +1149,30 @@ export function InspectorPanel({
                     <button
                       type="button"
                       onClick={() => onSelectFurniture(selectedRoom.id, idx)}
-                      className="min-w-0 flex-1 text-left"
+                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
                     >
-                      <p className="truncate text-[11px] font-medium text-[#191714] hover:text-[#9E472A]">
-                        {meta.name[locale]}
-                      </p>
-                      <p className="font-mono text-[9px] text-[#7A7368] tabular-nums">
-                        x:{item.x.toFixed(2)} z:{item.z.toFixed(2)}
-                      </p>
+                      <div className="h-7 w-9 shrink-0 overflow-hidden border border-[#E5DED2] bg-[#F3EFE7]">
+                        {thumb ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={thumb}
+                            alt={meta.name[locale]}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center">
+                            <Box className="h-3 w-3 text-[#A69C8E]" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-[11px] font-medium text-[#191714] hover:text-[#9E472A]">
+                          {meta.name[locale]}
+                        </p>
+                        <p className="font-mono text-[9px] text-[#7A7368] tabular-nums">
+                          x:{item.x.toFixed(2)} z:{item.z.toFixed(2)}
+                        </p>
+                      </div>
                     </button>
                     <button
                       type="button"

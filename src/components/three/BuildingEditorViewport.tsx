@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import {
@@ -20,6 +20,11 @@ import {
 import type { FurnitureKind, Property, RoomSpec } from "@/types/property";
 import { useLocale } from "@/components/LocaleProvider";
 import { getFurnitureMeta } from "@/lib/furniture-catalog";
+import {
+  getFurniturePreviewUrl,
+  getFurniturePreviewVersion,
+  subscribeFurniturePreviews,
+} from "@/lib/furniture-preview-cache";
 import {
   BuildingScene,
   type EditorSceneConfig,
@@ -80,6 +85,12 @@ export function BuildingEditorViewport({
   onFocusSelectedRoom,
 }: BuildingEditorViewportProps) {
   const { locale, t } = useLocale();
+  const previewVersion = useSyncExternalStore(
+    subscribeFurniturePreviews,
+    getFurniturePreviewVersion,
+    () => 0
+  );
+  void previewVersion;
   const [viewMode, setViewMode] = useState<ViewMode>("dollhouse");
   const [cameraPreset, setCameraPreset] = useState<"iso" | "top">("iso");
   const [presetSignal, setPresetSignal] = useState(0);
@@ -401,7 +412,15 @@ export function BuildingEditorViewport({
 
       {/* Active Placement Mode Floating Banner */}
       {placingItem && placingMeta && viewMode === "dollhouse" && (
-        <div className="pointer-events-auto absolute top-14 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 border border-[#234E3C] bg-[#191714]/95 px-3.5 py-2 text-xs text-[#FAF8F4] shadow-xl backdrop-blur-sm">
+        <div className="pointer-events-auto absolute top-14 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 border border-[#234E3C] bg-[#191714]/95 px-3 py-1.5 text-xs text-[#FAF8F4] shadow-xl backdrop-blur-sm">
+          {getFurniturePreviewUrl(placingItem.kind) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={getFurniturePreviewUrl(placingItem.kind)}
+              alt={placingMeta.name[locale]}
+              className="h-7 w-9 border border-white/20 bg-[#F3EFE7] object-cover"
+            />
+          )}
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#69B890]" />
           <span className="font-medium">
             {t.editor.placingBanner(placingMeta.name[locale])}
