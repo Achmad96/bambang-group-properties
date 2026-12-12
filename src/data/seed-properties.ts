@@ -45,9 +45,7 @@ function createKostAchmadRaihanBuilding(
       ],
     },
     rooms: [
-      // =====================================================================
-      // FLOOR 1 (floor: 0) — SHARED GROUND SPACES + TIPE NON-AC BEDROOMS
-      // =====================================================================
+      // Floor 1 (shared ground spaces + non-AC bedrooms)
       {
         id: "ar-parkir",
         code: "PARKIR",
@@ -459,9 +457,7 @@ function createKostAchmadRaihanBuilding(
         connectedRoomIds: ["ar-blkg-1f"],
       },
 
-      // =====================================================================
-      // FLOOR 2 (floor: 1) — TIPE AC WING (AC BEDROOMS, 2F KITCHEN & BALCONY)
-      // =====================================================================
+      // Floor 2 (AC wing, 2F kitchen & balcony)
       {
         id: "ar-balkon-2f",
         code: "BALKON-2F",
@@ -829,10 +825,7 @@ function createKostAchmadRaihanBuilding(
 }
 
 export const SEED_PROPERTIES: Property[] = [
-  // =========================================================================
-  // 1. KONTRAKAN MEZZANINE — KOST HARMONI (KAV 8 NO 1 / 59A, SUKOLILO)
-  // Built directly from the 22 site photos in public/kontrakan-mezzanine
-  // =========================================================================
+  // Kontrakan Mezzanine — Kost Harmoni (Sukolilo)
   {
     id: "prop-kost-harmoni-mezzanine",
     slug: "kost-harmoni-mezzanine-sukolilo",
@@ -846,7 +839,7 @@ export const SEED_PROPERTIES: Property[] = [
     address: "Kav 8 No 1 / 59A, Kec. Sukolilo, Surabaya Timur, Jawa Timur",
     district: "Sukolilo, Surabaya",
     mapEmbedQuery: "Sukolilo, Surabaya, Jawa Timur",
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6289506016396",
     mamikosUrl:
       "https://mamikos.com/room/kost-surabaya-kost-campur-eksklusif-kost-harmoni-tipe-mezzanine-sukolilo-surabaya",
     currency: "IDR",
@@ -956,9 +949,7 @@ export const SEED_PROPERTIES: Property[] = [
           connectedRoomIds: ["km-a-living", "km-b-living"],
         },
 
-        // ===================================================================
-        // UNIT A (WEST SIDE — X: -4.0 to 0.0)
-        // ===================================================================
+        // Unit A (West)
         {
           id: "km-a-living",
           code: "TAMU-A",
@@ -1283,9 +1274,7 @@ export const SEED_PROPERTIES: Property[] = [
           connectedRoomIds: ["km-a-kitchen"],
         },
 
-        // ===================================================================
-        // UNIT B (EAST SIDE — X: 0.0 to +4.0, Mirror-Image Twin Unit)
-        // ===================================================================
+        // Unit B (East, mirrored twin)
         {
           id: "km-b-living",
           code: "TAMU-B",
@@ -1616,10 +1605,7 @@ export const SEED_PROPERTIES: Property[] = [
   },
 
 
-  // =========================================================================
-  // 2. KOST ACHMAD RAIHAN — TIPE AC (LANTAI 2, WONOKROMO, SURABAYA)
-  // Shares the unified 2-story house with Tipe Non-AC (Lantai 1).
-  // =========================================================================
+  // Kost Achmad Raihan — Tipe AC (2F)
   {
     id: "prop-achmad-raihan-ac",
     slug: "kost-achmad-raihan-ac-wonokromo",
@@ -1633,7 +1619,7 @@ export const SEED_PROPERTIES: Property[] = [
     address: "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
     district: "Wonokromo, Surabaya",
     mapEmbedQuery: "Wonokromo, Surabaya, Jawa Timur",
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6289506016396",
     mamikosUrl:
       "https://mamikos.com/room/kost-surabaya-kost-putri-eksklusif-kost-achmad-raihan-tipe-ac-wonokromo-surabaya",
     currency: "IDR",
@@ -1662,10 +1648,7 @@ export const SEED_PROPERTIES: Property[] = [
     building: createKostAchmadRaihanBuilding("ac"),
   },
 
-  // =========================================================================
-  // 3. KOST ACHMAD RAIHAN — TIPE NON-AC (LANTAI 1, WONOKROMO, SURABAYA)
-  // Shares the exact same 2-story house with Tipe AC (Lantai 2).
-  // =========================================================================
+  // Kost Achmad Raihan — Tipe Non-AC (1F)
   {
     id: "prop-achmad-raihan-non-ac",
     slug: "kost-achmad-raihan-non-ac-wonokromo",
@@ -1679,7 +1662,7 @@ export const SEED_PROPERTIES: Property[] = [
     address: "Kec. Wonokromo, Surabaya Selatan, Jawa Timur",
     district: "Wonokromo, Surabaya",
     mapEmbedQuery: "Wonokromo, Surabaya, Jawa Timur",
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6289506016396",
     mamikosUrl:
       "https://mamikos.com/room/kost-kota-surabaya-kost-putra-murah-kost-achmad-raihan-tipe-non-ac-wonokromo-surabaya-2",
     currency: "IDR",

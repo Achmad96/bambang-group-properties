@@ -2,26 +2,14 @@
 
 import React, { useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows } from "@react-three/drei";
-import {
-  Box,
-  Compass,
-  Eye,
-  Footprints,
-  Layers,
-  Moon,
-  RotateCcw,
-  Sun,
-} from "lucide-react";
+import { Box, Compass, Eye, Footprints, Moon, RotateCcw, Sun } from "lucide-react";
 import type { Property, RoomSpec } from "@/types/property";
 import { useLocale } from "@/components/LocaleProvider";
 import { BuildingScene, type FloorFilter, type ViewMode } from "./BuildingScene";
 import { CameraRig } from "./CameraRig";
-import {
-  createHtmlOverlayStore,
-  HtmlOverlayContext,
-  HtmlOverlayLayer,
-} from "./SceneHtml";
+import { FloorSelectorBar } from "./FloorSelectorBar";
+import { createHtmlOverlayStore, HtmlOverlayContext, HtmlOverlayLayer } from "./SceneHtml";
+import { SceneLighting } from "./SceneLighting";
 
 interface Property3DViewerProps {
   property: Property;
@@ -50,10 +38,10 @@ export function Property3DViewer({
   const [resetSignal, setResetSignal] = useState(0);
   const [overlayStore] = useState(() => createHtmlOverlayStore());
 
-  const activeWalkRoom = useMemo(() => {
-    if (selectedRoom) return selectedRoom;
-    return property.building.rooms[0] ?? null;
-  }, [selectedRoom, property.building.rooms]);
+  const activeWalkRoom = useMemo(
+    () => selectedRoom ?? property.building.rooms[0] ?? null,
+    [selectedRoom, property.building.rooms]
+  );
 
   const connectedRooms = useMemo(() => {
     if (!activeWalkRoom) return [];
@@ -62,60 +50,15 @@ export function Property3DViewer({
       .filter((r): r is RoomSpec => Boolean(r));
   }, [activeWalkRoom, property.building.rooms]);
 
-  const floorOptions = useMemo(() => {
-    const floors: { label: string; value: FloorFilter }[] = [
-      { label: t.viewer.exterior, value: "all" },
-    ];
-    for (let f = property.building.floorCount - 1; f >= 0; f--) {
-      floors.push({ label: t.viewer.floorCutaway(f + 1), value: f });
-    }
-    return floors;
-  }, [property.building.floorCount, t.viewer]);
-
   return (
     <div className="relative h-full w-full overflow-hidden border border-[#CFC7B9] bg-[#E8E2D7] select-none">
-      {/* Three.js Interactive Viewport */}
       <Canvas
         shadows
         dpr={[1, 2]}
         camera={{ position: [14.5, 11.5, 16.5], fov: 46, near: 0.12, far: 140 }}
         gl={{ antialias: true }}
       >
-        <color
-          attach="background"
-          args={[lightingMode === "day" ? "#e9e5dc" : "#151a24"]}
-        />
-        <fog
-          attach="fog"
-          args={[lightingMode === "day" ? "#e9e5dc" : "#151a24", 36, 86]}
-        />
-
-        {/* Procedural Studio Architectural Lighting */}
-        <hemisphereLight
-          intensity={lightingMode === "day" ? 0.95 : 0.35}
-          color={lightingMode === "day" ? "#fffcf5" : "#8aa8d6"}
-          groundColor={lightingMode === "day" ? "#a89d8c" : "#1f2430"}
-        />
-        <directionalLight
-          position={lightingMode === "day" ? [15, 22, 14] : [-12, 16, 10]}
-          intensity={lightingMode === "day" ? 1.85 : 0.55}
-          color={lightingMode === "day" ? "#fff5e4" : "#88a4d4"}
-          castShadow
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
-          shadow-camera-near={1}
-          shadow-camera-far={65}
-          shadow-camera-left={-18}
-          shadow-camera-right={18}
-          shadow-camera-top={18}
-          shadow-camera-bottom={-18}
-          shadow-bias={-0.0004}
-        />
-        <directionalLight
-          position={[-14, 10, -12]}
-          intensity={lightingMode === "day" ? 0.5 : 0.25}
-          color="#d8e6f5"
-        />
+        <SceneLighting mode={lightingMode} showContactShadows={viewMode === "dollhouse"} />
 
         <HtmlOverlayContext.Provider value={overlayStore}>
           <BuildingScene
@@ -131,16 +74,6 @@ export function Property3DViewer({
           />
         </HtmlOverlayContext.Provider>
 
-        {viewMode === "dollhouse" && (
-          <ContactShadows
-            position={[0, 0.01, 0]}
-            opacity={lightingMode === "day" ? 0.35 : 0.55}
-            scale={32}
-            blur={2.2}
-            far={10}
-          />
-        )}
-
         <CameraRig
           property={property}
           viewMode={viewMode}
@@ -148,14 +81,12 @@ export function Property3DViewer({
           selectedRoom={selectedRoom}
           activeWalkRoom={activeWalkRoom}
           resetSignal={resetSignal}
-          onDetectedWalkRoom={(room) => onSelectRoom(room)}
+          onDetectedWalkRoom={onSelectRoom}
         />
       </Canvas>
 
-      {/* React 19-safe 3D HTML Overlay Layer */}
       <HtmlOverlayLayer store={overlayStore} />
 
-      {/* Top-Left Mode & Floor Controls */}
       <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
         <div className="pointer-events-auto flex items-center border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 shadow-xs backdrop-blur-sm">
           <button
@@ -188,27 +119,14 @@ export function Property3DViewer({
         </div>
 
         {viewMode === "dollhouse" && (
-          <div className="pointer-events-auto flex items-center gap-0.5 border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 shadow-xs backdrop-blur-sm">
-            <Layers className="mx-1.5 h-3.5 w-3.5 text-[#7A7368]" />
-            {floorOptions.map((opt) => (
-              <button
-                key={String(opt.value)}
-                type="button"
-                onClick={() => onVisibleFloorChange(opt.value)}
-                className={`px-2.5 py-1.5 font-mono text-[11px] font-medium transition ${
-                  visibleFloor === opt.value
-                    ? "bg-[#234E3C] text-[#FAF8F4]"
-                    : "text-[#575148] hover:bg-[#EAE3D7] hover:text-[#191714]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          <FloorSelectorBar
+            floorCount={property.building.floorCount}
+            visibleFloor={visibleFloor}
+            onChange={onVisibleFloorChange}
+          />
         )}
       </div>
 
-      {/* Top-Right Lighting & Display Controls */}
       <div className="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5">
         {viewMode === "dollhouse" && (
           <button
@@ -228,9 +146,7 @@ export function Property3DViewer({
 
         <button
           type="button"
-          onClick={() =>
-            setLightingMode((m) => (m === "day" ? "evening" : "day"))
-          }
+          onClick={() => setLightingMode((m) => (m === "day" ? "evening" : "day"))}
           title={t.viewer.lightingTitle}
           className="pointer-events-auto flex items-center gap-1.5 border border-[#CFC7B9] bg-[#FAF8F4]/95 px-2.5 py-1.5 text-xs font-medium text-[#191714] shadow-xs backdrop-blur-sm transition hover:bg-white"
         >
@@ -259,7 +175,6 @@ export function Property3DViewer({
         )}
       </div>
 
-      {/* Bottom Navigation Bar */}
       <div className="pointer-events-none absolute right-3 bottom-3 left-3 z-10 flex flex-col items-center justify-between gap-2 sm:flex-row">
         {viewMode === "dollhouse" ? (
           <>
@@ -293,9 +208,7 @@ export function Property3DViewer({
               <p className="truncate text-sm font-semibold">
                 {activeWalkRoom?.name ?? t.viewer.walkthroughFallback}
               </p>
-              <p className="text-[11px] text-[#C8C0B4]">
-                {t.viewer.walkthroughHint}
-              </p>
+              <p className="text-[11px] text-[#C8C0B4]">{t.viewer.walkthroughHint}</p>
             </div>
             {connectedRooms.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">

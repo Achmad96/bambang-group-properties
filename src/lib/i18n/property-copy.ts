@@ -802,11 +802,3 @@ export function localizeProperty(property: Property, locale: Locale): Property {
     },
   };
 }
-
-export function getBaselineIdPropertyCopy(propertyId: string) {
-  return PROPERTY_COPY[propertyId]?.id;
-}
-
-export function getBaselineIdRoomCopy(roomId: string) {
-  return ROOM_COPY[roomId]?.id;
-}

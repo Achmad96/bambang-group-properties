@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { requireAdminAuth } from "@/lib/admin-auth";
 import { updateProperty } from "@/lib/property-store";
 import type { PropertyUpdatePayload } from "@/types/property";
 
@@ -9,10 +9,8 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const authed = await isAdminAuthenticated();
-  if (!authed) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdminAuth();
+  if (unauthorized) return unauthorized;
 
   try {
     const { id } = await context.params;
@@ -24,9 +22,6 @@ export async function PATCH(
     return NextResponse.json({ property: updated });
   } catch (error) {
     console.error("Failed to update property:", error);
-    return NextResponse.json(
-      { error: "Failed to update property" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to update property" }, { status: 500 });
   }
 }

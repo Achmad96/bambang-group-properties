@@ -518,6 +518,7 @@ export function getFurnitureMeta(kind: FurnitureKind): {
   name: { id: string; en: string };
   footprint: { width: number; depth: number; height: number };
   supportsColor: boolean;
+  wallMounted: boolean;
   defaultColor?: string;
   category?: FurnitureCategoryId;
 } {
@@ -527,6 +528,7 @@ export function getFurnitureMeta(kind: FurnitureKind): {
       name: catalog.name,
       footprint: catalog.footprint,
       supportsColor: Boolean(catalog.supportsColor),
+      wallMounted: Boolean(catalog.wallMounted),
       defaultColor: catalog.defaultColor,
       category: catalog.category,
     };
@@ -536,12 +538,14 @@ export function getFurnitureMeta(kind: FurnitureKind): {
     return {
       ...legacy,
       supportsColor: false,
+      wallMounted: kind === "kwh_meters" || kind === "kwh_meters_non_ac",
     };
   }
   return {
     name: { id: kind, en: kind },
     footprint: { width: 0.9, depth: 0.9, height: 0.9 },
     supportsColor: false,
+    wallMounted: false,
   };
 }
 

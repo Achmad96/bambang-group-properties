@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useMemo, useState, useSyncExternalStore } from "react";
+import React, { useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows } from "@react-three/drei";
 import {
   Box,
   Crosshair,
   Footprints,
   Grid3x3,
-  Layers,
   Map as MapIcon,
   Moon,
   RotateCcw,
@@ -19,24 +17,14 @@ import {
 } from "lucide-react";
 import type { FurnitureKind, Property, RoomSpec } from "@/types/property";
 import { useLocale } from "@/components/LocaleProvider";
+import { useFurniturePreviewUrl } from "@/hooks/useFurniturePreview";
 import { getFurnitureMeta } from "@/lib/furniture-catalog";
-import {
-  getFurniturePreviewUrl,
-  getFurniturePreviewVersion,
-  subscribeFurniturePreviews,
-} from "@/lib/furniture-preview-cache";
-import {
-  BuildingScene,
-  type EditorSceneConfig,
-  type FloorFilter,
-  type ViewMode,
-} from "./BuildingScene";
+import { radToDeg } from "@/lib/math";
+import { BuildingScene, type EditorSceneConfig, type FloorFilter, type ViewMode } from "./BuildingScene";
 import { CameraRig } from "./CameraRig";
-import {
-  createHtmlOverlayStore,
-  HtmlOverlayContext,
-  HtmlOverlayLayer,
-} from "./SceneHtml";
+import { FloorSelectorBar } from "./FloorSelectorBar";
+import { createHtmlOverlayStore, HtmlOverlayContext, HtmlOverlayLayer } from "./SceneHtml";
+import { SceneLighting } from "./SceneLighting";
 
 export interface PlacingItemState {
   kind: FurnitureKind;
@@ -85,12 +73,8 @@ export function BuildingEditorViewport({
   onFocusSelectedRoom,
 }: BuildingEditorViewportProps) {
   const { locale, t } = useLocale();
-  const previewVersion = useSyncExternalStore(
-    subscribeFurniturePreviews,
-    getFurniturePreviewVersion,
-    () => 0
-  );
-  void previewVersion;
+  const placingPreviewUrl = useFurniturePreviewUrl(placingItem?.kind);
+
   const [viewMode, setViewMode] = useState<ViewMode>("dollhouse");
   const [cameraPreset, setCameraPreset] = useState<"iso" | "top">("iso");
   const [presetSignal, setPresetSignal] = useState(0);
@@ -110,16 +94,6 @@ export function BuildingEditorViewport({
     if (selectedRoom && !selectedRoom.isVoid) return selectedRoom;
     return property.building.rooms.find((r) => !r.isVoid) ?? null;
   }, [selectedRoom, property.building.rooms]);
-
-  const floorOptions = useMemo(() => {
-    const floors: { label: string; value: FloorFilter }[] = [
-      { label: t.viewer.exterior, value: "all" },
-    ];
-    for (let f = property.building.floorCount - 1; f >= 0; f--) {
-      floors.push({ label: t.viewer.floorCutaway(f + 1), value: f });
-    }
-    return floors;
-  }, [property.building.floorCount, t.viewer]);
 
   const editorConfig: EditorSceneConfig = useMemo(
     () => ({
@@ -149,9 +123,7 @@ export function BuildingEditorViewport({
   );
 
   const placingMeta = placingItem ? getFurnitureMeta(placingItem.kind) : null;
-  const placingDeg = placingItem
-    ? Math.round((((placingItem.rotationY * 180) / Math.PI) % 360 + 360) % 360)
-    : 0;
+  const placingDeg = placingItem ? radToDeg(placingItem.rotationY) : 0;
 
   return (
     <div className="relative h-full w-full overflow-hidden border border-[#CFC7B9] bg-[#E8E2D7] select-none">
@@ -161,39 +133,14 @@ export function BuildingEditorViewport({
         camera={{ position: [14.5, 11.5, 16.5], fov: 46, near: 0.12, far: 160 }}
         gl={{ antialias: true }}
       >
-        <color
-          attach="background"
-          args={[lightingMode === "day" ? "#e9e5dc" : "#151a24"]}
-        />
-        <fog
-          attach="fog"
-          args={[lightingMode === "day" ? "#e9e5dc" : "#151a24", 42, 98]}
-        />
-
-        <hemisphereLight
-          intensity={lightingMode === "day" ? 0.95 : 0.35}
-          color={lightingMode === "day" ? "#fffcf5" : "#8aa8d6"}
-          groundColor={lightingMode === "day" ? "#a89d8c" : "#1f2430"}
-        />
-        <directionalLight
-          position={lightingMode === "day" ? [15, 22, 14] : [-12, 16, 10]}
-          intensity={lightingMode === "day" ? 1.85 : 0.55}
-          color={lightingMode === "day" ? "#fff5e4" : "#88a4d4"}
-          castShadow
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
-          shadow-camera-near={1}
-          shadow-camera-far={70}
-          shadow-camera-left={-22}
-          shadow-camera-right={22}
-          shadow-camera-top={22}
-          shadow-camera-bottom={-22}
-          shadow-bias={-0.0004}
-        />
-        <directionalLight
-          position={[-14, 10, -12]}
-          intensity={lightingMode === "day" ? 0.5 : 0.25}
-          color="#d8e6f5"
+        <SceneLighting
+          mode={lightingMode}
+          showContactShadows={viewMode === "dollhouse"}
+          fogRange={[42, 98]}
+          shadowBounds={22}
+          shadowFar={70}
+          contactShadowScale={36}
+          contactShadowOpacity={[0.3, 0.5]}
         />
 
         <HtmlOverlayContext.Provider value={overlayStore}>
@@ -214,16 +161,6 @@ export function BuildingEditorViewport({
           />
         </HtmlOverlayContext.Provider>
 
-        {viewMode === "dollhouse" && (
-          <ContactShadows
-            position={[0, 0.01, 0]}
-            opacity={lightingMode === "day" ? 0.3 : 0.5}
-            scale={36}
-            blur={2.2}
-            far={10}
-          />
-        )}
-
         <CameraRig
           property={property}
           viewMode={viewMode}
@@ -231,7 +168,7 @@ export function BuildingEditorViewport({
           selectedRoom={selectedRoom}
           activeWalkRoom={activeWalkRoom}
           resetSignal={resetSignal}
-          onDetectedWalkRoom={(room) => onSelectRoom(room)}
+          onDetectedWalkRoom={onSelectRoom}
           orbitEnabled={!isDraggingFurniture}
           cameraPreset={cameraPreset}
           presetSignal={presetSignal}
@@ -242,7 +179,6 @@ export function BuildingEditorViewport({
 
       <HtmlOverlayLayer store={overlayStore} />
 
-      {/* Top-Left Camera Mode & Floor Cutaway Controls */}
       <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
         <div className="pointer-events-auto flex items-center border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 shadow-xs backdrop-blur-sm">
           <button
@@ -295,34 +231,20 @@ export function BuildingEditorViewport({
         </div>
 
         {viewMode === "dollhouse" && (
-          <div className="pointer-events-auto flex items-center gap-0.5 border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 shadow-xs backdrop-blur-sm">
-            <Layers className="mx-1 h-3.5 w-3.5 text-[#7A7368]" />
-            {floorOptions.map((opt) => (
-              <button
-                key={String(opt.value)}
-                type="button"
-                onClick={() => onVisibleFloorChange(opt.value)}
-                className={`px-2 py-1 font-mono text-[11px] font-medium transition ${
-                  visibleFloor === opt.value
-                    ? "bg-[#234E3C] text-[#FAF8F4]"
-                    : "text-[#575148] hover:bg-[#EAE3D7] hover:text-[#191714]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          <FloorSelectorBar
+            floorCount={property.building.floorCount}
+            visibleFloor={visibleFloor}
+            onChange={onVisibleFloorChange}
+            compact
+          />
         )}
       </div>
 
-      {/* Top-Right Editor Display Tools */}
       <div className="pointer-events-none absolute top-3 right-3 z-10 flex flex-wrap items-center justify-end gap-1.5">
         {viewMode === "dollhouse" && (
           <>
             <div className="pointer-events-auto flex items-center border border-[#CFC7B9] bg-[#FAF8F4]/95 p-0.5 font-mono text-[10px] shadow-xs backdrop-blur-sm">
-              <span className="px-1.5 text-[#7A7368] uppercase">
-                {t.editor.snapLabel}
-              </span>
+              <span className="px-1.5 text-[#7A7368] uppercase">{t.editor.snapLabel}</span>
               {[
                 { label: t.editor.snapOff, value: 0 },
                 { label: "0.1m", value: 0.1 },
@@ -385,9 +307,7 @@ export function BuildingEditorViewport({
 
         <button
           type="button"
-          onClick={() =>
-            setLightingMode((m) => (m === "day" ? "evening" : "day"))
-          }
+          onClick={() => setLightingMode((m) => (m === "day" ? "evening" : "day"))}
           title={t.viewer.lightingTitle}
           className="pointer-events-auto flex h-7 w-7 items-center justify-center border border-[#CFC7B9] bg-[#FAF8F4]/95 text-[#191714] shadow-xs backdrop-blur-sm transition hover:bg-white"
         >
@@ -410,24 +330,19 @@ export function BuildingEditorViewport({
         )}
       </div>
 
-      {/* Active Placement Mode Floating Banner */}
       {placingItem && placingMeta && viewMode === "dollhouse" && (
         <div className="pointer-events-auto absolute top-14 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 border border-[#234E3C] bg-[#191714]/95 px-3 py-1.5 text-xs text-[#FAF8F4] shadow-xl backdrop-blur-sm">
-          {getFurniturePreviewUrl(placingItem.kind) && (
+          {placingPreviewUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={getFurniturePreviewUrl(placingItem.kind)}
+              src={placingPreviewUrl}
               alt={placingMeta.name[locale]}
               className="h-7 w-9 border border-white/20 bg-[#F3EFE7] object-cover"
             />
           )}
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#69B890]" />
-          <span className="font-medium">
-            {t.editor.placingBanner(placingMeta.name[locale])}
-          </span>
-          <span className="font-mono text-[10px] text-[#B8AFA0]">
-            {placingDeg}°
-          </span>
+          <span className="font-medium">{t.editor.placingBanner(placingMeta.name[locale])}</span>
+          <span className="font-mono text-[10px] text-[#B8AFA0]">{placingDeg}°</span>
           <button
             type="button"
             onClick={onRotatePlacing}
@@ -447,7 +362,6 @@ export function BuildingEditorViewport({
         </div>
       )}
 
-      {/* Bottom Interactive Hint Strip */}
       <div className="pointer-events-none absolute right-3 bottom-3 left-3 z-10 flex items-center justify-between gap-2">
         <div className="pointer-events-auto border border-[#CFC7B9] bg-[#FAF8F4]/92 px-3 py-1.5 font-mono text-[10px] text-[#575148] shadow-xs backdrop-blur-sm">
           {viewMode === "walkthrough"
@@ -459,8 +373,7 @@ export function BuildingEditorViewport({
         {selectedRoom && viewMode === "dollhouse" && (
           <div className="pointer-events-auto hidden border border-[#CFC7B9] bg-[#FAF8F4]/92 px-2.5 py-1.5 font-mono text-[10px] text-[#191714] shadow-xs backdrop-blur-sm sm:block">
             {selectedRoom.code} · {selectedRoom.bounds.width.toFixed(1)}m ×{" "}
-            {selectedRoom.bounds.depth.toFixed(1)}m ·{" "}
-            {t.explorer.floorLabel(selectedRoom.floor + 1)}
+            {selectedRoom.bounds.depth.toFixed(1)}m · {t.explorer.floorLabel(selectedRoom.floor + 1)}
           </div>
         )}
       </div>

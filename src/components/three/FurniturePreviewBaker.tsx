@@ -4,14 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { FurnitureKind } from "@/types/property";
-import {
-  getFurnitureMeta,
-  HOUSEHOLD_FURNITURE_CATALOG,
-} from "@/lib/furniture-catalog";
-import {
-  hasFurniturePreview,
-  setFurniturePreviewUrl,
-} from "@/lib/furniture-preview-cache";
+import { getFurnitureMeta, HOUSEHOLD_FURNITURE_CATALOG } from "@/lib/furniture-catalog";
+import { hasFurniturePreview, setFurniturePreviewUrl } from "@/lib/furniture-preview-cache";
 import { FurnitureMesh } from "./FurnitureMesh";
 
 interface CaptureStageProps {
@@ -19,6 +13,9 @@ interface CaptureStageProps {
   defaultColor?: string;
   onCaptured: (kind: FurnitureKind, dataUrl: string) => void;
 }
+
+const FLAT_DIR = new THREE.Vector3(0.42, 0.92, 0.62).normalize();
+const DEFAULT_DIR = new THREE.Vector3(0.58, 0.44, 0.82).normalize();
 
 function CaptureStage({ kind, defaultColor, onCaptured }: CaptureStageProps) {
   const { gl, scene, camera, size: viewportSize } = useThree();
@@ -48,17 +45,12 @@ function CaptureStage({ kind, defaultColor, onCaptured }: CaptureStageProps) {
       const aspect = viewportSize.width / viewportSize.height;
       persp.aspect = aspect;
 
-      // Choose a slightly higher angle for flat floor items (rugs, doormats, floor mattresses)
       const isFlat = size.y < 0.28 && Math.max(size.x, size.z) > 0.45;
-      const dir = isFlat
-        ? new THREE.Vector3(0.42, 0.92, 0.62).normalize()
-        : new THREE.Vector3(0.58, 0.44, 0.82).normalize();
+      const dir = isFlat ? FLAT_DIR : DEFAULT_DIR;
 
-      // Project bounding-box sphere into camera space for tight, consistent framing
       const maxRadius = Math.max(size.length() * 0.5, 0.28);
       const halfHeightFit = maxRadius / Math.sin(fovRad / 2);
-      const halfWidthFit =
-        maxRadius / Math.sin(Math.atan(Math.tan(fovRad / 2) * aspect));
+      const halfWidthFit = maxRadius / Math.sin(Math.atan(Math.tan(fovRad / 2) * aspect));
       const dist = Math.max(halfHeightFit, halfWidthFit) * 0.88;
 
       persp.position.copy(center).addScaledVector(dir, dist);
@@ -80,7 +72,6 @@ function CaptureStage({ kind, defaultColor, onCaptured }: CaptureStageProps) {
     };
   }, [kind, defaultColor, gl, scene, camera, viewportSize.width, viewportSize.height]);
 
-  // Subtle floor shadow receiver disc positioned at the item's lowest point
   const meta = getFurnitureMeta(kind);
   const floorDiscRadius = Math.max(meta.footprint.width, meta.footprint.depth) * 0.68;
 
@@ -88,16 +79,8 @@ function CaptureStage({ kind, defaultColor, onCaptured }: CaptureStageProps) {
     <>
       <color attach="background" args={["#F3EFE7"]} />
       <hemisphereLight intensity={1.05} color="#fffdf7" groundColor="#b3a693" />
-      <directionalLight
-        position={[4.5, 7.5, 5.5]}
-        intensity={1.75}
-        color="#fff6e8"
-      />
-      <directionalLight
-        position={[-4, 3.5, -3]}
-        intensity={0.55}
-        color="#d7e4f2"
-      />
+      <directionalLight position={[4.5, 7.5, 5.5]} intensity={1.75} color="#fff6e8" />
+      <directionalLight position={[-4, 3.5, -3]} intensity={0.55} color="#d7e4f2" />
 
       <group key={kind} ref={groupRef}>
         <FurnitureMesh
@@ -111,21 +94,12 @@ function CaptureStage({ kind, defaultColor, onCaptured }: CaptureStageProps) {
         />
       </group>
 
-      {/* Soft subtle studio pedestal disc for grounded floor items */}
-      {kind !== "ac_unit" &&
-        kind !== "wall_fan" &&
-        kind !== "wall_shelf" &&
-        kind !== "wall_art_trio" &&
-        kind !== "ceiling_fan_white" &&
-        kind !== "wastafel_wall" && (
-          <mesh
-            rotation={[-Math.PI / 2, 0, 0]}
-            position={[0, -0.005, 0]}
-          >
-            <circleGeometry args={[Math.min(1.6, floorDiscRadius), 28]} />
-            <meshStandardMaterial color="#E5DEC8" roughness={0.95} />
-          </mesh>
-        )}
+      {!meta.wallMounted && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, 0]}>
+          <circleGeometry args={[Math.min(1.6, floorDiscRadius), 28]} />
+          <meshStandardMaterial color="#E5DEC8" roughness={0.95} />
+        </mesh>
+      )}
     </>
   );
 }
@@ -137,7 +111,7 @@ function ContextReleaser() {
       try {
         gl.forceContextLoss();
       } catch {
-        // Ignore if context already lost
+        // Already lost
       }
     };
   }, [gl]);
@@ -148,35 +122,21 @@ interface FurniturePreviewBakerProps {
   priorityKinds?: FurnitureKind[];
 }
 
-/**
- * Single offscreen WebGL snapshot baker that renders crisp 3D thumbnails for every
- * household furniture item in the catalog, caches them in memory, and unmounts
- * automatically once baking completes (releasing its WebGL context).
- */
-export function FurniturePreviewBaker({
-  priorityKinds = [],
-}: FurniturePreviewBakerProps) {
+export function FurniturePreviewBaker({ priorityKinds = [] }: FurniturePreviewBakerProps) {
   const [tick, setTick] = useState(0);
 
   const nextItem = useMemo(() => {
     void tick;
-    // Prioritize currently visible catalog items first
     for (const kind of priorityKinds) {
       if (!hasFurniturePreview(kind)) {
         const meta = HOUSEHOLD_FURNITURE_CATALOG.find((c) => c.kind === kind);
         if (meta) return meta;
       }
     }
-    // Then finish remaining catalog items in the background
-    return (
-      HOUSEHOLD_FURNITURE_CATALOG.find((c) => !hasFurniturePreview(c.kind)) ??
-      null
-    );
+    return HOUSEHOLD_FURNITURE_CATALOG.find((c) => !hasFurniturePreview(c.kind)) ?? null;
   }, [priorityKinds, tick]);
 
-  if (!nextItem) {
-    return null;
-  }
+  if (!nextItem) return null;
 
   return (
     <div
@@ -196,11 +156,7 @@ export function FurniturePreviewBaker({
         frameloop="demand"
         dpr={1.5}
         camera={{ fov: 34, near: 0.05, far: 60, position: [2, 2, 2] }}
-        gl={{
-          antialias: true,
-          preserveDrawingBuffer: true,
-          powerPreference: "low-power",
-        }}
+        gl={{ antialias: true, preserveDrawingBuffer: true, powerPreference: "low-power" }}
       >
         <ContextReleaser />
         <CaptureStage

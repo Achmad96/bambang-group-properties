@@ -1,11 +1,7 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import {
-  DEFAULT_LOCALE,
-  LOCALE_COOKIE,
-  type Locale,
-} from "@/lib/i18n/config";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
 import { TRANSLATIONS, type UITranslations } from "@/lib/i18n/translations";
 
 interface LocaleContextValue {
@@ -25,33 +21,24 @@ interface LocaleProviderProps {
   children: React.ReactNode;
 }
 
-export function LocaleProvider({
-  initialLocale,
-  children,
-}: LocaleProviderProps) {
+export function LocaleProvider({ initialLocale, children }: LocaleProviderProps) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
-    if (typeof document !== "undefined") {
-      document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-      document.documentElement.lang = next;
-    }
+    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const value: LocaleContextValue = {
-    locale,
-    setLocale,
-    t: TRANSLATIONS[locale],
-  };
-
-  return (
-    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
+  const value = useMemo<LocaleContextValue>(
+    () => ({ locale, setLocale, t: TRANSLATIONS[locale] }),
+    [locale, setLocale]
   );
+
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 
 export function useLocale(): LocaleContextValue {

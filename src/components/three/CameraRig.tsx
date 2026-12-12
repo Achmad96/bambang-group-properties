@@ -23,6 +23,17 @@ interface CameraRigProps {
 }
 
 const EYE_HEIGHT = 1.64;
+const MOVEMENT_KEYS = new Set([
+  "KeyW",
+  "KeyA",
+  "KeyS",
+  "KeyD",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+]);
+const WALK_EULER = new THREE.Euler(0, 0, 0, "YXZ");
 
 export function CameraRig({
   property,
@@ -45,22 +56,19 @@ export function CameraRig({
   const effectiveSelectedRoomId = autoFocusOnSelect ? (selectedRoom?.id ?? null) : null;
   const prevFocusSignalRef = useRef(focusSignal);
 
-  // Dollhouse smooth transition targets
   const dollhousePosTarget = useRef<THREE.Vector3 | null>(null);
   const dollhouseLookTarget = useRef<THREE.Vector3 | null>(null);
 
-  // Walkthrough state (first-person yaw/pitch + smooth glide target)
   const walkGlidePos = useRef<THREE.Vector3 | null>(null);
   const walkGlideYaw = useRef<number | null>(null);
   const walkGlidePitch = useRef<number | null>(null);
   const yawRef = useRef(0);
   const pitchRef = useRef(-0.06);
   const isDraggingRef = useRef(false);
-  const lastPointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const lastPointerRef = useRef({ x: 0, y: 0 });
   const keysRef = useRef<Record<string, boolean>>({});
   const lastDetectedRoomId = useRef<string | null>(null);
 
-  // Trigger Dollhouse framing when floor filter, room selection, preset, or reset changes
   useEffect(() => {
     if (viewMode !== "dollhouse") return;
 
@@ -76,9 +84,10 @@ export function CameraRig({
         visibleFloor === "all"
           ? (property.building.floorCount * fh) / 2
           : visibleFloor * fh + 0.1;
-      const dist = isExplicitFocus && currentRoom
-        ? Math.max(currentRoom.bounds.width, currentRoom.bounds.depth) * 1.9 + 3
-        : Math.max(property.building.lotWidth, property.building.lotDepth) * 1.15;
+      const dist =
+        isExplicitFocus && currentRoom
+          ? Math.max(currentRoom.bounds.width, currentRoom.bounds.depth) * 1.9 + 3
+          : Math.max(property.building.lotWidth, property.building.lotDepth) * 1.15;
       dollhouseLookTarget.current = new THREE.Vector3(targetX, y, targetZ);
       dollhousePosTarget.current = new THREE.Vector3(
         targetX,
@@ -90,11 +99,7 @@ export function CameraRig({
 
     if (currentRoom && (isExplicitFocus || (autoFocusOnSelect && visibleFloor !== "all"))) {
       const y = currentRoom.floor * fh + 0.8;
-      dollhouseLookTarget.current = new THREE.Vector3(
-        currentRoom.bounds.x,
-        y,
-        currentRoom.bounds.z
-      );
+      dollhouseLookTarget.current = new THREE.Vector3(currentRoom.bounds.x, y, currentRoom.bounds.z);
       dollhousePosTarget.current = new THREE.Vector3(
         currentRoom.bounds.x + 5.8,
         y + 7.5,
@@ -127,23 +132,17 @@ export function CameraRig({
     property.building.lotDepth,
   ]);
 
-  // Trigger Walkthrough smooth glide when entering walkthrough or clicking a room waypoint
   useEffect(() => {
     if (viewMode !== "walkthrough" || !activeWalkRoom) return;
 
     const y = activeWalkRoom.floor * property.building.floorHeight + EYE_HEIGHT;
     const wp = activeWalkRoom.walkPoint;
     walkGlidePos.current = new THREE.Vector3(wp.x, y, wp.z);
-
-    const dx = wp.lookAtX - wp.x;
-    const dz = wp.lookAtZ - wp.z;
-    const targetYaw = Math.atan2(-dx, -dz);
-    walkGlideYaw.current = targetYaw;
+    walkGlideYaw.current = Math.atan2(-(wp.lookAtX - wp.x), -(wp.lookAtZ - wp.z));
     walkGlidePitch.current = -0.08;
     lastDetectedRoomId.current = activeWalkRoom.id;
   }, [viewMode, activeWalkRoom, property.building.floorHeight]);
 
-  // Pointer drag-to-look & WASD listeners for Walkthrough mode
   useEffect(() => {
     if (viewMode !== "walkthrough") return;
 
@@ -152,7 +151,6 @@ export function CameraRig({
     const onPointerDown = (e: PointerEvent) => {
       isDraggingRef.current = true;
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
-      // Cancel rotational glide once the user manually looks around
       walkGlideYaw.current = null;
       walkGlidePitch.current = null;
     };
@@ -164,11 +162,7 @@ export function CameraRig({
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
 
       yawRef.current -= dx * 0.0042;
-      pitchRef.current = THREE.MathUtils.clamp(
-        pitchRef.current - dy * 0.0035,
-        -1.05,
-        0.85
-      );
+      pitchRef.current = THREE.MathUtils.clamp(pitchRef.current - dy * 0.0035, -1.05, 0.85);
     };
 
     const onPointerUp = () => {
@@ -177,11 +171,7 @@ export function CameraRig({
 
     const onKeyDown = (e: KeyboardEvent) => {
       keysRef.current[e.code] = true;
-      if (
-        ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
-          e.code
-        )
-      ) {
+      if (MOVEMENT_KEYS.has(e.code)) {
         walkGlidePos.current = null;
       }
     };
@@ -212,11 +202,9 @@ export function CameraRig({
 
     if (viewMode === "dollhouse") {
       if (dollhousePosTarget.current && dollhouseLookTarget.current && orbitRef.current) {
-        camera.position.lerp(dollhousePosTarget.current, 1 - Math.exp(-5 * delta));
-        orbitRef.current.target.lerp(
-          dollhouseLookTarget.current,
-          1 - Math.exp(-5 * delta)
-        );
+        const lerpAlpha = 1 - Math.exp(-5 * delta);
+        camera.position.lerp(dollhousePosTarget.current, lerpAlpha);
+        orbitRef.current.target.lerp(dollhouseLookTarget.current, lerpAlpha);
         orbitRef.current.update();
 
         if (
@@ -230,9 +218,10 @@ export function CameraRig({
       return;
     }
 
-    // WALKTHROUGH MODE
+    const glideAlpha = 1 - Math.exp(-6.5 * delta);
+
     if (walkGlidePos.current) {
-      camera.position.lerp(walkGlidePos.current, 1 - Math.exp(-6.5 * delta));
+      camera.position.lerp(walkGlidePos.current, glideAlpha);
       if (camera.position.distanceTo(walkGlidePos.current) < 0.04) {
         camera.position.copy(walkGlidePos.current);
         walkGlidePos.current = null;
@@ -240,11 +229,10 @@ export function CameraRig({
     }
 
     if (walkGlideYaw.current !== null) {
-      // Shortest-angle yaw interpolation
       let diff = walkGlideYaw.current - yawRef.current;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      yawRef.current += diff * (1 - Math.exp(-6.5 * delta));
+      yawRef.current += diff * glideAlpha;
       if (Math.abs(diff) < 0.015) {
         yawRef.current = walkGlideYaw.current;
         walkGlideYaw.current = null;
@@ -252,47 +240,35 @@ export function CameraRig({
     }
 
     if (walkGlidePitch.current !== null) {
-      pitchRef.current = THREE.MathUtils.lerp(
-        pitchRef.current,
-        walkGlidePitch.current,
-        1 - Math.exp(-6.5 * delta)
-      );
+      pitchRef.current = THREE.MathUtils.lerp(pitchRef.current, walkGlidePitch.current, glideAlpha);
       if (Math.abs(pitchRef.current - walkGlidePitch.current) < 0.01) {
         pitchRef.current = walkGlidePitch.current;
         walkGlidePitch.current = null;
       }
     }
 
-    // Free WASD / Arrow movement along horizontal plane
     const keys = keysRef.current;
-    const forward =
-      (keys.KeyW || keys.ArrowUp ? 1 : 0) -
-      (keys.KeyS || keys.ArrowDown ? 1 : 0);
-    const strafe =
-      (keys.KeyD || keys.ArrowRight ? 1 : 0) -
-      (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+    const forward = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+    const strafe = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
 
     if (forward !== 0 || strafe !== 0) {
       const speed = 3.1 * delta;
       const sinY = Math.sin(yawRef.current);
       const cosY = Math.cos(yawRef.current);
-      const moveX = (-sinY * forward + cosY * strafe) * speed;
-      const moveZ = (-cosY * forward - sinY * strafe) * speed;
-
       const halfW = property.building.lotWidth / 2 - 0.6;
       const halfD = property.building.lotDepth / 2 - 0.6;
+
       camera.position.x = THREE.MathUtils.clamp(
-        camera.position.x + moveX,
+        camera.position.x + (-sinY * forward + cosY * strafe) * speed,
         -halfW,
         halfW
       );
       camera.position.z = THREE.MathUtils.clamp(
-        camera.position.z + moveZ,
+        camera.position.z + (-cosY * forward - sinY * strafe) * speed,
         -halfD,
         halfD
       );
 
-      // Detect which room the visitor walked into on the current floor
       const currentFloor = Math.max(
         0,
         Math.round((camera.position.y - EYE_HEIGHT) / property.building.floorHeight)
@@ -310,14 +286,11 @@ export function CameraRig({
       }
     }
 
-    // Apply Euler YXZ look orientation
-    const euler = new THREE.Euler(pitchRef.current, yawRef.current, 0, "YXZ");
-    camera.quaternion.setFromEuler(euler);
+    WALK_EULER.set(pitchRef.current, yawRef.current, 0);
+    camera.quaternion.setFromEuler(WALK_EULER);
   });
 
-  if (viewMode !== "dollhouse") {
-    return null;
-  }
+  if (viewMode !== "dollhouse") return null;
 
   return (
     <OrbitControls

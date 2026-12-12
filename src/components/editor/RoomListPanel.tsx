@@ -4,10 +4,7 @@ import React from "react";
 import { Copy, Crosshair, Plus, Trash2 } from "lucide-react";
 import type { RoomSpec } from "@/types/property";
 import { useLocale } from "@/components/LocaleProvider";
-import {
-  ROOM_TEMPLATE_PRESETS,
-  type RoomTemplatePreset,
-} from "@/lib/furniture-catalog";
+import { ROOM_TEMPLATE_PRESETS, type RoomTemplatePreset } from "@/lib/furniture-catalog";
 
 interface RoomListPanelProps {
   rooms: RoomSpec[];
@@ -33,18 +30,16 @@ export function RoomListPanel({
   onDeleteRoom,
 }: RoomListPanelProps) {
   const { locale, t } = useLocale();
-
+  const nonVoidRooms = rooms.filter((r) => !r.isVoid);
+  const canDelete = nonVoidRooms.length > 1;
   const floorNumbers = Array.from({ length: floorCount }, (_, idx) => idx);
 
   return (
     <div className="flex h-full flex-col">
-      {/* Add Room Templates */}
       <div className="border-b border-[#E5DED2] p-3">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-[0.12em] text-[#7A7368] uppercase">
-            {t.editor.addRoomHeading(activeFloorForNewRoom + 1)}
-          </span>
-        </div>
+        <span className="font-mono text-[10px] tracking-[0.12em] text-[#7A7368] uppercase">
+          {t.editor.addRoomHeading(activeFloorForNewRoom + 1)}
+        </span>
         <div className="mt-2 grid grid-cols-2 gap-1.5">
           {ROOM_TEMPLATE_PRESETS.map((preset) => (
             <button
@@ -60,16 +55,16 @@ export function RoomListPanel({
         </div>
       </div>
 
-      {/* Rooms Grouped by Floor */}
       <div className="flex-1 space-y-4 overflow-y-auto p-3">
         {floorNumbers.map((floorIdx) => {
-          const floorRooms = rooms.filter((r) => r.floor === floorIdx && !r.isVoid);
+          const floorRooms = nonVoidRooms.filter((r) => r.floor === floorIdx);
           return (
             <div key={floorIdx}>
               <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-[#7A7368] uppercase">
                 <span>{t.explorer.floorLabel(floorIdx + 1)}</span>
                 <span>{floorRooms.length}</span>
               </div>
+
               {floorRooms.length === 0 ? (
                 <div className="border border-dashed border-[#DDD6CA] px-3 py-2 text-[11px] text-[#7A7368]">
                   {t.editor.noRoomsOnFloor}
@@ -128,7 +123,7 @@ export function RoomListPanel({
                           <button
                             type="button"
                             onClick={() => onDeleteRoom(room.id)}
-                            disabled={rooms.filter((r) => !r.isVoid).length <= 1}
+                            disabled={!canDelete}
                             title={t.editor.deleteBtn}
                             className="inline-flex items-center gap-1 border border-[#E5DED2] bg-[#FAF8F4] px-1.5 py-0.5 font-mono text-[10px] text-[#8E2F26] hover:border-[#8E2F26] disabled:opacity-40"
                           >

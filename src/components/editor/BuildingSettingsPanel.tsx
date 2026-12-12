@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import { Maximize2, Plus, RotateCcw, Trash2 } from "lucide-react";
 import type { BuildingSpec, StaircaseSpec, WallSide } from "@/types/property";
 import { useLocale } from "@/components/LocaleProvider";
+import { EDITOR_INPUT_CLASS, EDITOR_LABEL_CLASS } from "@/components/ui/FormControls";
+import { clamp } from "@/lib/math";
+import { ROOF_STYLE_OPTIONS, STAIR_STYLE_OPTIONS, WALL_SIDES } from "./editor-options";
 
 interface BuildingSettingsPanelProps {
   building: BuildingSpec;
@@ -14,27 +17,6 @@ interface BuildingSettingsPanelProps {
   onResetToSeed: () => void;
 }
 
-const ROOF_STYLE_OPTIONS: {
-  value: BuildingSpec["roofStyle"];
-  label: { id: string; en: string };
-}[] = [
-  { value: "tropical_gable", label: { id: "Pelana Tropis", en: "Tropical Gable" } },
-  { value: "modern_flat", label: { id: "Dak Datar Modern", en: "Modern Flat" } },
-  { value: "stepped_modern_flat", label: { id: "Dak Bertingkat", en: "Stepped Flat" } },
-  { value: "parapet_mono_red", label: { id: "Parapet Monopitch", en: "Parapet Mono-Slope" } },
-  { value: "non_ac_stepped_flat", label: { id: "Dak Bertingkat V2", en: "Stepped Flat V2" } },
-];
-
-const STAIR_STYLE_OPTIONS: {
-  value: NonNullable<StaircaseSpec["style"]>;
-  label: { id: string; en: string };
-}[] = [
-  { value: "wood", label: { id: "Kayu", en: "Wood" } },
-  { value: "white_steel", label: { id: "Besi Putih", en: "White Steel" } },
-  { value: "kost_concrete_iron", label: { id: "Beton & Besi", en: "Concrete & Iron" } },
-  { value: "l_wrought_iron", label: { id: "Tangga L Besi Tempa", en: "L-Shaped Iron" } },
-];
-
 export function BuildingSettingsPanel({
   building,
   resetting,
@@ -44,14 +26,7 @@ export function BuildingSettingsPanel({
   onResetToSeed,
 }: BuildingSettingsPanelProps) {
   const { locale, t } = useLocale();
-  const [confirmAction, setConfirmAction] = useState<"blank" | "reset" | null>(
-    null
-  );
-
-  const inputClass =
-    "mt-1 w-full border border-[#CFC7B9] bg-white px-2 py-1 text-xs text-[#191714] outline-none focus:border-[#191714]";
-  const labelClass =
-    "block font-mono text-[10px] tracking-wider text-[#575148] uppercase";
+  const [confirmAction, setConfirmAction] = useState<"blank" | "reset" | null>(null);
 
   const hasCustomCompound = Boolean(
     building.exteriorElements.mezzanineCompound ||
@@ -60,12 +35,17 @@ export function BuildingSettingsPanel({
       building.exteriorElements.kostNonAcCompound
   );
 
+  const updateStair = (idx: number, patch: Partial<StaircaseSpec>) => {
+    onUpdateBuilding((prev) => ({
+      ...prev,
+      stairs: prev.stairs.map((s, i) => (i === idx ? { ...s, ...patch } : s)),
+    }));
+  };
+
   const addStaircase = () => {
-    const fromFloor = 0;
-    const toFloor = Math.min(1, Math.max(0, building.floorCount - 1));
     const newStair: StaircaseSpec = {
-      fromFloor,
-      toFloor,
+      fromFloor: 0,
+      toFloor: Math.min(1, Math.max(0, building.floorCount - 1)),
       x: 0,
       z: 0,
       width: 0.95,
@@ -82,8 +62,7 @@ export function BuildingSettingsPanel({
   };
 
   return (
-    <div className="flex h-full flex-col overflow-y-auto p-3 space-y-5">
-      {/* Lot & Floors */}
+    <div className="flex h-full flex-col space-y-5 overflow-y-auto p-3">
       <section className="space-y-2.5">
         <h3 className="border-b border-[#E5DED2] pb-1 font-mono text-[10px] font-medium tracking-[0.12em] text-[#9E472A] uppercase">
           {t.editor.structureSection}
@@ -91,7 +70,7 @@ export function BuildingSettingsPanel({
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className={labelClass}>{t.editor.floorCountLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.floorCountLabel}</label>
             <select
               value={building.floorCount}
               onChange={(e) => {
@@ -104,7 +83,7 @@ export function BuildingSettingsPanel({
                   ),
                 }));
               }}
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             >
               {[1, 2, 3, 4].map((n) => (
                 <option key={n} value={n}>
@@ -114,7 +93,7 @@ export function BuildingSettingsPanel({
             </select>
           </div>
           <div>
-            <label className={labelClass}>{t.editor.floorHeightLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.floorHeightLabel}</label>
             <input
               type="number"
               step={0.1}
@@ -124,17 +103,17 @@ export function BuildingSettingsPanel({
               onChange={(e) =>
                 onUpdateBuilding((prev) => ({
                   ...prev,
-                  floorHeight: Math.max(2.2, Math.min(4.8, Number(e.target.value) || 2.9)),
+                  floorHeight: clamp(Number(e.target.value) || 2.9, 2.2, 4.8),
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className={labelClass}>{t.editor.lotWidthLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.lotWidthLabel}</label>
             <input
               type="number"
               step={0.5}
@@ -144,14 +123,14 @@ export function BuildingSettingsPanel({
               onChange={(e) =>
                 onUpdateBuilding((prev) => ({
                   ...prev,
-                  lotWidth: Math.max(5, Math.min(36, Number(e.target.value) || 10)),
+                  lotWidth: clamp(Number(e.target.value) || 10, 5, 36),
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
           <div>
-            <label className={labelClass}>{t.editor.lotDepthLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.lotDepthLabel}</label>
             <input
               type="number"
               step={0.5}
@@ -161,27 +140,23 @@ export function BuildingSettingsPanel({
               onChange={(e) =>
                 onUpdateBuilding((prev) => ({
                   ...prev,
-                  lotDepth: Math.max(5, Math.min(36, Number(e.target.value) || 14)),
+                  lotDepth: clamp(Number(e.target.value) || 14, 5, 36),
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
         </div>
 
-        {/* Exterior Colors */}
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className={labelClass}>{t.editor.exteriorWallColor}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.exteriorWallColor}</label>
             <div className="mt-1 flex items-center gap-1.5">
               <input
                 type="color"
                 value={building.exteriorWallColor}
                 onChange={(e) =>
-                  onUpdateBuilding((prev) => ({
-                    ...prev,
-                    exteriorWallColor: e.target.value,
-                  }))
+                  onUpdateBuilding((prev) => ({ ...prev, exteriorWallColor: e.target.value }))
                 }
                 className="h-7 w-9 cursor-pointer border border-[#CFC7B9] bg-white p-0.5"
               />
@@ -191,16 +166,13 @@ export function BuildingSettingsPanel({
             </div>
           </div>
           <div>
-            <label className={labelClass}>{t.editor.accentWoodColor}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.accentWoodColor}</label>
             <div className="mt-1 flex items-center gap-1.5">
               <input
                 type="color"
                 value={building.accentWoodColor}
                 onChange={(e) =>
-                  onUpdateBuilding((prev) => ({
-                    ...prev,
-                    accentWoodColor: e.target.value,
-                  }))
+                  onUpdateBuilding((prev) => ({ ...prev, accentWoodColor: e.target.value }))
                 }
                 className="h-7 w-9 cursor-pointer border border-[#CFC7B9] bg-white p-0.5"
               />
@@ -213,9 +185,7 @@ export function BuildingSettingsPanel({
 
         {hasCustomCompound && (
           <div className="border border-[#E5DED2] bg-white p-2.5">
-            <p className="text-[11px] leading-snug text-[#575148]">
-              {t.editor.compoundNotice}
-            </p>
+            <p className="text-[11px] leading-snug text-[#575148]">{t.editor.compoundNotice}</p>
             <button
               type="button"
               onClick={() =>
@@ -235,7 +205,6 @@ export function BuildingSettingsPanel({
         )}
       </section>
 
-      {/* Roof Configuration */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between border-b border-[#E5DED2] pb-1">
           <h3 className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#9E472A] uppercase">
@@ -253,7 +222,7 @@ export function BuildingSettingsPanel({
 
         <div className="grid grid-cols-[1fr_auto] gap-2">
           <div>
-            <label className={labelClass}>{t.editor.roofStyleLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.roofStyleLabel}</label>
             <select
               value={building.roofStyle}
               onChange={(e) =>
@@ -262,7 +231,7 @@ export function BuildingSettingsPanel({
                   roofStyle: e.target.value as BuildingSpec["roofStyle"],
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             >
               {ROOF_STYLE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -272,15 +241,12 @@ export function BuildingSettingsPanel({
             </select>
           </div>
           <div>
-            <label className={labelClass}>{t.editor.colorLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.colorLabel}</label>
             <input
               type="color"
               value={building.roofColor}
               onChange={(e) =>
-                onUpdateBuilding((prev) => ({
-                  ...prev,
-                  roofColor: e.target.value,
-                }))
+                onUpdateBuilding((prev) => ({ ...prev, roofColor: e.target.value }))
               }
               className="mt-1 h-7 w-10 cursor-pointer border border-[#CFC7B9] bg-white p-0.5"
             />
@@ -289,7 +255,7 @@ export function BuildingSettingsPanel({
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className={labelClass}>X (m)</label>
+            <label className={EDITOR_LABEL_CLASS}>X (m)</label>
             <input
               type="number"
               step={0.2}
@@ -300,11 +266,11 @@ export function BuildingSettingsPanel({
                   roofBounds: { ...prev.roofBounds, x: Number(e.target.value) || 0 },
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
           <div>
-            <label className={labelClass}>Z (m)</label>
+            <label className={EDITOR_LABEL_CLASS}>Z (m)</label>
             <input
               type="number"
               step={0.2}
@@ -315,11 +281,11 @@ export function BuildingSettingsPanel({
                   roofBounds: { ...prev.roofBounds, z: Number(e.target.value) || 0 },
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
           <div>
-            <label className={labelClass}>{t.editor.widthLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.widthLabel}</label>
             <input
               type="number"
               step={0.2}
@@ -328,17 +294,14 @@ export function BuildingSettingsPanel({
               onChange={(e) =>
                 onUpdateBuilding((prev) => ({
                   ...prev,
-                  roofBounds: {
-                    ...prev.roofBounds,
-                    width: Math.max(2, Number(e.target.value) || 4),
-                  },
+                  roofBounds: { ...prev.roofBounds, width: Math.max(2, Number(e.target.value) || 4) },
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
           <div>
-            <label className={labelClass}>{t.editor.depthLabel}</label>
+            <label className={EDITOR_LABEL_CLASS}>{t.editor.depthLabel}</label>
             <input
               type="number"
               step={0.2}
@@ -347,19 +310,15 @@ export function BuildingSettingsPanel({
               onChange={(e) =>
                 onUpdateBuilding((prev) => ({
                   ...prev,
-                  roofBounds: {
-                    ...prev.roofBounds,
-                    depth: Math.max(2, Number(e.target.value) || 4),
-                  },
+                  roofBounds: { ...prev.roofBounds, depth: Math.max(2, Number(e.target.value) || 4) },
                 }))
               }
-              className={inputClass}
+              className={EDITOR_INPUT_CLASS}
             />
           </div>
         </div>
       </section>
 
-      {/* Staircases */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between border-b border-[#E5DED2] pb-1">
           <h3 className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#9E472A] uppercase">
@@ -380,10 +339,7 @@ export function BuildingSettingsPanel({
         ) : (
           <div className="space-y-2">
             {building.stairs.map((stair, idx) => (
-              <div
-                key={idx}
-                className="space-y-2 border border-[#DDD6CA] bg-white p-2.5"
-              >
+              <div key={idx} className="space-y-2 border border-[#DDD6CA] bg-white p-2.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-medium text-[#191714]">
                     #{idx + 1} · Lt.{stair.fromFloor + 1} → Lt.{stair.toFloor + 1}
@@ -404,79 +360,47 @@ export function BuildingSettingsPanel({
 
                 <div className="grid grid-cols-2 gap-1.5">
                   <div>
-                    <label className={labelClass}>X</label>
+                    <label className={EDITOR_LABEL_CLASS}>X</label>
                     <input
                       type="number"
                       step={0.2}
                       value={stair.x}
-                      onChange={(e) =>
-                        onUpdateBuilding((prev) => ({
-                          ...prev,
-                          stairs: prev.stairs.map((s, i) =>
-                            i === idx ? { ...s, x: Number(e.target.value) || 0 } : s
-                          ),
-                        }))
-                      }
-                      className={inputClass}
+                      onChange={(e) => updateStair(idx, { x: Number(e.target.value) || 0 })}
+                      className={EDITOR_INPUT_CLASS}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Z</label>
+                    <label className={EDITOR_LABEL_CLASS}>Z</label>
                     <input
                       type="number"
                       step={0.2}
                       value={stair.z}
-                      onChange={(e) =>
-                        onUpdateBuilding((prev) => ({
-                          ...prev,
-                          stairs: prev.stairs.map((s, i) =>
-                            i === idx ? { ...s, z: Number(e.target.value) || 0 } : s
-                          ),
-                        }))
-                      }
-                      className={inputClass}
+                      onChange={(e) => updateStair(idx, { z: Number(e.target.value) || 0 })}
+                      className={EDITOR_INPUT_CLASS}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>{t.editor.directionLabel}</label>
+                    <label className={EDITOR_LABEL_CLASS}>{t.editor.directionLabel}</label>
                     <select
                       value={stair.direction}
-                      onChange={(e) =>
-                        onUpdateBuilding((prev) => ({
-                          ...prev,
-                          stairs: prev.stairs.map((s, i) =>
-                            i === idx
-                              ? { ...s, direction: e.target.value as WallSide }
-                              : s
-                          ),
-                        }))
-                      }
-                      className={inputClass}
+                      onChange={(e) => updateStair(idx, { direction: e.target.value as WallSide })}
+                      className={EDITOR_INPUT_CLASS}
                     >
-                      <option value="north">N</option>
-                      <option value="south">S</option>
-                      <option value="east">E</option>
-                      <option value="west">W</option>
+                      {WALL_SIDES.map(({ side, short }) => (
+                        <option key={side} value={side}>
+                          {short}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div>
-                    <label className={labelClass}>{t.editor.styleLabel}</label>
+                    <label className={EDITOR_LABEL_CLASS}>{t.editor.styleLabel}</label>
                     <select
                       value={stair.style ?? "wood"}
                       onChange={(e) =>
-                        onUpdateBuilding((prev) => ({
-                          ...prev,
-                          stairs: prev.stairs.map((s, i) =>
-                            i === idx
-                              ? {
-                                  ...s,
-                                  style: e.target.value as StaircaseSpec["style"],
-                                }
-                              : s
-                          ),
-                        }))
+                        updateStair(idx, { style: e.target.value as StaircaseSpec["style"] })
                       }
-                      className={inputClass}
+                      className={EDITOR_INPUT_CLASS}
                     >
                       {STAIR_STYLE_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -492,7 +416,6 @@ export function BuildingSettingsPanel({
         )}
       </section>
 
-      {/* Blueprint Reset Actions */}
       <section className="space-y-2 border-t border-[#E5DED2] pt-3">
         <h3 className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#7A7368] uppercase">
           {t.editor.blueprintActions}
@@ -520,19 +443,14 @@ export function BuildingSettingsPanel({
         ) : (
           <div className="border border-[#9E472A] bg-[#FBF4F1] p-2.5 text-xs">
             <p className="font-medium text-[#191714]">
-              {confirmAction === "blank"
-                ? t.editor.confirmBlankMsg
-                : t.editor.confirmResetMsg}
+              {confirmAction === "blank" ? t.editor.confirmBlankMsg : t.editor.confirmResetMsg}
             </p>
             <div className="mt-2 flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
-                  if (confirmAction === "blank") {
-                    onStartBlankCanvas();
-                  } else {
-                    onResetToSeed();
-                  }
+                  if (confirmAction === "blank") onStartBlankCanvas();
+                  else onResetToSeed();
                   setConfirmAction(null);
                 }}
                 className="bg-[#9E472A] px-2.5 py-1 text-[11px] font-medium text-[#FAF8F4]"
